@@ -1,343 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Josh Morales — AI Implementation Specialist</title>
-    <meta name="description" content="AI tools and projects built by Josh Morales. Practical automation that saves real time.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #FAFAFA;
-            --text-main: #1A1A2E;
-            --text-secondary: #555570;
-            --text-muted: #8B8B9E;
-            --accent: #0D9488;
-            --accent-light: #14B8A6;
-            --border: #E5E5EA;
-            --font-heading: 'Outfit', sans-serif;
-            --font-body: 'Manrope', sans-serif;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            font-family: var(--font-body);
-            font-weight: 400;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        ::selection { background: var(--accent); color: #fff; }
-        a { text-decoration: none; color: inherit; }
-        h1, h2, h3 { font-family: var(--font-heading); letter-spacing: -0.025em; line-height: 1.1; font-weight: 500; color: var(--text-main); }
-        h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
-        h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); }
-        h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
-        p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); color: var(--text-secondary); }
-        .container { width: 90%; max-width: 900px; margin: 0 auto; }
-
-        /* Nav */
-        nav { padding: 2rem 0; display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; gap: 0.75rem; }
-        .logo-mark { font-family: var(--font-heading); font-size: 0.9rem; font-weight: 600; color: var(--accent); letter-spacing: -0.04em; }
-        .logo-text { display: flex; flex-direction: column; gap: 0.1rem; }
-        .logo-name { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-main); }
-        .logo-tagline { font-family: var(--font-body); font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); font-weight: 400; }
-        .nav-right { display: flex; align-items: center; gap: 1rem; }
-        .nav-link { font-family: var(--font-heading); font-size: 0.85rem; font-weight: 500; color: var(--accent); transition: color 0.25s; }
-        .nav-link:hover { color: var(--accent-light); }
-
-        /* Button */
-        .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.6rem; background: var(--accent); color: #fff; font-family: var(--font-heading); font-size: 0.9rem; font-weight: 500; border-radius: 8px; border: none; cursor: pointer; transition: background 0.25s ease, transform 0.25s ease; }
-        .btn:hover { background: var(--accent-light); transform: translateY(-1px); }
-
-        /* Page header */
-        .page-header { padding: 8vh 0 2rem; }
-        .page-header-label { font-family: var(--font-heading); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 500; margin-bottom: 1.5rem; }
-        .page-header h1 { margin-bottom: 1rem; }
-        .page-header p { font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 680px; line-height: 1.65; }
-
-        /* Divider */
-        .divider { height: 1px; width: 100%; background: var(--border); margin: 3rem 0; }
-
-        /* Project grid */
-        .projects { padding-bottom: 4rem; }
-        .project-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        .project-card {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .project-card:hover {
-            border-color: var(--accent);
-            box-shadow: 0 8px 30px rgba(13, 148, 136, 0.08);
-            transform: translateY(-2px);
-        }
-        .project-card.coming-soon {
-            opacity: 0.55;
-            border-style: dashed;
-        }
-        .project-card.coming-soon:hover {
-            border-color: var(--border);
-            box-shadow: none;
-            transform: none;
-            cursor: default;
-        }
-
-        .project-tag {
-            font-family: var(--font-heading);
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            background: rgba(13, 148, 136, 0.08);
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            width: fit-content;
-        }
-        .project-card.coming-soon .project-tag {
-            color: var(--text-muted);
-            background: rgba(139, 139, 158, 0.1);
-        }
-
-        .project-card h3 {
-            font-size: 1.35rem;
-            font-weight: 600;
-            margin-top: 0.25rem;
-        }
-
-        .project-card h3.nib-lockup {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-transform: lowercase;
-            letter-spacing: -0.035em;
-        }
-
-        .project-card h3.nib-lockup .nib-mark {
-            height: 1.6rem;
-            width: auto;
-            flex-shrink: 0;
-        }
-
-        .project-card p {
-            font-size: 1rem;
-            line-height: 1.65;
-            color: var(--text-secondary);
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-top: 0.5rem;
-        }
-        .project-tech span {
-            font-family: var(--font-body);
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            background: var(--bg);
-            border: 1px solid var(--border);
-            padding: 0.2rem 0.55rem;
-            border-radius: 4px;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-family: var(--font-heading);
-            font-size: 1rem;
-            font-weight: 600;
-            color: #fff;
-            background: var(--accent);
-            padding: 0.85rem 1.75rem;
-            border-radius: 10px;
-            margin-top: 1rem;
-            width: fit-content;
-            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
-            transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, gap 0.25s ease;
-        }
-        .project-link:hover {
-            background: var(--accent-light);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(13, 148, 136, 0.35);
-            gap: 0.8rem;
-        }
-        .project-link .arrow {
-            transition: transform 0.2s ease;
-        }
-        .project-link:hover .arrow {
-            transform: translateX(3px);
-        }
-
-        .project-meta-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-family: var(--font-body);
-            font-size: 0.88rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.15rem;
-            width: fit-content;
-            transition: color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
-        }
-        .project-meta-link em {
-            font-style: italic;
-            color: var(--text-secondary);
-            transition: color 0.2s ease;
-        }
-        .project-meta-link:hover {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-            gap: 0.5rem;
-        }
-        .project-meta-link:hover em {
-            color: var(--accent);
-        }
-
-        /* Footer */
-        footer { padding: 3rem 0; text-align: center; border-top: 1px solid var(--border); }
-        footer p { font-size: 0.85rem; color: var(--text-muted); }
-
-        /* Scroll reveal */
-        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.2s; }
-        .delay-3 { transition-delay: 0.3s; }
-        .delay-4 { transition-delay: 0.4s; }
-
-        /* Mobile */
-        @media (max-width: 768px) {
-            nav { padding: 1.25rem 0; }
-            .page-header { padding: 6vh 0 1.5rem; }
-            .divider { margin: 2rem 0; }
-        }
-
-        /* Reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            .reveal { opacity: 1; transform: none; transition: none; }
-            .btn { transition: none; }
-            .btn:hover { transform: none; }
-            .project-card { transition: none; }
-            .project-card:hover { transform: none; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work | Josh Morales</title>
+<meta name="description" content="Four projects: an imaging capacity dashboard, a briefing prep agent, an AI pilot playbook, and Nib.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-
-    <div class="container">
-        <nav>
-            <a href="/" class="logo">
-                <div class="logo-mark">JM</div>
-                <div class="logo-text">
-                    <div class="logo-name">Josh Morales</div>
-                    <div class="logo-tagline">AI Implementation</div>
-                </div>
-            </a>
-            <div class="nav-right">
-                <a href="/portfolio/" class="nav-link" style="color: var(--text-main);">Portfolio</a>
-                <a href="/blog/" class="nav-link">Blog</a>
-                <a href="https://cal.com/joshmorales-ai" class="btn">Book a Call</a>
-            </div>
-        </nav>
-
-        <section class="page-header">
-            <div class="page-header-label reveal">Portfolio</div>
-            <h1 class="reveal delay-1">Projects.</h1>
-        </section>
-
-        <div class="divider reveal"></div>
-
-        <section class="projects">
-            <div class="project-grid">
-
-                <!-- Nib -->
-                <div class="project-card reveal delay-1">
-                    <div class="project-tag">Live</div>
-                    <h3 class="nib-lockup">
-                        <svg class="nib-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <polygon points="10,8 54,8 32,58" fill="#1A1A2E"/>
-                            <rect x="30.5" y="18" width="3" height="28" fill="#0D9488"/>
-                            <circle cx="32" cy="15" r="3.5" fill="#0D9488"/>
-                        </svg>
-                        nib
-                    </h3>
-                    <p>Optimize prompts with the support of AI. Speak or type a rough idea. &ldquo;Nib&rdquo; agent will ask clarifying questions to expand on your intent and think through any parameters you might not have considered yet. Once all details are clear, the agent generates an optimized prompt you can paste straight into Claude, ChatGPT, or any other LLM. Unlimited free use available for existing clients.</p>
-                    <a href="/blog/stop-prompting-start-talking/" class="project-meta-link">Read: <em>How To Talk to AI</em> <span>&rarr;</span></a>
-                    <div class="project-tech">
-                        <span>React</span>
-                        <span>Claude Sonnet 4.6</span>
-                        <span>Groq Whisper</span>
-                        <span>Cloudflare Workers</span>
-                    </div>
-                    <a href="/nib/" class="project-link">Try it <span class="arrow">&rarr;</span></a>
-                </div>
-
-                <!-- Coming Soon 1 -->
-                <div class="project-card coming-soon reveal delay-2">
-                    <div class="project-tag">Coming Soon</div>
-                    <h3>AI Readiness Audit</h3>
-                    <p>Interactive assessment that scores a business on AI readiness across operations, data maturity, and team capability — then generates a prioritized implementation roadmap.</p>
-                    <div class="project-tech">
-                        <span>AI Assessment</span>
-                        <span>Automation</span>
-                    </div>
-                </div>
-
-                <!-- Coming Soon 2 -->
-                <div class="project-card coming-soon reveal delay-3">
-                    <div class="project-tag">Coming Soon</div>
-                    <h3>Workflow Automator</h3>
-                    <p>Drag-and-drop tool that lets small businesses build AI-powered workflows without code — email triage, document processing, customer follow-ups, and more.</p>
-                    <div class="project-tech">
-                        <span>n8n</span>
-                        <span>AI Agents</span>
-                        <span>No-Code</span>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <footer>
-            <p>&copy; 2026 Josh Morales. All rights reserved.</p>
-        </footer>
+<header class="wrap nav">
+  <a class="name" href="/">Josh Morales</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/portfolio/" aria-current="page">Work</a></li>
+    <li><a href="/blog/">Writing</a></li>
+    <li><a href="https://cal.com/joshmorales-ai">Book a call</a></li>
+  </ul></nav>
+</header>
+<main>
+<div class="wrap">
+  <section style="padding-top:3.5rem">
+    <h1>Work</h1>
+    <p class="lede" style="margin-top:1.5rem">Four projects. Two come from my work at a health system, shown here with made-up data because the real data is private. Two are builds you can open and use.</p>
+  </section>
+  <section style="padding-top:3rem">
+    <ul class="rows">
+  <li><a href="/portfolio/imaging-capacity/">
+    <div>
+      <h3>Imaging capacity dashboard</h3>
+      <p>How long a patient waits for an MRI, how full each scanner is, and where open slots sit this week. Built from the metrics I developed for imaging executives.</p>
+      <span class="kind">Interactive dashboard on made-up data</span>
     </div>
+    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120" role="img">
+      <g id="t-heat"></g>
+      <script>(function(){var g=document.currentScript.previousElementSibling,v=[.62,.71,.83,.91,.78,.66,.88,.94,.73,.58,.69,.81,.86,.97,.76,.64,.72,.9,.84,.6,.55,.79,.87,.93],c=['#D5EDEB','#9DD3CF','#5FB3AE','#2A8F8A','#0B6A66'],i=0;for(var r=0;r<4;r++)for(var k=0;k<6;k++){var x=v[i++],q=x<.65?0:x<.75?1:x<.85?2:x<.92?3:4,e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',k*54);e.setAttribute('y',r*31);e.setAttribute('width',50);e.setAttribute('height',27);e.setAttribute('rx',3);e.setAttribute('fill',c[q]);g.appendChild(e);}})();</script>
+    </svg></div>
+  </a></li>
+  <li><a href="/portfolio/briefing-agent/">
+    <div>
+      <h3>Briefing prep agent</h3>
+      <p>An agent that reads an account record and drafts the packet a team needs before an executive visit. Every sentence links to the field it came from, and missing data is flagged, not filled in.</p>
+      <span class="kind">Demo build with a recorded run and live checks</span>
+    </div>
+    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120">
+      <rect x="0" y="6" width="120" height="108" rx="4" fill="#EAF0F3"/>
+      <g fill="#B9C6CE"><rect x="12" y="20" width="70" height="7" rx="2"/><rect x="12" y="38" width="92" height="7" rx="2"/><rect x="12" y="74" width="56" height="7" rx="2"/><rect x="12" y="92" width="84" height="7" rx="2"/></g>
+      <rect x="12" y="56" width="80" height="7" rx="2" fill="#0B7A75"/>
+      <path d="M96 59.5 C150 59.5 150 47.5 196 47.5" fill="none" stroke="#0B7A75" stroke-width="2"/>
+      <rect x="170" y="6" width="150" height="108" rx="4" fill="#fff" stroke="#D5DDE3"/>
+      <g fill="#C9D3D9"><rect x="184" y="22" width="110" height="7" rx="2"/><rect x="184" y="66" width="96" height="7" rx="2"/><rect x="184" y="84" width="118" height="7" rx="2"/></g>
+      <rect x="196" y="44" width="104" height="7" rx="2" fill="#0B7A75"/><circle cx="188" cy="47.5" r="4" fill="#0B7A75"/>
+    </svg></div>
+  </a></li>
+  <li><a href="/portfolio/ai-pilot-playbook/">
+    <div>
+      <h3>AI pilot playbook</h3>
+      <p>How I took a health system division's first AI pilot from a list of ideas to an agent in production. The example is a chart audit that went from about 20 charts a week to every patient, every day.</p>
+      <span class="kind">Case study with a use case scoring tool</span>
+    </div>
+    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120" id="t-dots"></svg>
+      <script>(function(){var s=document.getElementById('t-dots'),p=[7,23,41,58,66,89,97,112,130,141,155,168,170,183,199,204,221,236,248,259];for(var i=0;i<270;i++){var e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',(i%30)*10.7);e.setAttribute('y',Math.floor(i/30)*13.3+1);e.setAttribute('width',8);e.setAttribute('height',10);e.setAttribute('rx',2);e.setAttribute('fill',p.indexOf(i)>-1?'#D9962F':'#D5EDEB');s.appendChild(e);}})();</script>
+    </div>
+  </a></li>
+  <li><a href="/portfolio/nib/">
+    <div>
+      <h3>Nib</h3>
+      <p>Say what you want an AI to do, in your own words. Nib asks a question only when it needs one, then writes the prompt for you. A working app with voice input.</p>
+      <span class="kind">Live web app</span>
+    </div>
+    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120">
+      <text x="96" y="84" font-size="72" font-weight="700" fill="#12222E" letter-spacing="-3" style="font-family:'Iowan Old Style','Hoefler Text',Georgia,serif">nib</text>
+      <circle cx="222" cy="72" r="13" fill="#E0A458"/><circle cx="218" cy="70" r="1.8" fill="#12222E"/><circle cx="226" cy="70" r="1.8" fill="#12222E"/>
+    </svg></div>
+  </a></li>
+</ul>
 
-    <script>
-        // Scroll reveal — repeats on every enter/exit
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                } else {
-                    entry.target.classList.remove('active');
-                }
-            });
-        }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+  </section>
+  <section>
+    <div class="split">
+      <h2>Want the detail behind one of these?</h2>
+      <div class="prose">
+        <p>I can walk you through the requirements, the test method, and what I would do differently. Thirty minutes is enough.</p>
+        <div class="actions"><a class="btn" href="https://cal.com/joshmorales-ai">Book a 30-minute call</a><a class="btn quiet" href="mailto:a.joshmorales@gmail.com">Email me</a></div>
+      </div>
+    </div>
+  </section>
+</div>
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+</main>
+<footer class="wrap foot small">
+  <span>Josh Morales, Pembroke Pines, Florida</span>
+  <span><a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></span>
+  <span><a href="https://cal.com/joshmorales-ai">Book a call</a></span>
+</footer>
 </body>
 </html>
-
-

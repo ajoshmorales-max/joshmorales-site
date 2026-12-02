@@ -1740,6 +1740,7 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
      if (!res.ok) {
        const e = await res.json().catch(() => ({}));
        if (res.status === 429) throw new Error('FREE_LIMIT_REACHED');
+      if (res.status === 401 || res.status === 403 || res.status >= 500) throw new Error('Nib cannot reach its AI service right now. Your text is safe. Please try again later.');
        throw new Error(e?.error?.message || `API error (${res.status})`);
      }
      const data = await res.json();

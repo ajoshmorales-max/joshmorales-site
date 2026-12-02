@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nib | Josh Morales</title>
+<meta name="description" content="Nib turns a spoken or typed idea into a ready-to-use AI prompt. How it works and why it is built this way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="wrap nav">
+  <a class="name" href="/">Josh Morales</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/portfolio/" aria-current="page">Work</a></li>
+    <li><a href="/blog/">Writing</a></li>
+    <li><a href="https://cal.com/joshmorales-ai">Book a call</a></li>
+  </ul></nav>
+</header>
+<main>
+<style>
+  .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; font-family: var(--display); }
+  .flow li { background: var(--lightbox); border-radius: 4px; padding: 0.75rem; font-size: 0.875rem; line-height: 1.35; color: var(--slate); }
+  .flow b { display: block; color: var(--film); font-size: 1rem; margin-bottom: 0.2rem; }
+  .flow li.opt { background: #FBEFD9; }
+  @media (max-width: 760px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .say { font-family: var(--text); font-style: italic; font-size: 1.15rem; line-height: 1.5; }
+</style>
+<div class="wrap">
+  <section style="padding-top:3.5rem">
+    <p class="small"><a href="/portfolio/">Work</a></p>
+    <h1 style="margin-top:0.5rem">Nib</h1>
+    <p class="lede" style="margin-top:1.5rem">Most people know what they want from an AI. They do not know how to write it as a prompt. With Nib you say it out loud, and Nib writes the prompt.</p>
+    <div class="actions" style="margin-top:1.75rem"><a class="btn" href="/nib/">Open Nib</a></div>
+    <dl class="spec">
+      <div><dt>What this is</dt><dd>A web app I designed, built, and run</dd></div>
+      <div><dt>Input</dt><dd>Voice or typed text</dd></div>
+      <div><dt>Output</dt><dd>A prompt you copy into any AI tool</dd></div>
+      <div><dt>Built with</dt><dd>Plain HTML and JavaScript, a Cloudflare Worker, Whisper, Llama, and Claude</dd></div>
+    </dl>
+  </section>
+
+  <section style="padding-top:3rem">
+    <figure class="exhibit">
+      <h3>One request, start to finish</h3>
+      <div class="grid2" style="margin-top:1rem;gap:2rem">
+        <div>
+          <p class="small">What the person says</p>
+          <p class="say" style="margin-top:0.4rem">"I need to tell my team we're changing the on-call schedule next month and I don't want it to sound like a big deal."</p>
+        </div>
+        <div>
+          <p class="small">What Nib returns</p>
+          <pre style="margin-top:0.4rem">Write a short message to my team about a change to the on-call schedule that starts next month.
+
+Tone: calm and matter-of-fact. This is a routine change. Do not apologize and do not build it up.
+
+Include:
+- What changes and the date it starts
+- What stays the same
+- Who to ask if the new schedule causes a conflict
+
+Length: under 120 words. Plain text, no headings.
+
+Before you write, ask me for the specific change and the start date if I have not given them.</pre>
+        </div>
+      </div>
+      <figcaption>An example I wrote to show the shape of the output. Your result will differ.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The six screens</h2>
+    <p class="prose" style="margin-bottom:1.5rem">Nib shows one thing at a time. There is no chat window and no settings page. The question screen is the only one that can be skipped, and most requests skip it.</p>
+    <ol class="flow">
+      <li><b>Idle</b>One button: start talking.</li>
+      <li><b>Listening</b>Records until you stop.</li>
+      <li><b>Review</b>Shows what it heard. You can fix the text.</li>
+      <li class="opt"><b>Question</b>Only if one answer would change the prompt.</li>
+      <li><b>Thinking</b>Writes the prompt.</li>
+      <li><b>Delivered</b>Copy it, refine it, or start a new one.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Decisions I made, and why</h2>
+    <ol class="steps prose" style="max-width:72ch">
+      <li><div><h3>Ask no questions unless the answer changes the prompt</h3><p>An interview before every prompt makes people wait for something they did not ask for. The rule in Nib's instructions is zero questions by default, one when it matters, and never more than two. A useful prompt now beats a perfect prompt that the person never waits for.</p></div></li>
+      <li><div><h3>Clean the transcript before the model reads it</h3><p>Speech has false starts and filler. A small, fast model removes those and keeps the meaning. The larger model then gets clean text, and the person sees a transcript they can read and correct.</p></div></li>
+      <li><div><h3>Catch the words Whisper invents from silence</h3><p>When a recording is silent, Whisper often returns stock lines such as "Subtitles by" a company name. I first tried to detect silence in the browser, but that detector competed with the recorder for the microphone and broke the first recording on phones. The fix was simpler: a list of the known stock lines. If the full transcript matches one, Nib treats it as an empty recording and asks the person to try again.</p></div></li>
+      <li><div><h3>Mark the final answer with a code, not a guess</h3><p>The app must know if the model's reply is a question or the finished prompt. Nib's instructions tell the model to start a finished prompt with a fixed marker. The app reads the marker, removes it, and shows the correct screen. No second AI call is needed to classify the reply.</p></div></li>
+      <li><div><h3>Keep the keys on the server</h3><p>The browser talks to a small server function that holds the API keys and applies a daily use limit to each visitor. The keys are never in the page.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>How the parts connect</h2>
+      <div>
+        <figure class="exhibit">
+          <svg viewBox="0 0 520 250" role="img" aria-label="The browser sends audio and text to a Cloudflare Worker. The Worker calls Whisper for speech to text, Llama for transcript cleanup, and Claude to write the prompt.">
+            <g font-size="14" fill="#12222E">
+              <rect x="1" y="95" width="120" height="60" rx="5" fill="#F2F5F7" stroke="#D5DDE3"/><text x="61" y="122" text-anchor="middle" font-weight="600">Browser</text><text x="61" y="141" text-anchor="middle" font-size="12" fill="#4C5F6B">one HTML page</text>
+              <rect x="190" y="95" width="130" height="60" rx="5" fill="#12222E"/><text x="255" y="122" text-anchor="middle" font-weight="600" fill="#fff">Worker</text><text x="255" y="141" text-anchor="middle" font-size="12" fill="#C9D3D9">keys, daily limit</text>
+              <rect x="389" y="5" width="130" height="60" rx="5" fill="#F2F5F7" stroke="#D5DDE3"/><text x="454" y="32" text-anchor="middle" font-weight="600">Whisper</text><text x="454" y="51" text-anchor="middle" font-size="12" fill="#4C5F6B">speech to text</text>
+              <rect x="389" y="95" width="130" height="60" rx="5" fill="#F2F5F7" stroke="#D5DDE3"/><text x="454" y="122" text-anchor="middle" font-weight="600">Llama</text><text x="454" y="141" text-anchor="middle" font-size="12" fill="#4C5F6B">transcript cleanup</text>
+              <rect x="389" y="185" width="130" height="60" rx="5" fill="#F2F5F7" stroke="#D5DDE3"/><text x="454" y="212" text-anchor="middle" font-weight="600">Claude</text><text x="454" y="231" text-anchor="middle" font-size="12" fill="#4C5F6B">writes the prompt</text>
+            </g>
+            <g stroke="#7C8C96" stroke-width="1.5" fill="none">
+              <path d="M121 125 H190"/><path d="M320 115 C355 115 355 35 389 35"/><path d="M320 125 H389"/><path d="M320 135 C355 135 355 215 389 215"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>What I would change next</h2>
+      <div class="prose">
+        <p>Nib has no automated test set yet. The next step is to store sample requests with the expected result, question or no question, and run them on every change to its instructions. That is the same method I use at work, and Nib should have it too.</p>
+        <p>I wrote about the idea behind Nib in <a href="/blog/stop-prompting-start-talking/">How to talk to AI</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="wrap foot small">
+  <span>Josh Morales, Pembroke Pines, Florida</span>
+  <span><a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></span>
+  <span><a href="https://cal.com/joshmorales-ai">Book a call</a></span>
+</footer>
+</body>
+</html>

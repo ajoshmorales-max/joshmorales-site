@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing prep agent | Josh Morales</title>
+<meta name="description" content="A demo agent that drafts an executive briefing packet from an account record and checks every claim against the record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="wrap nav">
+  <a class="name" href="/">Josh Morales</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/portfolio/" aria-current="page">Work</a></li>
+    <li><a href="/blog/">Writing</a></li>
+    <li><a href="https://cal.com/joshmorales-ai">Book a call</a></li>
+  </ul></nav>
+</header>
+<main>
+<style>
+  .rec { list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: 0.9375rem; }
+  .rec li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--rule); border-radius: 3px; transition: background 0.12s; }
+  .rec .f { color: var(--haze); font-size: 0.8125rem; padding-top: 0.1rem; }
+  .rec .empty { color: var(--haze); font-style: italic; }
+  .rec li.hit { background: #D5EDEB; }
+  .pk h4 { font-family: var(--display); font-size: 0.9375rem; margin: 1.1rem 0 0.3rem; color: var(--slate); font-weight: 600; }
+  .pk h4:first-child { margin-top: 0; }
+  .pk span.s { cursor: pointer; border-radius: 3px; padding: 0.05em 0.1em; }
+  .pk span.s:hover, .pk span.s.on { background: #D5EDEB; }
+  .pk span.s.bad { background: #FBDDD3; text-decoration: underline wavy #C2410C; }
+  .pk p { font-size: 1rem; line-height: 1.6; }
+  .chk { list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: 0.9375rem; }
+  .chk li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+  .chk b.pass { color: var(--teal-deep); } .chk b.fail { color: #B93A0A; }
+</style>
+<div class="wrap">
+  <section style="padding-top:3.5rem">
+    <p class="small"><a href="/portfolio/">Work</a></p>
+    <h1 style="margin-top:0.5rem;max-width:12ch">Briefing prep agent</h1>
+    <p class="lede" style="margin-top:1.5rem">Before an executive visit, someone reads the account record and writes a packet: who is coming, what they care about, what they own, and what is still open. This agent drafts that packet and proves where each sentence came from.</p>
+    <dl class="spec">
+      <div><dt>What this is</dt><dd>A demo I built to show how I design and test an agent. Not client work.</dd></div>
+      <div><dt>Data</dt><dd>Made-up health systems and people</dd></div>
+      <div><dt>The packet</dt><dd>A recorded output. Claude wrote it from the prompt and record on this page.</dd></div>
+      <div><dt>The checks</dt><dd>Run live in your browser</dd></div>
+    </dl>
+  </section>
+
+  <section style="padding-top:3rem">
+    <div class="filters" style="justify-content:space-between">
+      <div><label id="l-acct">Account</label><span class="seg" role="group" aria-labelledby="l-acct" id="f-acct"></span></div>
+      <button type="button" class="btn quiet" id="break" aria-pressed="false">Add a made-up claim to the packet</button>
+    </div>
+    <div class="split" style="gap:1rem">
+      <figure class="exhibit">
+        <h3>Account record</h3>
+        <p class="small">What the agent is allowed to read.</p>
+        <ul class="rec" id="rec" style="margin-top:0.75rem"></ul>
+      </figure>
+      <figure class="exhibit">
+        <h3>Briefing packet</h3>
+        <p class="small">Point at a sentence to see its source in the record.</p>
+        <div class="pk" id="pk" style="margin-top:0.75rem"></div>
+      </figure>
+    </div>
+    <figure class="exhibit" style="margin-top:1rem">
+      <h3 id="chk-title">Checks</h3>
+      <ul class="chk" id="chk" style="margin-top:0.5rem"></ul>
+    </figure>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps prose" style="max-width:72ch">
+      <li><div><h3>Read only the record</h3><p>The agent gets the account record and nothing else. It has no web search and no memory of other accounts, so it has no place to pick up a fact the team cannot trace.</p></div></li>
+      <li><div><h3>List the gaps first</h3><p>Before it writes, the agent lists the fields that are empty. Each gap goes into the packet as a question for the account owner. An empty field never becomes a guess.</p></div></li>
+      <li><div><h3>Write each sentence with its source</h3><p>Every sentence ends with the names of the fields it used. The page hides those tags and uses them to draw the link you see when you point at a sentence.</p></div></li>
+      <li><div><h3>Check the draft with code</h3><p>Four checks run on every draft. They are plain code and do not use AI, so they give the same answer each time. A draft that fails a check does not go to the team.</p></div></li>
+      <li><div><h3>A person approves it</h3><p>The checks catch invented facts. They do not judge tone or strategy. The briefing lead reads the packet and decides what to use.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>The instructions the agent runs on</h2>
+      <div>
+        <pre id="prompt"></pre>
+        <p class="caption">This is the full system prompt. The record is sent as the user message.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>In real use</h2>
+      <div class="prose">
+        <p>On this page the record is a fixed sample. In a briefing program, the same design would read the visit request from the briefing platform and the account fields from the sales system, then post the packet back to the visit record for the briefing lead to approve.</p>
+        <p>The test set would grow with use. Each time a person corrects a packet, the correction becomes a new test case, and the agent must pass all of them again before any change to its instructions goes live.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var ACCTS = {
+    'Meridian Valley Health': {
+      rec: [
+        ['visit_date', 'Visit date', 'March 18, 2027'],
+        ['visit_purpose', 'Visit purpose', 'Evaluate CT replacement across 3 sites'],
+        ['attendees', 'Attendees', 'Dr. Elena Park, Chief Medical Officer; Marcus Hale, VP Imaging Services; Priya Raman, Director of Capital Planning'],
+        ['account_size', 'Account size', '5 hospitals, 14 outpatient imaging sites'],
+        ['installed_ct', 'Installed CT', '9 CT scanners, 6 older than 10 years'],
+        ['installed_mri', 'Installed MRI', '7 MRI scanners, average age 6 years'],
+        ['priority_1', 'Stated priority 1', 'Cut outpatient CT wait from 9 days to 4'],
+        ['priority_2', 'Stated priority 2', 'Reduce repeat scans'],
+        ['open_opportunity', 'Open opportunity', 'CT fleet replacement, 3 units, stage: evaluation'],
+        ['service_cases', 'Open service cases', '2 open cases, both CT'],
+        ['last_visit', 'Last site visit', 'October 2026. Concern raised: downtime on 2 CT units at the main campus'],
+        ['service_contract', 'Service contract', 'Renews September 2027'],
+        ['budget_cycle', 'Budget cycle', ''],
+        ['competitor', 'Competitor in account', '']
+      ],
+      pk: [
+        ['Who is coming', [
+          ['Three leaders attend on March 18, 2027: Dr. Elena Park, Chief Medical Officer; Marcus Hale, VP Imaging Services; and Priya Raman, Director of Capital Planning.', ['attendees', 'visit_date']],
+          ['The purpose of the visit is to evaluate CT replacement across 3 sites.', ['visit_purpose']]]],
+        ['What they care about', [
+          ['Their first stated priority is to cut the outpatient CT wait from 9 days to 4.', ['priority_1']],
+          ['Their second stated priority is to reduce repeat scans.', ['priority_2']]]],
+        ['What they have today', [
+          ['The system has 5 hospitals and 14 outpatient imaging sites.', ['account_size']],
+          ['It runs 9 CT scanners, and 6 of them are older than 10 years.', ['installed_ct']],
+          ['It runs 7 MRI scanners with an average age of 6 years.', ['installed_mri']]]],
+        ['What is open', [
+          ['There are 2 open service cases, and both are on CT.', ['service_cases']],
+          ['At the last site visit, in October 2026, they raised downtime on 2 CT units at the main campus.', ['last_visit']],
+          ['The open opportunity is a CT fleet replacement of 3 units, in the evaluation stage.', ['open_opportunity']],
+          ['The service contract renews in September 2027.', ['service_contract']]]],
+        ['Suggested agenda', [
+          ['Start with the 2 open CT service cases and the downtime concern, before any product discussion.', ['service_cases', 'last_visit']],
+          ['Then show how replacement units bear on the goal to cut the CT wait from 9 days to 4.', ['priority_1', 'open_opportunity']],
+          ['Close with a replacement timeline for the Director of Capital Planning, set against the September 2027 contract renewal.', ['attendees', 'service_contract']]]],
+        ['Ask the account owner before the visit', [
+          ['The record has no budget cycle.', ['budget_cycle']],
+          ['The record has no competitor information, so this packet does not name one.', ['competitor']]]]
+      ],
+      bad: ['They plan to buy 12 units this quarter with a budget of $18 million.', ['open_opportunity']]
+    },
+    'Northgate Regional': {
+      rec: [
+        ['visit_date', 'Visit date', 'April 7, 2027'],
+        ['visit_purpose', 'Visit purpose', 'First visit. Learn about women\'s imaging options'],
+        ['attendees', 'Attendees', 'Dana Whitfield, Chief Operating Officer; Dr. Samuel Ortiz, Chair of Radiology'],
+        ['account_size', 'Account size', '2 hospitals, 5 outpatient imaging sites'],
+        ['installed_mammo', 'Installed mammography', '4 mammography units, none from us'],
+        ['priority_1', 'Stated priority 1', 'Open a breast center in 2028'],
+        ['priority_2', 'Stated priority 2', ''],
+        ['open_opportunity', 'Open opportunity', ''],
+        ['service_cases', 'Open service cases', '0 open cases'],
+        ['last_visit', 'Last site visit', ''],
+        ['service_contract', 'Service contract', '']
+      ],
+      pk: [
+        ['Who is coming', [
+          ['Two leaders attend on April 7, 2027: Dana Whitfield, Chief Operating Officer, and Dr. Samuel Ortiz, Chair of Radiology.', ['attendees', 'visit_date']],
+          ['This is their first visit, and they want to learn about women\'s imaging options.', ['visit_purpose']]]],
+        ['What they care about', [
+          ['Their stated priority is to open a breast center in 2028.', ['priority_1']]]],
+        ['What they have today', [
+          ['The system has 2 hospitals and 5 outpatient imaging sites.', ['account_size']],
+          ['It runs 4 mammography units, and none of them are from us.', ['installed_mammo']]]],
+        ['What is open', [
+          ['There are 0 open service cases.', ['service_cases']]]],
+        ['Suggested agenda', [
+          ['Because this is a first visit, start by asking about the plan for the 2028 breast center before showing any equipment.', ['visit_purpose', 'priority_1']],
+          ['Then cover mammography options against the 4 units they run today.', ['installed_mammo']]]],
+        ['Ask the account owner before the visit', [
+          ['The record has no second priority.', ['priority_2']],
+          ['The record has no open opportunity, so this packet does not describe a deal.', ['open_opportunity']],
+          ['The record has no last site visit.', ['last_visit']],
+          ['The record has no service contract.', ['service_contract']]]]
+      ],
+      bad: ['They told us the budget for the breast center is $40 million.', ['priority_1']]
+    }
+  };
+  var SECTIONS = ['Who is coming', 'What they care about', 'What they have today', 'What is open', 'Suggested agenda', 'Ask the account owner before the visit'];
+  var PROMPT = 'You prepare briefing packets for an executive briefing team.\n\nYou get one account record. Use only that record. Do not use outside knowledge about the customer, the people, or the market.\n\nSteps:\n1. List every field that is empty.\n2. Write the packet in these six sections, in this order:\n   ' + SECTIONS.join('; ') + '.\n3. End every sentence with the field names it used, in square brackets. Example: [installed_ct]\n4. Copy numbers, dates, names, and titles exactly as the record gives them. Do not round, estimate, or combine numbers.\n5. Put each empty field in the last section as a plain statement that the record does not have it. Do not guess its value anywhere in the packet.\n6. In "Suggested agenda", each item must follow from fields in the record. Name those fields.\n7. If the record does not support a sentence, do not write the sentence.\n\nWrite short, plain sentences. No sales language.';
+  document.getElementById('prompt').textContent = PROMPT;
+
+  var cur = Object.keys(ACCTS)[0], broken = false;
+  var recEl = document.getElementById('rec'), pkEl = document.getElementById('pk'), chkEl = document.getElementById('chk');
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function sentences() {
+    var A = ACCTS[cur], out = [];
+    A.pk.forEach(function (sec) { sec[1].forEach(function (s) { out.push({ sec: sec[0], text: s[0], src: s[1] }); }); });
+    if (broken) out.splice(5, 0, { sec: A.pk[2][0], text: A.bad[0], src: A.bad[1], injected: true });
+    return out;
+  }
+  function nums(s) { return (s.match(/\d[\d,.]*\d|\d/g) || []).map(function (n) { return n.replace(/[.,]$/, ''); }); }
+  function runChecks() {
+    var A = ACCTS[cur], S = sentences(), R = {}, bad = {};
+    A.rec.forEach(function (f) { R[f[0]] = f[2]; });
+    var empty = A.rec.filter(function (f) { return !f[2]; }).map(function (f) { return f[0]; });
+    // 1. every sentence cites at least one field that exists
+    var c1 = S.filter(function (s) { return !s.src.length || s.src.some(function (k) { return !(k in R); }); });
+    // 2. every number in a sentence appears in the fields it cites
+    var c2 = S.filter(function (s) { var pool = nums(s.src.map(function (k) { return R[k] || ''; }).join(' ')); return nums(s.text).some(function (n) { return pool.indexOf(n) < 0; }); });
+    // 3. all six sections present, in order
+    var secs = []; S.forEach(function (s) { if (secs.indexOf(s.sec) < 0) secs.push(s.sec); });
+    var c3 = secs.join('|') === SECTIONS.join('|');
+    // 4. each empty field is flagged in the last section and used nowhere else
+    var last = SECTIONS[5], c4 = empty.filter(function (k) {
+      var flagged = S.some(function (s) { return s.sec === last && s.src.indexOf(k) > -1; });
+      var used = S.some(function (s) { return s.sec !== last && s.src.indexOf(k) > -1; });
+      return !flagged || used;
+    });
+    c1.concat(c2).forEach(function (s) { bad[s.text] = 1; });
+    return { S: S, bad: bad, rows: [
+      [!c1.length, 'Every sentence names a source field that exists in the record.', S.length - c1.length + ' of ' + S.length + ' sentences'],
+      [!c2.length, 'Every number in the packet appears in the field the sentence cites.', c2.length ? c2.length + ' sentence with a number that is not in its source' : 'No unsupported numbers'],
+      [c3, 'All six sections are present and in order.', secs.length + ' of 6 sections'],
+      [!c4.length, 'Each empty field is flagged for the account owner and is not used as a fact.', empty.length + ' empty fields, ' + (empty.length - c4.length) + ' flagged']
+    ] };
+  }
+  function render() {
+    var A = ACCTS[cur];
+    recEl.innerHTML = A.rec.map(function (f) { return '<li data-k="' + f[0] + '"><span class="f">' + f[1] + '</span><span' + (f[2] ? '' : ' class="empty"') + '>' + (f[2] ? esc(f[2]) : 'Empty') + '</span></li>'; }).join('');
+    var C = runChecks(), html = '', sec = '';
+    C.S.forEach(function (s) {
+      if (s.sec !== sec) { html += (sec ? '</p>' : '') + '<h4>' + s.sec + '</h4><p>'; sec = s.sec; }
+      html += '<span class="s' + (C.bad[s.text] ? ' bad' : '') + '" tabindex="0" data-src="' + s.src.join(',') + '">' + esc(s.text) + '</span> ';
+    });
+    pkEl.innerHTML = html + '</p>';
+    var fails = C.rows.filter(function (r) { return !r[0]; }).length;
+    document.getElementById('chk-title').textContent = fails ? 'Checks: ' + fails + ' failed. This draft is blocked.' : 'Checks: all 4 passed';
+    chkEl.innerHTML = C.rows.map(function (r) { return '<li><b class="' + (r[0] ? 'pass' : 'fail') + '">' + (r[0] ? 'Pass' : 'Fail') + '</b><span>' + r[1] + '<br><span class="small">' + r[2] + '</span></span></li>'; }).join('');
+    pkEl.querySelectorAll('.s').forEach(function (el) {
+      function on() { var ks = el.dataset.src.split(','); recEl.querySelectorAll('li').forEach(function (li) { li.classList.toggle('hit', ks.indexOf(li.dataset.k) > -1); }); el.classList.add('on'); }
+      function off() { recEl.querySelectorAll('li').forEach(function (li) { li.classList.remove('hit'); }); el.classList.remove('on'); }
+      el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off); el.addEventListener('focus', on); el.addEventListener('blur', off);
+    });
+  }
+  var box = document.getElementById('f-acct');
+  Object.keys(ACCTS).forEach(function (name, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.setAttribute('aria-pressed', i === 0);
+    b.onclick = function () { cur = name; box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); };
+    box.appendChild(b);
+  });
+  var br = document.getElementById('break');
+  br.onclick = function () { broken = !broken; br.setAttribute('aria-pressed', broken); br.textContent = broken ? 'Remove the made-up claim' : 'Add a made-up claim to the packet'; render(); };
+  render();
+})();
+</script>
+
+</main>
+<footer class="wrap foot small">
+  <span>Josh Morales, Pembroke Pines, Florida</span>
+  <span><a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></span>
+  <span><a href="https://cal.com/joshmorales-ai">Book a call</a></span>
+</footer>
+</body>
+</html>

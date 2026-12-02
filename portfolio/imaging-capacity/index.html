@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imaging capacity dashboard | Josh Morales</title>
+<meta name="description" content="An interactive imaging access and capacity dashboard on made-up data, based on metrics built for imaging executives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="wrap nav">
+  <a class="name" href="/">Josh Morales</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/portfolio/" aria-current="page">Work</a></li>
+    <li><a href="/blog/">Writing</a></li>
+    <li><a href="https://cal.com/joshmorales-ai">Book a call</a></li>
+  </ul></nav>
+</header>
+<main>
+<div class="wrap">
+  <section style="padding-top:3.5rem">
+    <p class="small"><a href="/portfolio/">Work</a></p>
+    <h1 style="margin-top:0.5rem;max-width:14ch">Imaging capacity dashboard</h1>
+    <p class="lede" style="margin-top:1.5rem">Imaging leaders ask the same questions every week. How long does a patient wait? Which scanners are full? Where can we add volume today? I built the metrics and dashboards that answer them for a health system's outpatient imaging line.</p>
+    <dl class="spec">
+      <div><dt>My part</dt><dd>Metric definitions, data model, dashboards, executive readouts</dd></div>
+      <div><dt>Users</dt><dd>Senior imaging and outpatient executives</dd></div>
+      <div><dt>Real version</dt><dd>Tableau on the health system's scheduling data</dd></div>
+      <div><dt>This page</dt><dd>A rebuild in plain HTML and JavaScript</dd></div>
+    </dl>
+  </section>
+
+  <section style="padding-top:3rem">
+    <div class="filters" style="justify-content:space-between">
+      <h2 style="margin:0">Outpatient imaging, last 12 weeks</h2>
+      <span class="madeup">Made-up sites and numbers</span>
+    </div>
+    <div class="filters">
+      <div><label id="l-mod">Modality</label><span class="seg" role="group" aria-labelledby="l-mod" id="f-mod"></span></div>
+      <div><label id="l-site">Site</label><span class="seg" role="group" aria-labelledby="l-site" id="f-site"></span></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="grid2" style="margin-top:1rem">
+      <figure class="exhibit">
+        <h3>Days to the third next available appointment</h3>
+        <p class="small">Lower is better. Weekly median.</p>
+        <div class="scroll"><svg id="line" viewBox="0 0 560 280" role="img" aria-label="Line chart of days to third next available appointment by modality over 12 weeks" style="margin-top:0.5rem;min-width:460px;display:block"></svg></div>
+        <div class="legend" id="line-legend"></div>
+      </figure>
+      <figure class="exhibit">
+        <h3>Scanner utilization by site</h3>
+        <p class="small">Scanned hours as a share of staffed hours, latest week.</p>
+        <div class="scroll" style="margin-top:0.75rem"><table id="heat" style="min-width:430px"></table></div>
+        <div class="legend"><span><i style="background:#D5EDEB"></i>Under 65%</span><span><i style="background:#9DD3CF"></i>65 to 74%</span><span><i style="background:#5FB3AE"></i>75 to 84%</span><span><i style="background:#2A8F8A"></i>85 to 91%</span><span><i style="background:#0B6A66"></i>92% and over</span></div>
+      </figure>
+    </div>
+    <figure class="exhibit" style="margin-top:1rem">
+      <h3>Open appointment slots in the next 7 days</h3>
+      <p class="small">Where volume can be added now.</p>
+      <div class="scroll"><svg id="bars" viewBox="0 0 1060 250" role="img" aria-label="Bar chart of open slots in the next 7 days by site" style="margin-top:0.5rem;min-width:640px;display:block"></svg></div>
+    </figure>
+    <details style="margin-top:1rem"><summary>Show the numbers as a table</summary>
+      <div class="scroll" style="margin-top:0.75rem"><table id="tbl"></table></div>
+    </details>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>How the metrics are defined</h2>
+      <div class="prose">
+        <p>A dashboard is only as good as its definitions. Before I build a chart, I write each metric down in one sentence and get the service line to agree with it.</p>
+        <p><strong>Third next available appointment.</strong> The number of days from today to the third open slot. The first and second open slots are often there because of a late cancellation, so the third one shows the true wait.</p>
+        <p><strong>Utilization.</strong> Hours a scanner was in use, divided by the hours it was staffed. A scanner at 95% has no room for add-on patients. A scanner at 60% is a cost with no volume.</p>
+        <p><strong>Open slots, next 7 days.</strong> Bookable appointments that are still empty. This is the number a scheduler can act on today.</p>
+        <p><strong>No-show rate.</strong> Booked appointments where the patient did not arrive, divided by all booked appointments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>What changed for the executives</h2>
+      <div class="prose">
+        <p>Before this work, leaders had no single view of capacity across the imaging sites. Each question started a new data request. The projects I led gave them that view for the first time, and I presented the results to them directly.</p>
+        <p>I was the main analyst for the imaging service line for about two years. When the health system changed record systems, my team and I mapped each metric from the old system to the new one so the numbers stayed comparable.</p>
+        <p>The real dashboards use protected data, so I cannot show them. The sites, volumes, and trends on this page are invented, but the questions, the metric definitions, and the layout follow the real work.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="tip" id="tip" role="status"></div>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var SITES = ['Coral Ridge', 'Bayfront', 'Palm Grove', 'Westlake', 'Harbor Point', 'Cypress Park'];
+  var MODS = ['MRI', 'CT', 'Ultrasound', 'Mammography'];
+  var COLOR = { MRI: '#0A9189', CT: '#D9962F', Ultrasound: '#5B5BD6', Mammography: '#C2410C' };
+  var WEEKS = 12, seed = 42;
+  function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+  // made-up data: one record per site x modality with 12 weekly values
+  var base = { MRI: [11, .9], CT: [4, .8], Ultrasound: [6, .74], Mammography: [9, .84] }, D = [];
+  SITES.forEach(function (s, si) {
+    MODS.forEach(function (m) {
+      var skew = 0.7 + rnd() * 0.7, trend = (rnd() - 0.55) * 0.5, wait = [], util = [];
+      for (var w = 0; w < WEEKS; w++) {
+        wait.push(Math.max(1, Math.round(base[m][0] * skew + trend * w + (rnd() - .5) * 2)));
+        util.push(Math.min(.99, Math.max(.48, base[m][1] * (0.82 + skew * .2) + (rnd() - .5) * .06)));
+      }
+      var u = util[WEEKS - 1];
+      D.push({ site: s, mod: m, wait: wait, util: util, open: Math.round((1 - u) * (m === 'Ultrasound' ? 260 : m === 'CT' ? 210 : 150) + rnd() * 8), noshow: 0.04 + rnd() * 0.07, booked: Math.round(120 + rnd() * 200) });
+    });
+  });
+  var F = { mod: 'All', site: 'All' };
+  function rowsFor() { return D.filter(function (d) { return (F.mod === 'All' || d.mod === F.mod) && (F.site === 'All' || d.site === F.site); }); }
+  function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); var n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : 0; }
+  function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / (a.length || 1); }
+  function el(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  var tip = document.getElementById('tip');
+  function showTip(ev, html) { tip.innerHTML = html; tip.classList.add('on'); var x = Math.min(ev.clientX + 14, innerWidth - 250); tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; }
+  function hideTip() { tip.classList.remove('on'); }
+
+  function seg(id, items, key) {
+    var box = document.getElementById(id);
+    ['All'].concat(items).forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = it; b.setAttribute('aria-pressed', it === 'All');
+      b.onclick = function () { F[key] = it; box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); };
+      box.appendChild(b);
+    });
+  }
+  seg('f-mod', MODS, 'mod'); seg('f-site', SITES, 'site');
+
+  function tiles(R) {
+    var L = WEEKS - 1, P = WEEKS - 5;
+    var w = median(R.map(function (d) { return d.wait[L]; })), w0 = median(R.map(function (d) { return d.wait[P]; }));
+    var u = mean(R.map(function (d) { return d.util[L]; })), u0 = mean(R.map(function (d) { return d.util[P]; }));
+    var open = R.reduce(function (a, d) { return a + d.open; }, 0);
+    var ns = R.reduce(function (a, d) { return a + d.noshow * d.booked; }, 0) / R.reduce(function (a, d) { return a + d.booked; }, 0);
+    function delta(v, unit) { var s = v > 0 ? 'Up ' : v < 0 ? 'Down ' : 'No change'; return v === 0 ? s + ' from 4 weeks ago' : s + Math.abs(v) + (Math.abs(v) === 1 ? unit.replace(/s$/, '') : unit) + ' from 4 weeks ago'; }
+    var T = [
+      ['Third next available', w + ' days', delta(Math.round((w - w0) * 10) / 10, ' days')],
+      ['Utilization', Math.round(u * 100) + '%', delta(Math.round((u - u0) * 100), ' points')],
+      ['Open slots, next 7 days', open.toLocaleString(), R.length + ' scanner groups'],
+      ['No-show rate', (ns * 100).toFixed(1) + '%', 'Latest week']
+    ];
+    document.getElementById('tiles').innerHTML = T.map(function (t) { return '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="d">' + t[2] + '</div></div>'; }).join('');
+  }
+
+  function line(R) {
+    var svg = document.getElementById('line'); svg.innerHTML = '';
+    var mods = F.mod === 'All' ? MODS : [F.mod], W = 560, H = 280, m = { l: 34, r: 96, t: 12, b: 28 };
+    var S = mods.map(function (mo) { var rr = R.filter(function (d) { return d.mod === mo; }), v = []; for (var w = 0; w < WEEKS; w++) v.push(median(rr.map(function (d) { return d.wait[w]; }))); return { mod: mo, v: v }; }).filter(function (s) { return s.v.length; });
+    var max = Math.max.apply(null, S.map(function (s) { return Math.max.apply(null, s.v); })); max = Math.ceil((max + 1) / 5) * 5;
+    function x(w) { return m.l + w * (W - m.l - m.r) / (WEEKS - 1); } function y(v) { return m.t + (1 - v / max) * (H - m.t - m.b); }
+    for (var g = 0; g <= max; g += 5) { svg.appendChild(el('line', { x1: m.l, x2: W - m.r, y1: y(g), y2: y(g), stroke: g ? '#E6ECF0' : '#B9C6CE', 'stroke-width': 1 })); svg.appendChild(el('text', { x: m.l - 8, y: y(g) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#7C8C96' }, g)); }
+    [0, 5, 11].forEach(function (w) { svg.appendChild(el('text', { x: x(w), y: H - 8, 'text-anchor': w === 0 ? 'start' : w === 11 ? 'end' : 'middle', 'font-size': 11, fill: '#7C8C96' }, w === 11 ? 'This week' : (11 - w) + ' weeks ago')); });
+    var ends = S.map(function (s) { return { s: s, y: y(s.v[WEEKS - 1]) }; }).sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    S.forEach(function (s) {
+      svg.appendChild(el('path', { d: s.v.map(function (v, w) { return (w ? 'L' : 'M') + x(w) + ' ' + y(v); }).join(''), fill: 'none', stroke: COLOR[s.mod], 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      svg.appendChild(el('circle', { cx: x(WEEKS - 1), cy: y(s.v[WEEKS - 1]), r: 4, fill: COLOR[s.mod], stroke: '#fff', 'stroke-width': 2 }));
+    });
+    ends.forEach(function (e) { svg.appendChild(el('text', { x: W - m.r + 10, y: e.y + 4, 'font-size': 12, fill: '#12222E' }, e.s.mod + ' ' + e.s.v[WEEKS - 1])); });
+    var cross = el('line', { y1: m.t, y2: H - m.b, stroke: '#12222E', 'stroke-width': 1, opacity: 0 }); svg.appendChild(cross);
+    var hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }); svg.appendChild(hit);
+    hit.addEventListener('pointermove', function (ev) {
+      var b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * W / b.width, w = Math.max(0, Math.min(WEEKS - 1, Math.round((px - m.l) / ((W - m.l - m.r) / (WEEKS - 1)))));
+      cross.setAttribute('x1', x(w)); cross.setAttribute('x2', x(w)); cross.setAttribute('opacity', .35);
+      showTip(ev, '<b>' + (w === 11 ? 'This week' : (11 - w) + ' weeks ago') + '</b><br>' + S.map(function (s) { return s.mod + ': ' + s.v[w] + ' days'; }).join('<br>'));
+    });
+    hit.addEventListener('pointerleave', function () { cross.setAttribute('opacity', 0); hideTip(); });
+    document.getElementById('line-legend').innerHTML = S.length > 1 ? S.map(function (s) { return '<span><i style="background:' + COLOR[s.mod] + '"></i>' + s.mod + '</span>'; }).join('') : '';
+  }
+
+  function heat() {
+    var cols = F.mod === 'All' ? MODS : [F.mod], sites = F.site === 'All' ? SITES : [F.site], C = ['#D5EDEB', '#9DD3CF', '#5FB3AE', '#2A8F8A', '#0B6A66'];
+    var h = '<thead><tr><th>Site</th>' + cols.map(function (c) { return '<th class="n" style="text-align:center">' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+    sites.forEach(function (s) {
+      h += '<tr><td>' + s + '</td>' + cols.map(function (c) {
+        var d = D.filter(function (r) { return r.site === s && r.mod === c; })[0], u = d.util[WEEKS - 1], q = u < .65 ? 0 : u < .75 ? 1 : u < .85 ? 2 : u < .92 ? 3 : 4;
+        return '<td style="padding:2px"><div data-t="' + s + ', ' + c + '<br>Utilization ' + Math.round(u * 100) + '%<br>Open slots, 7 days: ' + d.open + '" style="background:' + C[q] + ';color:' + (q > 2 ? '#fff' : '#12222E') + ';border-radius:4px;text-align:center;padding:0.5rem 0;font-variant-numeric:tabular-nums">' + Math.round(u * 100) + '%</div></td>';
+      }).join('') + '</tr>';
+    });
+    var t = document.getElementById('heat'); t.innerHTML = h + '</tbody>';
+    t.querySelectorAll('[data-t]').forEach(function (c) { c.addEventListener('pointermove', function (ev) { showTip(ev, c.dataset.t); }); c.addEventListener('pointerleave', hideTip); });
+  }
+
+  function bars() {
+    var svg = document.getElementById('bars'); svg.innerHTML = '';
+    var sites = F.site === 'All' ? SITES : [F.site], mods = F.mod === 'All' ? MODS : [F.mod], W = 1060, rowH = 36, m = { l: 120, r: 60, t: 6 };
+    var V = sites.map(function (s) { var parts = mods.map(function (mo) { return { mod: mo, n: D.filter(function (r) { return r.site === s && r.mod === mo; })[0].open }; }); return { site: s, parts: parts, total: parts.reduce(function (a, p) { return a + p.n; }, 0) }; }).sort(function (a, b) { return b.total - a.total; });
+    var max = Math.max.apply(null, V.map(function (v) { return v.total; }));
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (V.length * rowH + m.t + 4));
+    V.forEach(function (v, i) {
+      var y = m.t + i * rowH, x = m.l;
+      svg.appendChild(el('text', { x: m.l - 12, y: y + 20, 'text-anchor': 'end', 'font-size': 13, fill: '#12222E' }, v.site));
+      v.parts.forEach(function (p, pi) {
+        var w = p.n / max * (W - m.l - m.r), last = pi === v.parts.length - 1;
+        var r = el('rect', { x: x, y: y + 6, width: Math.max(1, w - (last ? 0 : 2)), height: 22, rx: last ? 4 : 0, fill: COLOR[p.mod] });
+        r.addEventListener('pointermove', function (ev) { showTip(ev, '<b>' + v.site + '</b><br>' + p.mod + ': ' + p.n + ' open slots'); }); r.addEventListener('pointerleave', hideTip);
+        svg.appendChild(r); x += w;
+      });
+      svg.appendChild(el('text', { x: x + 8, y: y + 21, 'font-size': 13, fill: '#12222E', 'font-weight': 600 }, v.total));
+    });
+  }
+
+  function table(R) {
+    document.getElementById('tbl').innerHTML = '<thead><tr><th>Site</th><th>Modality</th><th class="n">Third next available (days)</th><th class="n">Utilization</th><th class="n">Open slots, 7 days</th><th class="n">No-show rate</th></tr></thead><tbody>' +
+      R.map(function (d) { return '<tr><td>' + d.site + '</td><td>' + d.mod + '</td><td class="n">' + d.wait[WEEKS - 1] + '</td><td class="n">' + Math.round(d.util[WEEKS - 1] * 100) + '%</td><td class="n">' + d.open + '</td><td class="n">' + (d.noshow * 100).toFixed(1) + '%</td></tr>'; }).join('') + '</tbody>';
+  }
+  function render() { var R = rowsFor(); tiles(R); line(R); heat(); bars(); table(R); }
+  render();
+})();
+</script>
+
+</main>
+<footer class="wrap foot small">
+  <span>Josh Morales, Pembroke Pines, Florida</span>
+  <span><a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></span>
+  <span><a href="https://cal.com/joshmorales-ai">Book a call</a></span>
+</footer>
+</body>
+</html>

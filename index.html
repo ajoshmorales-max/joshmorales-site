@@ -1,383 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Josh Morales | AI Implementation Specialist</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #FAFAFA;
-            --text-main: #1A1A2E;
-            --text-secondary: #555570;
-            --text-muted: #8B8B9E;
-            --accent: #0D9488;
-            --accent-light: #14B8A6;
-            --border: #E5E5EA;
-            --font-heading: 'Outfit', sans-serif;
-            --font-body: 'Manrope', sans-serif;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            font-family: var(--font-body);
-            font-weight: 400;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow: hidden;
-        }
-        body.loaded { overflow: auto; }
-        ::selection { background: var(--accent); color: #fff; }
-        a { text-decoration: none; color: inherit; }
-        h1, h2 { font-family: var(--font-heading); letter-spacing: -0.025em; line-height: 1.1; font-weight: 500; color: var(--text-main); }
-        h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
-        h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); }
-        p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); color: var(--text-secondary); }
-        .container { width: 90%; max-width: 900px; margin: 0 auto; }
-
-        /* ==========================================
-           INTRO ANIMATION
-           ========================================== */
-        .intro-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            background: #FAFAFA;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .intro-overlay.fade-out {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .intro-text {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2.5rem;
-            overflow: hidden;
-        }
-
-        .intro-line {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-main);
-            opacity: 0;
-            transform: translateY(100%);
-            display: block;
-        }
-        .intro-line-1 {
-            font-size: clamp(0.85rem, 1.5vw, 1rem);
-            letter-spacing: 0.25em;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
-        .intro-line-2 {
-            font-size: clamp(0.9rem, 1.5vw, 1.15rem);
-            letter-spacing: 0.18em;
-            line-height: 1.4;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            font-weight: 400;
-            padding-left: 2.5rem;
-            border-left: 2px solid var(--border);
-            white-space: nowrap;
-        }
-        .intro-line-3 {
-            font-size: clamp(2.5rem, 7vw, 5.5rem);
-            letter-spacing: 0.02em;
-            line-height: 1.05;
-        }
-        .intro-line-3 .accent {
-            color: var(--accent);
-        }
-
-        /* Thin accent line that wipes across */
-        .intro-wipe {
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            margin: 1.5rem auto 0;
-            transition: none;
-        }
-
-        /* Intro logo (appears above main text) */
-        .intro-logo {
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            opacity: 0;
-            transform: translateY(15px);
-        }
-        .intro-logo-mark {
-            font-family: var(--font-heading);
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            font-weight: 600;
-            color: var(--accent);
-            letter-spacing: -0.04em;
-        }
-        .intro-logo-text {
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            text-align: left;
-        }
-        .intro-logo-name {
-            font-family: var(--font-heading);
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-main);
-        }
-        .intro-logo-tagline {
-            font-family: var(--font-body);
-            font-size: clamp(0.7rem, 1.2vw, 1rem);
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
-        .intro-logo.animate-in {
-            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* Animate classes */
-        .intro-line.animate-in {
-            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .intro-wipe.animate-in {
-            animation: wipeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(60px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes wipeIn {
-            from { width: 0; }
-            to { width: min(200px, 30vw); }
-        }
-
-        /* ==========================================
-           MAIN SITE (hidden until intro finishes)
-           ========================================== */
-        .site-content {
-            opacity: 0;
-            transition: opacity 0.6s ease 0.3s;
-        }
-        .site-content.visible {
-            opacity: 1;
-        }
-
-        /* Nav */
-        nav { padding: 2rem 0; display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; gap: 0.75rem; }
-        .logo-mark { font-family: var(--font-heading); font-size: 0.9rem; font-weight: 600; color: var(--accent); letter-spacing: -0.04em; }
-        .logo-text { display: flex; flex-direction: column; gap: 0.1rem; }
-        .logo-name { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-main); }
-        .logo-tagline { font-family: var(--font-body); font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); font-weight: 400; }
-
-        /* Button */
-        .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.6rem; background: var(--accent); color: #fff; font-family: var(--font-heading); font-size: 0.9rem; font-weight: 500; border-radius: 8px; border: none; cursor: pointer; transition: background 0.25s ease, transform 0.25s ease; }
-        .btn:hover { background: var(--accent-light); transform: translateY(-1px); }
-        .btn-large { padding: 1.1rem 2.2rem; font-size: 1.05rem; border-radius: 10px; }
-
-        /* Hero */
-        .hero { padding: 12vh 0 10vh; }
-        .hero h1 { margin-bottom: 1.75rem; }
-        .hero h1 em { font-style: italic; color: var(--accent); }
-        .hero > p { font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 680px; line-height: 1.65; color: var(--text-secondary); }
-
-        /* Divider */
-        .divider { height: 1px; width: 100%; background: var(--border); margin: 6rem 0; }
-
-        /* About */
-        .about { padding-bottom: 2rem; }
-        .about-label { font-family: var(--font-heading); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 500; margin-bottom: 1.5rem; }
-        .about-layout { display: flex; align-items: flex-start; gap: 3rem; }
-        .about-content { flex: 1 1 0%; }
-        .about-content p { font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 680px; line-height: 1.7; color: var(--text-secondary); }
-        .about .highlight-name { color: var(--text-main); font-weight: 500; }
-        .about-video-wrap {
-            flex: 0 0 220px;
-            max-width: 220px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-        .about-video-wrap video {
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: 16px;
-        }
-        @media (max-width: 768px) {
-            .about-layout { flex-direction: column; align-items: center; }
-            .about-video-wrap { flex: none; max-width: 180px; order: -1; }
-        }
-
-        /* CTA */
-        .cta-section { text-align: center; padding: 8rem 0 6rem; }
-        .cta-section h2 { margin-bottom: 1.25rem; }
-        .cta-section p { margin-bottom: 2.5rem; font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 550px; margin-left: auto; margin-right: auto; }
-
-        /* Footer */
-        footer { padding: 3rem 0; text-align: center; border-top: 1px solid var(--border); }
-        footer p { font-size: 0.85rem; color: var(--text-muted); }
-
-        /* Scroll reveal */
-        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.2s; }
-        .delay-3 { transition-delay: 0.3s; }
-
-        /* Mobile */
-        @media (max-width: 768px) {
-            .hero { padding: 8vh 0 6vh; }
-            nav { padding: 1.25rem 0; }
-            .divider { margin: 4rem 0; }
-            .cta-section { padding: 5rem 0 4rem; }
-            .intro-text { flex-direction: column; gap: 1.5rem; align-items: center; }
-            .intro-line-2 { border-left: none; padding-left: 0; border-top: 2px solid var(--border); padding-top: 1.2rem; text-align: center; }
-        }
-
-        /* Reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            .intro-overlay { display: none; }
-            .site-content { opacity: 1; transition: none; }
-            body { overflow: auto; }
-            .reveal { opacity: 1; transform: none; transition: none; }
-            .btn { transition: none; }
-            .btn:hover { transform: none; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josh Morales | AI agents and reporting tools for operations teams</title>
+<meta name="description" content="Josh Morales builds AI agents, dashboards, and workflows for healthcare operations teams and small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-
-    <!-- INTRO ANIMATION -->
-    <div class="intro-overlay" id="introOverlay">
-        <div class="intro-text">
-            <div class="intro-logo" id="introLogo">
-                <div class="intro-logo-mark">JM</div>
-                <div class="intro-logo-text">
-                    <div class="intro-logo-name">Josh Morales</div>
-                    <div class="intro-logo-tagline">AI Implementation</div>
-                </div>
-            </div>
-            <span class="intro-line intro-line-2" id="line2">The AI Era Is <span class="accent">Here.</span></span>
-        </div>
+<header class="wrap nav">
+  <a class="name" href="/">Josh Morales</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/portfolio/">Work</a></li>
+    <li><a href="/blog/">Writing</a></li>
+    <li><a href="https://cal.com/joshmorales-ai">Book a call</a></li>
+  </ul></nav>
+</header>
+<main>
+<div class="wrap">
+  <section style="padding-top:3.5rem">
+    <div class="split" style="align-items:end">
+      <div>
+        <h1>I build the AI agents, dashboards, and workflows that operations teams use every day.</h1>
+      </div>
+      <p class="lede">I'm Josh Morales, an analyst at a South Florida health system. I find the manual work, build the tool that replaces it, test it against known answers, and train the people who use it.</p>
     </div>
 
-    <!-- MAIN SITE -->
-    <div class="site-content" id="siteContent">
-        <div class="container">
-            <nav>
-                <div class="logo">
-                    <div class="logo-mark">JM</div>
-                    <div class="logo-text">
-                        <div class="logo-name">Josh Morales</div>
-                        <div class="logo-tagline">AI Implementation</div>
-                    </div>
-                </div>
-                <div style="display:flex;align-items:center;gap:1rem;"><a href="/portfolio/" style="font-family:var(--font-heading);font-size:0.85rem;font-weight:500;color:var(--text-secondary);transition:color 0.25s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Portfolio</a><a href="/blog/" style="font-family:var(--font-heading);font-size:0.85rem;font-weight:500;color:var(--text-secondary);transition:color 0.25s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">Blog</a><a href="https://cal.com/joshmorales-ai" class="btn">Book a Call</a></div>
-            </nav>
-
-            <section class="hero">
-                <h1 class="reveal">Most businesses have no idea what AI can <em>realistically</em> do today.</h1>
-                <p class="reveal delay-2">The gap between what AI can do and what businesses are actually using it for is massive. I close that gap.</p>
-            </section>
-
-            <div class="divider reveal"></div>
-
-            <section class="about">
-                <div class="about-label reveal">About</div>
-                <div class="about-layout">
-                    <div class="about-content">
-                        <p class="reveal delay-1">I'm <span class="highlight-name">Josh Morales</span>. I work with small businesses to identify where AI fits into their operations and build the systems to make it run. Most owners I talk to know they should be doing <em>something</em> with AI &mdash; my job is figuring out exactly what.</p>
-                    </div>
-                    <div class="about-video-wrap reveal delay-2">
-                        <video autoplay muted loop playsinline disablepictureinpicture>
-                            <source src="avatar-video.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                </div>
-            </section>
-
-            <div class="divider reveal"></div>
-
-            <section class="cta-section">
-                <h2 class="reveal">What would you automate first,<br>if you knew it would actually work?</h2>
-                <p class="reveal delay-1">Book a free 30-minute call. Most people walk away with a clearer picture of where AI fits &mdash; and where it doesn&rsquo;t.</p>
-                <a href="https://cal.com/joshmorales-ai" class="btn btn-large reveal delay-2">Book a Discovery Call <span>&rarr;</span></a>
-            </section>
-
-            <footer>
-                <p>&copy; 2026 Josh Morales. All rights reserved.</p>
-            </footer>
+    <figure class="exhibit" style="margin-top:3rem">
+      <div class="filters" style="justify-content:space-between;margin-bottom:1rem">
+        <h3 id="ex-title">A chart audit, done by hand</h3>
+        <div class="seg" role="group" aria-label="Audit method">
+          <button type="button" aria-pressed="true" data-mode="hand">By hand</button>
+          <button type="button" aria-pressed="false" data-mode="agent">With the agent</button>
         </div>
+      </div>
+      <svg id="audit" viewBox="0 0 1060 250" role="img" aria-labelledby="ex-title ex-cap"></svg>
+      <figcaption id="ex-cap">Each square is one patient chart in a week. The quality team could audit about 20 of them by hand, and the results came about a month later. The grid is an illustration, not a patient count.</figcaption>
+    </figure>
+  </section>
+
+  <section id="work">
+    <h2>Work</h2>
+    <ul class="rows">
+  <li><a href="/portfolio/imaging-capacity/">
+    <div>
+      <h3>Imaging capacity dashboard</h3>
+      <p>How long a patient waits for an MRI, how full each scanner is, and where open slots sit this week. Built from the metrics I developed for imaging executives.</p>
+      <span class="kind">Interactive dashboard on made-up data</span>
     </div>
+    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120" role="img">
+      <g id="t-heat"></g>
+      <script>(function(){var g=document.currentScript.previousElementSibling,v=[.62,.71,.83,.91,.78,.66,.88,.94,.73,.58,.69,.81,.86,.97,.76,.64,.72,.9,.84,.6,.55,.79,.87,.93],c=['#D5EDEB','#9DD3CF','#5FB3AE','#2A8F8A','#0B6A66'],i=0;for(var r=0;r<4;r++)for(var k=0;k<6;k++){var x=v[i++],q=x<.65?0:x<.75?1:x<.85?2:x<.92?3:4,e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',k*54);e.setAttribute('y',r*31);e.setAttribute('width',50);e.setAttribute('height',27);e.setAttribute('rx',3);e.setAttribute('fill',c[q]);g.appendChild(e);}})();</script>
+    </svg></div>
+  </a></li>
+  <li><a href="/portfolio/briefing-agent/">
+    <div>
+      <h3>Briefing prep agent</h3>
+      <p>An agent that reads an account record and drafts the packet a team needs before an executive visit. Every sentence links to the field it came from, and missing data is flagged, not filled in.</p>
+      <span class="kind">Demo build with a recorded run and live checks</span>
+    </div>
+    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120">
+      <rect x="0" y="6" width="120" height="108" rx="4" fill="#EAF0F3"/>
+      <g fill="#B9C6CE"><rect x="12" y="20" width="70" height="7" rx="2"/><rect x="12" y="38" width="92" height="7" rx="2"/><rect x="12" y="74" width="56" height="7" rx="2"/><rect x="12" y="92" width="84" height="7" rx="2"/></g>
+      <rect x="12" y="56" width="80" height="7" rx="2" fill="#0B7A75"/>
+      <path d="M96 59.5 C150 59.5 150 47.5 196 47.5" fill="none" stroke="#0B7A75" stroke-width="2"/>
+      <rect x="170" y="6" width="150" height="108" rx="4" fill="#fff" stroke="#D5DDE3"/>
+      <g fill="#C9D3D9"><rect x="184" y="22" width="110" height="7" rx="2"/><rect x="184" y="66" width="96" height="7" rx="2"/><rect x="184" y="84" width="118" height="7" rx="2"/></g>
+      <rect x="196" y="44" width="104" height="7" rx="2" fill="#0B7A75"/><circle cx="188" cy="47.5" r="4" fill="#0B7A75"/>
+    </svg></div>
+  </a></li>
+  <li><a href="/portfolio/ai-pilot-playbook/">
+    <div>
+      <h3>AI pilot playbook</h3>
+      <p>How I took a health system division's first AI pilot from a list of ideas to an agent in production. The example is a chart audit that went from about 20 charts a week to every patient, every day.</p>
+      <span class="kind">Case study with a use case scoring tool</span>
+    </div>
+    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120" id="t-dots"></svg>
+      <script>(function(){var s=document.getElementById('t-dots'),p=[7,23,41,58,66,89,97,112,130,141,155,168,170,183,199,204,221,236,248,259];for(var i=0;i<270;i++){var e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',(i%30)*10.7);e.setAttribute('y',Math.floor(i/30)*13.3+1);e.setAttribute('width',8);e.setAttribute('height',10);e.setAttribute('rx',2);e.setAttribute('fill',p.indexOf(i)>-1?'#D9962F':'#D5EDEB');s.appendChild(e);}})();</script>
+    </div>
+  </a></li>
+  <li><a href="/portfolio/nib/">
+    <div>
+      <h3>Nib</h3>
+      <p>Say what you want an AI to do, in your own words. Nib asks a question only when it needs one, then writes the prompt for you. A working app with voice input.</p>
+      <span class="kind">Live web app</span>
+    </div>
+    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120">
+      <text x="96" y="84" font-size="72" font-weight="700" fill="#12222E" letter-spacing="-3" style="font-family:'Iowan Old Style','Hoefler Text',Georgia,serif">nib</text>
+      <circle cx="222" cy="72" r="13" fill="#E0A458"/><circle cx="218" cy="70" r="1.8" fill="#12222E"/><circle cx="226" cy="70" r="1.8" fill="#12222E"/>
+    </svg></div>
+  </a></li>
+</ul>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const introLogo = document.getElementById('introLogo');
-            const line2 = document.getElementById('line2');
-            const overlay = document.getElementById('introOverlay');
-            const site = document.getElementById('siteContent');
+  </section>
 
-            // Sequence: logo → tagline text
-            setTimeout(() => introLogo.classList.add('animate-in'), 200);
-            setTimeout(() => line2.classList.add('animate-in'), 700);
+  <section>
+    <h2>How a project runs</h2>
+    <ol class="steps prose" style="max-width:72ch">
+      <li><div><h3>Map the work as it is done today</h3><p>I sit with the people who do the task and draw each step, who does it, and where it waits. Most requests for "AI" turn out to be two or three specific steps in that drawing.</p></div></li>
+      <li><div><h3>Write the pass and fail test before building</h3><p>What must the tool get right, how often, and compared with what? The team agrees on this first, so nobody argues about it after launch.</p></div></li>
+      <li><div><h3>Build it with the rules the team already uses</h3><p>Business rules, exceptions, and edge cases go into the agent's logic in plain language that the team can read and correct.</p></div></li>
+      <li><div><h3>Test against known answers, then train the team</h3><p>I measure accuracy and made-up answers against records with known results, test again after each change, and write the guide the team uses without me.</p></div></li>
+    </ol>
+  </section>
 
-            // Hold, then fade out intro and reveal site
-            setTimeout(() => {
-                overlay.classList.add('fade-out');
-                site.classList.add('visible');
-                document.body.classList.add('loaded');
-            }, 2000);
+  <section>
+    <h2>Background</h2>
+    <div class="scroll"><table style="max-width:880px">
+      <tbody>
+        <tr><td class="num">2024 to now</td><td>Analyst, outpatient services, at a South Florida health system. Main analyst for the imaging service line. Led the division's first AI pilot from use case discovery to production.</td></tr>
+        <tr><td class="num">2024 to now</td><td>Independent AI implementation practice. Agents and workflow automations for small businesses with n8n, Copilot Studio, Power Automate, and the Claude API.</td></tr>
+        <tr><td class="num">2020 to 2024</td><td>Customer experience team lead and analyst, Lume Deodorant (Harry's Inc.). Built the QA auditing and KPI reporting used to manage support quality.</td></tr>
+        <tr><td class="num">2016 to 2019</td><td>Customer experience roles at Conduent, on AstraZeneca patient programs: insurance coverage, Medicaid, and claims.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:1.25rem;max-width:80ch">Tools I use most: SQL, Snowflake, Tableau, Power BI, Copilot Studio, Power Automate, Claude API and Claude Code, Gemini Enterprise, n8n, REDCap, Airtable, Jira.</p>
+  </section>
 
-            // Remove overlay from DOM after transition
-            setTimeout(() => {
-                overlay.remove();
-            }, 3000);
+  <section>
+    <div class="split">
+      <div>
+        <h2>For small businesses</h2>
+      </div>
+      <div class="prose">
+        <p>I also work with owners of small service businesses. We find the task that eats the most staff time, such as intake, quotes, follow-ups, or scheduling, and I build the automation and teach your team to run it.</p>
+        <p>The first call is 30 minutes and free. You leave with a short list of where AI fits in your business and where it does not.</p>
+        <div class="actions"><a class="btn" href="https://cal.com/joshmorales-ai">Book a 30-minute call</a><a class="btn quiet" href="mailto:a.joshmorales@gmail.com">Email me</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('audit'), NS = 'http://www.w3.org/2000/svg';
+  var cols = 53, rows = 12, n = cols * rows, sq = [], picked = {};
+  var seed = 11; function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  while (Object.keys(picked).length < 20) picked[Math.floor(rnd() * n)] = 1;
+  for (var i = 0; i < n; i++) {
+    var r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', (i % cols) * 20); r.setAttribute('y', Math.floor(i / cols) * 21);
+    r.setAttribute('width', 16); r.setAttribute('height', 17); r.setAttribute('rx', 3);
+    r.style.transition = 'fill .35s'; svg.appendChild(r); sq.push(r);
+  }
+  var title = document.getElementById('ex-title'), cap = document.getElementById('ex-cap');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(mode) {
+    sq.forEach(function (r, i) {
+      r.style.transitionDelay = (mode === 'agent' && !reduce) ? (i % cols) * 12 + 'ms' : '0ms';
+      r.setAttribute('fill', mode === 'agent' ? '#0B7A75' : (picked[i] ? '#D9962F' : '#E3EAEE'));
+    });
+    title.textContent = mode === 'agent' ? 'The same audit, done by an agent' : 'A chart audit, done by hand';
+    cap.textContent = mode === 'agent'
+      ? 'The agent I built scores every chart, every day, on live record data. I tested it against known answers before the team used it. The grid is an illustration, not a patient count.'
+      : 'Each square is one patient chart in a week. The quality team could audit about 20 of them by hand, and the results came about a month later. The grid is an illustration, not a patient count.';
+    document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode); });
+  }
+  document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.mode); }); });
+  show('hand');
+})();
+</script>
 
-            // Scroll reveal — repeats on every enter/exit
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    } else {
-                        entry.target.classList.remove('active');
-                    }
-                });
-            }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-
-            // Start observing after site becomes visible
-            setTimeout(() => {
-                document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-            }, 2400);
-        });
-    </script>
+</main>
+<footer class="wrap foot small">
+  <span>Josh Morales, Pembroke Pines, Florida</span>
+  <span><a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></span>
+  <span><a href="https://cal.com/joshmorales-ai">Book a call</a></span>
+</footer>
 </body>
 </html>
-
-
-

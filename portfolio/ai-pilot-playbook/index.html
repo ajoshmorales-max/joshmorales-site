@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI pilot playbook | Josh Morales</title>
+<meta name="description" content="How a division's first AI pilot went from use case discovery to production, with a chart audit agent as the example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="wrap nav">
+  <a class="name" href="/">Josh Morales</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/portfolio/" aria-current="page">Work</a></li>
+    <li><a href="/blog/">Writing</a></li>
+    <li><a href="https://cal.com/joshmorales-ai">Book a call</a></li>
+  </ul></nav>
+</header>
+<main>
+<style>
+  .lanes text { font-size: 13px; }
+  .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .q { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+  .q p { font-family: var(--display); font-size: 0.9375rem; margin-bottom: 0.45rem; }
+  .verdict { background: var(--lightbox); border-radius: 6px; padding: 1.25rem; font-family: var(--display); }
+  .verdict .v { font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.15; }
+  .verdict ul { margin: 0.75rem 0 0; padding-left: 1.1rem; font-size: 0.9375rem; line-height: 1.5; color: var(--slate); }
+  @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div class="wrap">
+  <section style="padding-top:3.5rem">
+    <p class="small"><a href="/portfolio/">Work</a></p>
+    <h1 style="margin-top:0.5rem;max-width:14ch">AI pilot playbook</h1>
+    <p class="lede" style="margin-top:1.5rem">My division's first AI pilot started as a list of ideas and ended as an agent in daily use. This is the method I used, with the chart audit as the example.</p>
+    <dl class="spec">
+      <div><dt>Where</dt><dd>Outpatient services at a South Florida health system</dd></div>
+      <div><dt>My part</dt><dd>Lead analyst, from use case discovery to production</dd></div>
+      <div><dt>Worked with</dt><dd>IT, clinical quality staff, and executives</dd></div>
+      <div><dt>Platform</dt><dd>Gemini Enterprise on Snowflake record data</dd></div>
+    </dl>
+  </section>
+
+  <section style="padding-top:3rem">
+    <figure class="exhibit">
+      <h3>The chart audit, before and after</h3>
+      <p class="small">Who does each step. Teal steps are done by the agent.</p>
+      <div class="scroll"><svg class="lanes" viewBox="0 0 1040 330" style="min-width:720px;margin-top:1rem" role="img" aria-label="Before: quality staff pull a sample of about 20 charts a week, read each chart, score it by hand, and report about a month later. After: the agent reads every chart every day and scores it against the audit rules; quality staff review flagged charts; leaders see results the next day.">
+        <g fill="#7C8C96"><text x="0" y="14" font-weight="600" fill="#12222E">Before</text><text x="0" y="52">Quality staff</text><text x="0" y="112">Leaders</text>
+        <text x="0" y="184" font-weight="600" fill="#12222E">After</text><text x="0" y="222">Agent</text><text x="0" y="272">Quality staff</text><text x="0" y="318">Leaders</text></g>
+        <g stroke="#D5DDE3"><path d="M0 76 H1040"/><path d="M0 160 H1040" stroke="#12222E" stroke-width="2"/><path d="M0 244 H1040"/><path d="M0 294 H1040"/></g>
+        <g font-size="13">
+          <g fill="#F2F5F7" stroke="#D5DDE3"><rect x="130" y="30" width="190" height="36" rx="4"/><rect x="350" y="30" width="190" height="36" rx="4"/><rect x="570" y="30" width="190" height="36" rx="4"/><rect x="790" y="90" width="230" height="36" rx="4"/>
+          <rect x="570" y="250" width="210" height="36" rx="4"/><rect x="810" y="298" width="210" height="30" rx="4"/></g>
+          <g fill="#0B7A75"><rect x="130" y="200" width="190" height="36" rx="4"/><rect x="350" y="200" width="190" height="36" rx="4"/></g>
+          <g fill="#12222E"><text x="225" y="53" text-anchor="middle">Pull about 20 charts a week</text><text x="445" y="53" text-anchor="middle">Read and score by hand</text><text x="665" y="53" text-anchor="middle">Compile the results</text><text x="905" y="113" text-anchor="middle">See results about a month later</text>
+          <text x="675" y="273" text-anchor="middle">Review the flagged charts</text><text x="915" y="318" text-anchor="middle">See results the next day</text></g>
+          <g fill="#fff"><text x="225" y="223" text-anchor="middle">Read every chart, every day</text><text x="445" y="223" text-anchor="middle">Score against audit rules</text></g>
+        </g>
+        <g stroke="#7C8C96" stroke-width="1.5" fill="none"><path d="M320 48 H350"/><path d="M540 48 H570"/><path d="M760 48 C790 48 775 108 790 108"/><path d="M320 218 H350"/><path d="M540 218 C560 218 555 268 570 268"/><path d="M780 268 C800 268 795 313 810 313"/></g>
+      </svg></div>
+      <figcaption>The audit checks pain management charts. By hand, the team could cover a sample of about 20 charts a week. The agent scores every patient daily on live record data.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The method</h2>
+    <ol class="steps prose" style="max-width:72ch">
+      <li><div><h3>Collect use cases from the people who do the work</h3><p>I asked teams where their hours go, and wrote each idea as a task: who does it, how often, from what data, and what a wrong answer costs. Ideas that could not be written this way were not ready.</p></div></li>
+      <li><div><h3>Map the current process</h3><p>For each strong idea I drew a SIPOC and a swimlane: suppliers, inputs, steps, outputs, and who gets them. The map shows which steps follow rules and which need judgment. The agent gets the first kind.</p></div></li>
+      <li><div><h3>Agree on success criteria before the build</h3><p>The team and I wrote down what the agent must get right and how we would measure it. For the chart audit this meant agreement with the manual audit on the same charts, and a count of answers the agent stated without support in the chart.</p></div></li>
+      <li><div><h3>Build with the team's own rules</h3><p>With IT and the clinical staff, I wrote the audit rules, edge cases, and exceptions into the agent's logic. The rules are in plain language, so a clinician can read them and correct them.</p></div></li>
+      <li><div><h3>Test against a source of truth</h3><p>I ran the agent on charts that staff had already audited by hand and compared the results chart by chart. I measured two rates: accuracy, and hallucination, which is an answer with no support in the record. Each miss became a rule fix or a new edge case.</p></div></li>
+      <li><div><h3>Test again after each change</h3><p>A fix for one case can break another. After each change, the full set of test charts ran again before the change was accepted.</p></div></li>
+      <li><div><h3>Read out, train, and hand over</h3><p>I presented the results and the limits to executives, trained the staff who use the output, and wrote down how to request a rule change. I stay the point of contact for AI questions from executives and staff.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Is this task a good first pilot?</h2>
+    <p class="prose" style="margin-bottom:1.5rem">These are the five questions I ask about each idea. Answer them for a task of your own.</p>
+    <figure class="exhibit">
+      <div class="score">
+        <div id="qs"></div>
+        <div class="verdict" aria-live="polite">
+          <p class="small">Result</p>
+          <p class="v" id="v"></p>
+          <ul id="why"></ul>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>What I learned</h2>
+      <div class="prose">
+        <p>The test set is the product. An agent's instructions will change. The set of charts with known answers is what lets you change them without fear.</p>
+        <p>The people who do the work must own the rules. When a clinician can read a rule and say "that is wrong," the fix takes minutes. When the rule is hidden in a prompt that only the analyst understands, nobody trusts the result.</p>
+        <p>Start with a task that already has a correct answer on record. The chart audit was a good first pilot because the team already had manual audits to compare against.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var Q = [
+    ['How often is the task done?', ['A few times a year', 'Each month', 'Each week or each day'], 'The task is rare, so the build will cost more time than it saves.'],
+    ['Are the rules written down?', ['No, it is judgment', 'Partly', 'Yes, in a standard or checklist'], 'The rules are not written down. Write them first; that step has value with or without AI.'],
+    ['Is the data in one system the agent can read?', ['No, it is on paper or in heads', 'In several systems', 'Yes, in one system'], 'The agent cannot read the data yet. That is a data project before it is an AI project.'],
+    ['Do you have past results to test against?', ['None', 'A few', 'Many, checked by people'], 'There is no set of known answers, so you cannot measure accuracy. Build that set first.'],
+    ['If the agent is wrong, who catches it?', ['Nobody, it goes straight out', 'A spot check', 'A person reviews before action'], 'Nobody reviews the output. Add a review step before the output is used.']
+  ];
+  var A = [2, 2, 2, 2, 2], box = document.getElementById('qs');
+  Q.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'q';
+    d.innerHTML = '<p id="q' + i + '">' + q[0] + '</p><span class="seg" role="group" aria-labelledby="q' + i + '"></span>';
+    q[1].forEach(function (o, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.setAttribute('aria-pressed', k === A[i]);
+      b.onclick = function () { A[i] = k; d.querySelectorAll('button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === k); }); out(); };
+      d.lastChild.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+  function out() {
+    var zeros = [], mids = 0; A.forEach(function (a, i) { if (a === 0) zeros.push(Q[i][2]); if (a === 1) mids++; });
+    var v = zeros.length ? 'Not yet. Fix this first.' : mids >= 3 ? 'Possible, but not as the first pilot.' : 'A good first pilot.';
+    document.getElementById('v').textContent = v;
+    var why = zeros.length ? zeros : mids >= 3 ? ['Three or more answers are in the middle. The pilot can work, but a first pilot should be easy to prove. Pick a task with clearer rules or more test data.'] : mids ? ['One or two answers are in the middle. Write those down as risks in the success criteria.'] : ['Frequent, rule-based, in one system, with known answers and a human check. The chart audit had this profile.'];
+    document.getElementById('why').innerHTML = why.map(function (w) { return '<li>' + w + '</li>'; }).join('');
+  }
+  out();
+})();
+</script>
+
+</main>
+<footer class="wrap foot small">
+  <span>Josh Morales, Pembroke Pines, Florida</span>
+  <span><a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></span>
+  <span><a href="https://cal.com/joshmorales-ai">Book a call</a></span>
+</footer>
+</body>
+</html>
