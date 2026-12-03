@@ -122,10 +122,12 @@ Before you start, ask me for the on-call number, the callback time, and how you 
 
   <section>
     <div class="split">
-      <h2>What I would change next</h2>
+      <h2>The idea behind Nib</h2>
       <div class="prose">
-        <p>Nib has no automated test set yet. The next step is to store sample requests with the expected result, question or no question, and run them on every change to its instructions. That is the same method I use at work, and Nib should have it too.</p>
-        <p>I wrote about the idea behind Nib in <a href="/blog/stop-prompting-start-talking/">How to talk to AI</a>.</p>
+        <p>Prompt training teaches people rituals: give the AI a role, add structure, add emphasis. Current models can apply those rituals themselves, and they do it better. What the model cannot supply is what you want. That part must come from you, and most people say it more completely out loud than they type it.</p>
+        <p>So Nib splits the work in two. The first step listens. It takes a rough request, asks a question only when the answer would change the result, and writes the full instructions. The second step is a fresh AI session that gets only those instructions. It does not get the back-and-forth that produced them, so the task does not compete with chat history for the model's attention.</p>
+        <p>This matters most when the output is not a one-time answer. Instructions for an agent, a recurring report, or a task a team will run many times are read by the model on every run. A gap in them repeats on every run. One good question before the prompt is written costs a few seconds and closes the gap one time.</p>
+        <p>The longer argument is in <a href="/blog/stop-prompting-start-talking/">How to talk to AI</a>.</p>
       </div>
     </div>
   </section>
