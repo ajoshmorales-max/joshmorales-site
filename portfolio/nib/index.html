@@ -48,25 +48,29 @@
       <div class="grid2" style="margin-top:1rem;gap:2rem">
         <div>
           <p class="small">What the person says</p>
-          <p class="say" style="margin-top:0.4rem">"I need to tell my team we're changing the on-call schedule next month and I don't want it to sound like a big deal."</p>
+          <p class="say" style="margin-top:0.4rem">"I run a plumbing company. I want an AI that texts people back when they message us after hours, figures out if it's an emergency, and books the job."</p>
         </div>
         <div>
           <p class="small">What Nib returns</p>
-          <pre style="margin-top:0.4rem">Write a short message to my team about a change to the on-call schedule that starts next month.
+          <pre style="margin-top:0.4rem">You answer after-hours text messages for a plumbing company. You reply as the company, in short, plain messages.
 
-Tone: calm and matter-of-fact. This is a routine change. Do not apologize and do not build it up.
+Do these steps in order:
+1. Find out if it is an emergency. An emergency is: water that will not stop, sewage that comes up, no water in the whole house, or a gas smell.
+2. For a gas smell, tell the person to leave the house and call 911 and the gas company. Do not book a job.
+3. For any other emergency, get the address and a phone number. Say that the on-call plumber will call within [CALLBACK TIME]. Send the details to [ON-CALL NUMBER].
+4. If it is not an emergency, offer the next two open times from the schedule and book the one the person picks.
 
-Include:
-- What changes and the date it starts
-- What stays the same
-- Who to ask if the new schedule causes a conflict
+Rules:
+- Ask one question in each message.
+- Never give a price. Say that the plumber gives the price at the house.
+- Never give repair instructions. The one exception: tell the person to turn off the main water valve for a leak.
+- If you cannot tell after two questions, treat it as an emergency.
+- If the person is angry or asks for a human, stop and send the conversation to [OWNER NUMBER].
 
-Length: under 120 words. Plain text, no headings.
-
-Before you write, ask me for the specific change and the start date if I have not given them.</pre>
+Before you start, ask me for the on-call number, the callback time, and how you read the schedule.</pre>
         </div>
       </div>
-      <figcaption>An example I wrote to show the shape of the output. Your result will differ.</figcaption>
+      <figcaption>The spoken sentence leaves an AI to guess three things: what an emergency is, what it can say about price, and when to hand off to a person. An agent that guesses those wrong sends a plumber to a dripping tap at 2 a.m., or books a job for a gas leak. The prompt states each one. I wrote this example to show the shape of the output; your result will differ.</figcaption>
     </figure>
   </section>
 
