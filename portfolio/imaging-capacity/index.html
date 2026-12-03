@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Imaging capacity dashboard | Josh Morales</title>
-<meta name="description" content="An interactive imaging access and capacity dashboard on made-up data, based on metrics built for imaging executives.">
+<title>Healthcare analytics in diagnostics and outpatient services | Josh Morales</title>
+<meta name="description" content="Analytics for a health system's imaging and outpatient service lines, with an interactive imaging capacity dashboard on made-up data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -23,14 +23,32 @@
 <div class="wrap">
   <section style="padding-top:3.5rem">
     <p class="small"><a href="/portfolio/">Work</a></p>
-    <h1 style="margin-top:0.5rem;max-width:14ch">Imaging capacity dashboard</h1>
-    <p class="lede" style="margin-top:1.5rem">Imaging leaders ask the same questions every week. How long does a patient wait? Which scanners are full? Where can we add volume today? I built the metrics and dashboards that answer them for a health system's outpatient imaging line.</p>
+    <h1 style="margin-top:0.5rem;max-width:18ch">Healthcare analytics in diagnostics and outpatient services</h1>
+    <p class="lede" style="margin-top:1.5rem">For about two years I have been the main analyst for the imaging service line at a South Florida health system. I define the metrics, build the dashboards, and present the results to the executives who run diagnostics and outpatient care.</p>
     <dl class="spec">
-      <div><dt>My part</dt><dd>Metric definitions, data model, dashboards, executive readouts</dd></div>
-      <div><dt>Users</dt><dd>Senior imaging and outpatient executives</dd></div>
-      <div><dt>Real version</dt><dd>Tableau on the health system's scheduling data</dd></div>
-      <div><dt>This page</dt><dd>A rebuild in plain HTML and JavaScript</dd></div>
+      <div><dt>Service lines</dt><dd>Imaging and urgent care</dd></div>
+      <div><dt>My part</dt><dd>Requirements, metric definitions, data models, dashboards, executive readouts</dd></div>
+      <div><dt>Users</dt><dd>Senior imaging and outpatient executives, clinical and operations leaders</dd></div>
+      <div><dt>Tools</dt><dd>SQL, Snowflake, Tableau, Cerner and Epic data</dd></div>
     </dl>
+  </section>
+
+  <section>
+    <h2>What the work covers</h2>
+    <div class="scroll"><table style="max-width:920px">
+      <tbody>
+        <tr><td style="width:14rem"><strong>Imaging access and capacity</strong></td><td>Availability, capacity, utilization, and scheduling metrics for MRI, CT, ultrasound, and mammography. These projects gave executives their first single view of capacity across the imaging sites.</td></tr>
+        <tr><td><strong>Operational KPI reporting</strong></td><td>The regular KPI reports and Tableau dashboards for the imaging and urgent care service lines.</td></tr>
+        <tr><td><strong>Quality scorecards</strong></td><td>Scorecards that track quality measures for outpatient services, and the test method for each report before leaders use it.</td></tr>
+        <tr><td><strong>Record system change</strong></td><td>When the health system moved from Cerner to Epic, my team and I mapped each metric from the old system to the new one so the numbers stayed comparable.</td></tr>
+        <tr><td><strong>Requests that start vague</strong></td><td>A clinical or operations leader asks a question. I turn it into requirements, a process flow, and a data model, with IT and the clinical team in the room.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>One example: the imaging capacity view</h2>
+    <p class="prose">Imaging leaders ask the same questions every week. How long does a patient wait? Which scanners are full? Where can we add volume today? The dashboard below is a rebuild of that view in plain HTML and JavaScript. The real one is in Tableau on the health system's scheduling data.</p>
   </section>
 
   <section style="padding-top:3rem">
@@ -85,7 +103,6 @@
       <h2>What changed for the executives</h2>
       <div class="prose">
         <p>Before this work, leaders had no single view of capacity across the imaging sites. Each question started a new data request. The projects I led gave them that view for the first time, and I presented the results to them directly.</p>
-        <p>I was the main analyst for the imaging service line for about two years. When the health system changed record systems, my team and I mapped each metric from the old system to the new one so the numbers stayed comparable.</p>
         <p>The real dashboards use protected data, so I cannot show them. The sites, volumes, and trends on this page are invented, but the questions, the metric definitions, and the layout follow the real work.</p>
       </div>
     </div>
