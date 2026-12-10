@@ -173,7 +173,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -186,8 +186,49 @@ for(let i=0;i<5;i++)$('ct').appendChild(document.createElement('i'));
 function setCal(el,lab,n){[...el.children].forEach((c,i)=>c.classList.toggle('on',i<n));lab.textContent='Day '+n}
 
 /* ---------- three ---------- */
-const canvas=$('stage');let renderer=null;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){}
+/* 2D fallback renderer: used when the browser cannot give a WebGL context */
+function Soft(cv){const g=cv.getContext('2d');let W=1,H=1,pr=1;const v=new THREE.Vector3(),view=new THREE.Matrix4(),mw=new THREE.Matrix4(),im=new THREE.Matrix4();
+  this.soft=true;this.setPixelRatio=p=>{pr=Math.min(p,1.5)};this.setSize=(w,h)=>{W=w;H=h;cv.width=Math.round(w*pr);cv.height=Math.round(h*pr)};
+  const css=(c,a)=>'rgba('+Math.round(c.r*255)+','+Math.round(c.g*255)+','+Math.round(c.b*255)+','+a+')';
+  const hull=p=>{p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+    for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+    for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+    lo.pop();up.pop();return lo.concat(up)};
+  this.render=(scene,cam)=>{scene.updateMatrixWorld();cam.updateMatrixWorld();view.copy(cam.matrixWorld).invert();
+    const f=(H/2)/Math.tan(cam.fov*Math.PI/360),near=0.2,dens=scene.fog?scene.fog.density:0;
+    const P=(x,y,z,m)=>{v.set(x,y,z);if(m)v.applyMatrix4(m);v.applyMatrix4(view);const d=-v.z;if(d<near)return null;return [W/2+v.x/d*f,H/2-v.y/d*f,d]};
+    const fog=(d,mat)=>mat.fog===false||!dens?1:Math.exp(-dens*dens*d*d);
+    const items=[];
+    const poly=(pts,mat,a)=>{let d=0;for(const p of pts)d+=p[2];d/=pts.length;items.push({d,fn:()=>{g.fillStyle=css(mat.color,a*fog(d,mat));g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill()}})};
+    const walk=o=>{if(!o.visible)return;const mat=o.material,geo=o.geometry;
+      if(mat&&geo||o.isSprite){const a=mat.transparent?mat.opacity:1;if(a>0.01){const M=o.matrixWorld;
+        if(o.isSprite){const c=P(0,0,0,M);if(c){const sx=o.scale.x*f/c[2],sy=o.scale.y*f/c[2];const img=mat.map&&mat.map.image;items.push({d:c[2],fn:()=>{g.globalAlpha=a;if(img)g.drawImage(img,c[0]-sx/2,c[1]-sy/2,sx,sy);g.globalAlpha=1}})}}
+        else if(o.isInstancedMesh){const arr=o.instanceMatrix.array,n=o.count,pw=geo.parameters.width,pd=geo.parameters.depth,col=mat.color;items.push({d:o.material.fog===false?40:120,fn:()=>{g.fillStyle=css(col,1);
+            for(let i=0;i<n;i++){const k=i*16;const s=Math.hypot(arr[k],arr[k+1],arr[k+2]);if(s<0.02)continue;const c=P(arr[k+12],arr[k+13],arr[k+14],M);if(!c)continue;const w=pw*s*f/c[2],h=Math.max(1,pd*s*f/c[2]*0.5);if(c[0]<-w||c[0]>W+w||c[1]<-h||c[1]>H+h)continue;g.globalAlpha=a*fog(c[2],mat);g.fillRect(c[0]-w/2,c[1]-h/2,w,h)}g.globalAlpha=1}})}
+        else if(o.isLine){const pos=geo.attributes.position,seg=o.isLineSegments,pts=[];for(let i=0;i<pos.count;i++)pts.push(P(pos.getX(i),pos.getY(i),pos.getZ(i),M));
+          const c=P(0,0,0,M);items.push({d:seg?900:(c?c[2]:50),fn:()=>{const col=mat.color||{r:.1,g:.2,b:.35};g.lineWidth=seg?1:2;if(mat.isLineDashedMaterial)g.setLineDash([8,6]);g.beginPath();
+            const st=seg?2:1;for(let i=0;i+1<pts.length;i+=st){const p=pts[i],q=pts[i+1];if(!p||!q)continue;g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}
+            g.strokeStyle=seg?'rgba(22,48,79,'+(0.55*a)+')':css(col,a);g.stroke();g.setLineDash([])}})}
+        else{const t=geo.type,pr2=geo.parameters||{};
+          if(t==='TorusGeometry'||t==='RingGeometry'){const R=t==='TorusGeometry'?pr2.radius:(pr2.innerRadius+pr2.outerRadius)/2,tw=t==='TorusGeometry'?pr2.tube*2:(pr2.outerRadius-pr2.innerRadius),pts=[];let ok=true;for(let i=0;i<=48;i++){const an=i/48*6.2832,p=P(Math.cos(an)*R,Math.sin(an)*R,0,M);if(!p){ok=false;break}pts.push(p)}
+            if(ok){const d=pts[0][2];items.push({d,fn:()=>{g.strokeStyle=css(mat.color,a*fog(d,mat));g.lineWidth=Math.max(1,tw*f/d);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}})}}
+          else if(t==='CircleGeometry'){const pts=[];let ok=true;for(let i=0;i<16;i++){const an=i/16*6.2832,p=P(Math.cos(an)*pr2.radius,Math.sin(an)*pr2.radius,0,M);if(!p){ok=false;break}pts.push(p)}if(ok)poly(pts,mat,a)}
+          else if(t==='PlaneGeometry'){const w=pr2.width/2,h=pr2.height/2;if(w<300){const q=[P(-w,h,0,M),P(w,h,0,M),P(w,-h,0,M),P(-w,-h,0,M)];if(q.every(Boolean)){const img=mat.map&&mat.map.image;
+              if(img){const d=(q[0][2]+q[2][2])/2;items.push({d,fn:()=>{g.save();g.globalAlpha=a*fog(d,mat);const iw=img.width,ih=img.height;g.transform((q[1][0]-q[0][0])/iw*pr,(q[1][1]-q[0][1])/iw*pr,(q[3][0]-q[0][0])/ih*pr,(q[3][1]-q[0][1])/ih*pr,0,0);g.restore();
+                  g.save();g.globalAlpha=a*fog(d,mat);g.setTransform(pr*(q[1][0]-q[0][0])/iw,pr*(q[1][1]-q[0][1])/iw,pr*(q[3][0]-q[0][0])/ih,pr*(q[3][1]-q[0][1])/ih,pr*q[0][0],pr*q[0][1]);g.drawImage(img,0,0);g.restore()}})}
+              else poly(q,mat,a)}}}
+          else{if(!geo.boundingBox)geo.computeBoundingBox();const b=geo.boundingBox,pts=[];let ok=true;for(let i=0;i<8;i++){const p=P(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z,M);if(!p){ok=false;break}pts.push(p)}if(ok)poly(hull(pts),mat,a)}}}}
+      for(const c of o.children)walk(c)};
+    walk(scene);items.sort((p,q)=>q.d-p.d);
+    g.setTransform(pr,0,0,pr,0,0);g.fillStyle='#070d1a';g.fillRect(0,0,W,H);for(const it of items)it.fn()}}
+
+let canvas=$('stage');let renderer=null;
+const SOFT=/[?&]soft=1/.test(location.search);
+const freshCanvas=()=>{const c=canvas.cloneNode(false);canvas.replaceWith(c);canvas=c;return c};
+const goSoft=()=>{renderer=new Soft(freshCanvas());if(typeof size==='function')try{size()}catch(e){}};
+if(!SOFT){try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){try{renderer=new THREE.WebGLRenderer({canvas:freshCanvas(),antialias:false,powerPreference:'low-power'})}catch(e2){renderer=null}}}
+if(renderer&&!renderer.soft)canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();goSoft()});
+if(!renderer)renderer=new Soft(freshCanvas());
 const scene=new THREE.Scene();
 const NIGHT=new THREE.Color('#070d1a');scene.background=NIGHT.clone();scene.fog=new THREE.FogExp2(0x070d1a,0.0032);
 const cam=new THREE.PerspectiveCamera(46,1,0.1,1200);
