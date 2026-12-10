@@ -7,7 +7,7 @@
 <meta name="description" content="Nib turns a spoken or typed idea into a ready-to-use AI prompt. How it works and why it is built this way.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -21,12 +21,12 @@
 </header>
 <main>
 <style>
-  .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; font-family: var(--display); }
+  .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; font-family: var(--text); }
   .flow li { background: var(--lightbox); border-radius: 4px; padding: 0.75rem; font-size: 0.875rem; line-height: 1.35; color: var(--slate); }
   .flow b { display: block; color: var(--film); font-size: 1rem; margin-bottom: 0.2rem; }
   .flow li.opt { background: #FBEFD9; }
   @media (max-width: 760px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .say { font-family: var(--text); font-style: italic; font-size: 1.15rem; line-height: 1.5; }
+  .say { font-family: var(--display); font-style: italic; font-size: 1.15rem; line-height: 1.5; }
 </style>
 <div class="wrap">
   <section style="padding-top:3.5rem">
@@ -104,14 +104,14 @@ Before you start, ask me for the on-call number, the callback time, and how you 
       <div>
         <figure class="exhibit">
           <svg viewBox="0 0 520 250" role="img" aria-label="The browser sends audio and text to a Cloudflare Worker. The Worker calls Whisper for speech to text, Llama for transcript cleanup, and Claude to write the prompt.">
-            <g font-size="14" fill="#12222E">
-              <rect x="1" y="95" width="120" height="60" rx="5" fill="#F2F5F7" stroke="#D5DDE3"/><text x="61" y="122" text-anchor="middle" font-weight="600">Browser</text><text x="61" y="141" text-anchor="middle" font-size="12" fill="#4C5F6B">one HTML page</text>
-              <rect x="190" y="95" width="130" height="60" rx="5" fill="#12222E"/><text x="255" y="122" text-anchor="middle" font-weight="600" fill="#fff">Worker</text><text x="255" y="141" text-anchor="middle" font-size="12" fill="#C9D3D9">keys, daily limit</text>
-              <rect x="389" y="5" width="130" height="60" rx="5" fill="#F2F5F7" stroke="#D5DDE3"/><text x="454" y="32" text-anchor="middle" font-weight="600">Whisper</text><text x="454" y="51" text-anchor="middle" font-size="12" fill="#4C5F6B">speech to text</text>
-              <rect x="389" y="95" width="130" height="60" rx="5" fill="#F2F5F7" stroke="#D5DDE3"/><text x="454" y="122" text-anchor="middle" font-weight="600">Llama</text><text x="454" y="141" text-anchor="middle" font-size="12" fill="#4C5F6B">transcript cleanup</text>
-              <rect x="389" y="185" width="130" height="60" rx="5" fill="#F2F5F7" stroke="#D5DDE3"/><text x="454" y="212" text-anchor="middle" font-weight="600">Claude</text><text x="454" y="231" text-anchor="middle" font-size="12" fill="#4C5F6B">writes the prompt</text>
+            <g font-size="14" fill="#0E1220">
+              <rect x="1" y="95" width="120" height="60" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="61" y="122" text-anchor="middle" font-weight="600">Browser</text><text x="61" y="141" text-anchor="middle" font-size="12" fill="#4A443B">one HTML page</text>
+              <rect x="190" y="95" width="130" height="60" rx="5" fill="#0E1220"/><text x="255" y="122" text-anchor="middle" font-weight="600" fill="#fff">Worker</text><text x="255" y="141" text-anchor="middle" font-size="12" fill="#CFC6B5">keys, daily limit</text>
+              <rect x="389" y="5" width="130" height="60" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="454" y="32" text-anchor="middle" font-weight="600">Whisper</text><text x="454" y="51" text-anchor="middle" font-size="12" fill="#4A443B">speech to text</text>
+              <rect x="389" y="95" width="130" height="60" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="454" y="122" text-anchor="middle" font-weight="600">Llama</text><text x="454" y="141" text-anchor="middle" font-size="12" fill="#4A443B">transcript cleanup</text>
+              <rect x="389" y="185" width="130" height="60" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="454" y="212" text-anchor="middle" font-weight="600">Claude</text><text x="454" y="231" text-anchor="middle" font-size="12" fill="#4A443B">writes the prompt</text>
             </g>
-            <g stroke="#7C8C96" stroke-width="1.5" fill="none">
+            <g stroke="#7C7568" stroke-width="1.5" fill="none">
               <path d="M121 125 H190"/><path d="M320 115 C355 115 355 35 389 35"/><path d="M320 125 H389"/><path d="M320 135 C355 135 355 215 389 215"/>
             </g>
           </svg>
