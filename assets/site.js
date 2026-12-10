@@ -69,8 +69,11 @@ if(!still&&'IntersectionObserver' in window){
 
 /* 3. smooth scroll + scrap drift */
 const scraps=[...document.querySelectorAll('.pscrap2')];
-const drift=()=>{const y=scrollY,v=[[-1,-.5],[1,-.4],[.6,.6]];scraps.forEach((s,i)=>{s.style.translate=`${v[i][0]*y*.08}px ${v[i][1]*y*.12}px`})};
+const drift=()=>{const y=Math.round(scrollY/28)*28,v=[[-1,-.5],[1,-.4],[.6,.6]];scraps.forEach((s,i)=>{s.style.translate=`${v[i][0]*y*.08}px ${v[i][1]*y*.12}px`})};
 if(!still){
+  document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>');
+  const t2=document.querySelector('.tear2');
+  setInterval(()=>{document.documentElement.dataset.b=Math.floor(Math.random()*4);scraps.forEach(s=>{s.style.rotate=((Math.random()-.5)*.6).toFixed(2)+'deg'});if(t2)t2.style.rotate=((Math.random()-.5)*.25).toFixed(2)+'deg'},170);
   const go=()=>{let lenis=null;if(window.Lenis){lenis=new Lenis({lerp:.09})}const f=t=>{if(lenis)lenis.raf(t);drift();requestAnimationFrame(f)};requestAnimationFrame(f)};
   const sc=document.createElement('script');sc.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';sc.onload=go;sc.onerror=go;document.head.appendChild(sc);
 }
