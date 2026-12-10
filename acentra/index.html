@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Josh Morales for Acentra Health</title>
-<meta name="description" content="A prior authorization review assistant built and tested for Acentra Health, with live demos and Josh Morales's background.">
+<meta name="description" content="A prior authorization review assistant I built and tested on Utah Medicaid's published rules, with the demos and my background.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -193,9 +193,9 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 <header class="hero" id="hero">
   <div class="hs g">
     <div class="htxt">
-      <p class="kick">For Acentra Health · AI Business Partner</p>
-      <h1 class="serif">Every request checked <em>before the nurse opens&nbsp;it.</em></h1>
-      <p class="intro">I'm Josh Morales. I read Utah Medicaid's public prior authorization rules, built a review assistant for its nurse reviewers, and tested it blind. The demos and my background are below.</p>
+      <p class="kick">For the Acentra Health team · AI Business Partner role</p>
+      <h1 class="serif">A review assistant for Utah's <em>prior authorization nurses.</em></h1>
+      <p class="intro">I'm Josh Morales. For this application I built an assistant that checks each prior authorization request against Utah Medicaid's published rules before a nurse reviews it. The demo, the test results and my background are below.</p>
     </div>
     <div class="pile" aria-hidden="true">
       <div class="sh sh3" data-t="notes" data-r="9" data-x="9" data-y="-3" data-v=".7,-.6,12"></div>
@@ -205,65 +205,65 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
         <i class="hl f2" style="top:54.2%;width:66%"></i><b class="tg f2" style="top:54.6%">Order expired</b>
         <i class="hl f3" style="top:78.2%;width:53%"></i><b class="tg f3" style="top:78.6%">No signature</b>
         <i class="scan"></i>
-        <div class="stamp">Pre-checked<small>3 gaps cited · 14 s</small></div>
+        <div class="stamp">Checked in 14 s<small>3 gaps found</small></div>
       </div>
     </div>
   </div>
 </header>
 
 <section class="board g" id="outcomes">
-  <h2 class="serif rv">The outcome, up front.</h2>
+  <h2 class="serif rv">Results from the first test</h2>
   <div class="cards">
-    <div class="cd c1" style="--r:-2deg;--d:0s"><span class="serif">20/20</span><p>Right outcome on 20 synthetic prior authorization requests in a blind test, with pass lines set before the run.</p></div>
-    <div class="cd c2" style="--r:1.5deg;--d:.1s;--t:4deg"><span class="serif">0</span><p>Findings without a real Utah rule behind them. All 491 citations checked word for word.</p></div>
-    <div class="cd c3" style="--r:-1deg;--d:.2s"><span class="serif">10–20 s</span><p>Per request, to read every document against the rules and draft the return note.</p></div>
-    <div class="cd c4" style="--r:2deg;--d:.3s;--t:5deg"><span class="serif">2h 10m</span><p>Back for every nurse, every day, if the paperwork check takes 10 minutes a file.<small>Estimate: 97,136 reviews in 2025, about 30 reviewers, about 13 files a nurse a day.</small></p></div>
+    <div class="cd c1" style="--r:-2deg;--d:0s"><span class="serif">20/20</span><p>The assistant suggested the correct outcome on all 20 synthetic test requests. I wrote the answer key and the pass lines before I ran it.</p></div>
+    <div class="cd c2" style="--r:1.5deg;--d:.1s;--t:4deg"><span class="serif">0</span><p>Findings that did not trace back to a Utah rule. I also checked all 491 citations against the source text.</p></div>
+    <div class="cd c3" style="--r:-1deg;--d:.2s"><span class="serif">10–20 s</span><p>Time to review one request and draft the note back to the provider.</p></div>
+    <div class="cd c4" style="--r:2deg;--d:.3s;--t:5deg"><span class="serif">2h 10m</span><p>Estimated time saved per nurse per day, if checking the paperwork by hand takes 10 minutes a request.<small>Based on 97,136 reviews in 2025, about 30 reviewers and about 13 requests per nurse per day.</small></p></div>
   </div>
 </section>
 
 <section class="story g">
-  <h2 class="serif rv">A day in the review queue.</h2>
-  <p class="rv">Utah's PA team reviewed 97,136 authorizations in 2025, about 390 every working day. Each one gets read against the manual before anyone can make the clinical call.</p>
+  <h2 class="serif rv">What the workload looks like</h2>
+  <p class="rv">Utah's PA team completed 97,136 reviews in 2025. That is about 390 per working day for a team of about 30. A nurse has to check each request against the provider manual before she can make the clinical decision.</p>
 </section>
 
 <section class="queue" id="queue">
   <div class="stage g" id="stage">
     <div>
       <div class="count serif" id="count">~390</div>
-      <div class="clab" id="clab">requests land today</div>
+      <div class="clab" id="clab">requests per working day</div>
       <div class="steps">
-        <div class="step"><b>The day's pile</b>About 390 requests arrive. Nobody knows yet which ones are complete.</div>
-        <div class="step"><b>The pre-check reads each one</b>Every page against Utah's rules, in 10 to 20 seconds a file.</div>
-        <div class="step"><b>The nurse opens a sorted queue</b>Ready, return, or needs her judgment, with the reasons cited.</div>
+        <div class="step"><b>Requests come in</b>About 390 arrive on a working day. Some are complete and some are missing documents.</div>
+        <div class="step"><b>The assistant checks each one</b>It compares the documents with Utah's rules. This takes 10 to 20 seconds per request.</div>
+        <div class="step"><b>The nurse starts with a sorted queue</b>Each request is marked ready, return to provider, or needs clinical judgment. The reasons are listed with their sources.</div>
       </div>
-      <p class="note">An illustration of one day's volume. The three-way split is not real data.</p>
+      <p class="note">This is an illustration of one day's volume. The split between the three groups is not real data.</p>
     </div>
     <div class="fig"><canvas id="sort" aria-label="A messy pile of about 390 request slips sorts itself into three neat groups: ready, return, and needs judgment."></canvas>
-      <div class="trays" id="trays"><span>Ready for the nurse</span><span>Return: items missing</span><span>Needs her judgment</span></div></div>
+      <div class="trays" id="trays"><span>Ready for review</span><span>Return to provider</span><span>Needs clinical judgment</span></div></div>
   </div>
 </section>
 
 <section class="exs g" id="work">
   <h2 class="serif rv">Demos</h2>
-  <p class="rv">Three pieces, all built on Utah Medicaid's published rules and synthetic records.</p>
-  <a class="ex e1" style="--i:0;--r:-.5deg" href="/acentra/demo/"><div class="tx"><span class="no">Demo 1 of 3 · Live mock</span><p class="out">Every request arrives pre-checked, with each finding cited.</p><h3>The assistant inside the reviewer's screen</h3><p class="ds">A working mock of a PA review system: requests arrive live, the AI review sits beside each file with hoverable citations to the rule and the document line, and the nurse makes the call.</p><span class="go">Open the live demo ↗</span></div>
+  <p class="rv">I built all three with Utah Medicaid's published rules and synthetic records. No real member data was used.</p>
+  <a class="ex e1" style="--i:0;--r:-.5deg" href="/acentra/demo/"><div class="tx"><span class="no">Demo 1 of 3 · Working mock</span><p class="out">Each request opens with the review already done and the sources attached.</p><h3>The assistant inside a review screen</h3><p class="ds">This is a mock of a PA review system with the assistant built in. Hover over any finding to see the rule and the line in the document it came from. The nurse still makes the decision.</p><span class="go">Open the demo ↗</span></div>
     <div class="art"><div class="mock"><div class="bar"></div><div class="row"><span>PA26120204 · hospice</span><span class="chip c-ret">Return</span></div><div class="row"><span>PA26120211 · dental</span><span class="chip c-j">Judgment</span></div><div class="row"><span>PA26120198 · home health</span><span class="chip c-ok">Ready</span></div><div class="row"><span>PA26120215 · autism therapy</span><span class="chip c-ret">Return</span></div><div class="sweep"></div></div></div></a>
-  <a class="ex e2" style="--i:1;--r:.4deg" href="/acentra/story/"><div class="tx"><span class="no">Demo 2 of 3 · 3D walkthrough</span><p class="out">2h 10m back for every nurse, every day (estimate).</p><h3>Before the Nurse Opens It</h3><p class="ds">A 3D walkthrough of one hospice request: the hand check, the year's workload, the pre-check catching three gaps, and the time it gives back to a team of 30.</p><span class="go">Open the walkthrough ↗</span></div>
+  <a class="ex e2" style="--i:1;--r:.4deg" href="/acentra/story/"><div class="tx"><span class="no">Demo 2 of 3 · 3D walkthrough</span><p class="out">An estimated 2 hours 10 minutes saved per nurse per day.</p><h3>Before the Nurse Opens It</h3><p class="ds">A 3D walkthrough that follows one hospice request. It shows the check done by hand, the yearly workload, the three gaps the assistant found and the time saved for a team of 30.</p><span class="go">Open the walkthrough ↗</span></div>
     <div class="art"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#F4EEE2" stroke-width="3"/><path d="M100 100L100 20A80 80 0 0 1 172.5 66.2Z" fill="#E6B52C"/><g stroke="#F4EEE2" stroke-width="3"><line x1="100.0" y1="30.0" x2="100.0" y2="22.0"/><line x1="135.0" y1="39.4" x2="139.0" y2="32.5"/><line x1="160.6" y1="65.0" x2="167.5" y2="61.0"/><line x1="170.0" y1="100.0" x2="178.0" y2="100.0"/><line x1="160.6" y1="135.0" x2="167.5" y2="139.0"/><line x1="135.0" y1="160.6" x2="139.0" y2="167.5"/><line x1="100.0" y1="170.0" x2="100.0" y2="178.0"/><line x1="65.0" y1="160.6" x2="61.0" y2="167.5"/><line x1="39.4" y1="135.0" x2="32.5" y2="139.0"/><line x1="30.0" y1="100.0" x2="22.0" y2="100.0"/><line x1="39.4" y1="65.0" x2="32.5" y2="61.0"/><line x1="65.0" y1="39.4" x2="61.0" y2="32.5"/></g><line class="hand" x1="100" y1="100" x2="100" y2="34" stroke="#F4EEE2" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#F4EEE2"/></svg></div></div></a>
-  <a class="ex e3" style="--i:2;--r:-.3deg" href="/acentra/evals/"><div class="tx"><span class="no">Demo 3 of 3 · Method</span><p class="out">Pass lines set before every run, scored on cases it has never seen.</p><h3>Evaluation methodology</h3><p class="ds">How the assistant is tested before and after launch: failure modes ranked by harm, four eval sets, pass lines, release gates, and performance logs reviewers can see.</p><span class="go">Read the methodology ↗</span></div>
+  <a class="ex e3" style="--i:2;--r:-.3deg" href="/acentra/evals/"><div class="tx"><span class="no">Demo 3 of 3 · Method</span><p class="out">I set the pass lines before each test run and used cases the assistant had not seen.</p><h3>Evaluation methodology</h3><p class="ds">My plan for testing the assistant before and after launch. It covers which errors do the most harm, the test sets, the pass lines, the release checks and the logs that reviewers can see.</p><span class="go">Read the methodology ↗</span></div>
     <div class="art"><div class="checks"><div><i></i>Unsafe denials: 0</div><div><i></i>Citations verified: 491 of 491</div><div><i></i>Outcome agreement: 20 of 20</div><div><i></i>Next: 300 past requests</div></div></div></a>
 </section>
 
 <section class="ev g" id="evals">
-  <h2 class="serif rv">Tested like it will run in production.</h2>
-  <p class="lead rv">An assistant that reads PHI-bearing records for state staff has to prove itself before it touches a real file. These are the lines it has to clear.</p>
-  <div class="evr evh"><b>What is measured</b><span>Why it matters</span><strong>First run</strong></div>
-  <div class="evr rv"><b>No unsafe denials</b><span>It never denies on its own; a nurse decides every file.</span><strong>0</strong></div>
-  <div class="evr rv"><b>Every claim has a source</b><span>Each finding quotes a Utah rule and the exact document line.</span><strong>491 / 491</strong></div>
-  <div class="evr rv"><b>Right outcome</b><span>Matches the answer key written before the run.</span><strong>20 / 20</strong></div>
-  <div class="evr rv"><b>Finds what is missing</b><span>Planted gaps: signatures, dates, expired orders, wrong NPI type.</span><strong>20 / 20</strong></div>
-  <div class="evr rv"><b>Fast enough for every file</b><span>Start to finished review, per request.</span><strong>10–20 s</strong></div>
-  <a class="more" href="/acentra/evals/">The full evaluation methodology ↗</a>
+  <h2 class="serif rv">How I tested it</h2>
+  <p class="lead rv">The assistant would read records that contain PHI, so it has to pass a fixed set of checks before it is used on a real request. These are the checks and the results from the first run.</p>
+  <div class="evr evh"><b>What I measured</b><span>Why it matters</span><strong>First run</strong></div>
+  <div class="evr rv"><b>No unsafe denials</b><span>The assistant does not deny a request. A nurse makes every decision.</span><strong>0</strong></div>
+  <div class="evr rv"><b>Every finding has a source</b><span>Each finding quotes the Utah rule and the line in the document.</span><strong>491 / 491</strong></div>
+  <div class="evr rv"><b>Correct outcome</b><span>The suggested outcome matched the answer key, which I wrote before the run.</span><strong>20 / 20</strong></div>
+  <div class="evr rv"><b>Missing items found</b><span>I planted 20 problems in the requests, such as a missing signature or an expired order.</span><strong>20 / 20</strong></div>
+  <div class="evr rv"><b>Speed</b><span>Time to finish the review of one request.</span><strong>10–20 s</strong></div>
+  <a class="more" href="/acentra/evals/">Read the full evaluation methodology ↗</a>
 </section>
 
 <section class="bg g" id="background">
@@ -277,21 +277,21 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
   <div class="legend"><span><i class="dot hc"></i>Healthcare</span><span><i class="dot cx"></i>Customer experience</span><span><i class="dot ai"></i>AI</span></div>
 
   <div class="xp rv"><span class="when"><i class="dot hc"></i>2024 to now</span><div><h3>BOS Analyst, outpatient services · a South Florida health system</h3><ul>
-    <li>Led the division's first AI pilot from use case discovery to production: a chart audit that went from about 20 charts a week by hand to every patient, every day, with results daily instead of about a month later.</li>
-    <li>Own operational KPI reporting, quality scorecards and Tableau dashboards across outpatient services; support CMS quality reporting for MIPS and eCQM measures.</li>
-    <li>Translate clinical and operational requests into requirements, process flows and data models with IT, clinical and executive stakeholders.</li>
-    <li>Develop the test method and run UAT for reports and AI outputs, measuring accuracy and hallucination rates before results reach PHI-based reporting.</li>
-    <li>Build AI solutions with IT and clinical teams in Copilot and Power Automate, encoding business rules, edge cases and exceptions into agent logic.</li></ul></div></div>
+    <li>Led the division's first AI pilot from use case discovery to production. The agent audits pain management charts. The audit used to cover about 20 charts a week by hand and now covers every patient every day, and results that took about a month now arrive daily.</li>
+    <li>Own the operational KPI reports, quality scorecards and Tableau dashboards for outpatient services, and support CMS quality reporting (MIPS and eCQM).</li>
+    <li>Turn requests from clinical and operations leaders into requirements, process flows and data models, working with IT and executives.</li>
+    <li>Write the test method and run UAT for reports and AI outputs. Measure accuracy and hallucination rates before results are used in reporting that involves PHI.</li>
+    <li>Build AI tools with IT and clinical teams in Copilot and Power Automate, including the business rules and exceptions each agent has to follow.</li></ul></div></div>
   <div class="xp rv"><span class="when"><i class="dot ai"></i>2024 to now</span><div><h3>AI Implementation Consultant · independent practice</h3><ul>
-    <li>Deliver agents and workflow automations across concurrent client engagements with n8n, Copilot Studio, Power Automate, the Claude API and custom API integrations.</li>
-    <li>Design RAG knowledge bases for client agents: content structure, metadata and chunking for better retrieval and grounding.</li>
-    <li>Monitor agents after launch, diagnose failure patterns and tune prompts and logic against business outcomes; train teams and hand over playbooks.</li></ul></div></div>
+    <li>Build agents and workflow automations for clients with n8n, Copilot Studio, Power Automate, the Claude API and custom API integrations.</li>
+    <li>Design the knowledge bases the agents search (RAG), including how the content is structured, tagged and split.</li>
+    <li>Monitor agents after launch, find where they fail and adjust the prompts and logic. Train client teams and leave them a playbook.</li></ul></div></div>
   <div class="xp rv"><span class="when"><i class="dot cx"></i>2020 to 2024</span><div><h3>CX Team Lead and Analyst · Lume Deodorant (Harry's Inc.)</h3><ul>
-    <li>Developed and maintained the QA auditing and performance reporting used to manage customer experience quality.</li>
-    <li>Defined and standardized KPIs and reporting, presenting to senior leadership in weekly and monthly reviews that shaped CX strategy and staffing.</li>
-    <li>Channeled customer insights to product and operations; coached direct reports to monthly KPI targets.</li></ul></div></div>
+    <li>Built and ran the QA auditing and performance reporting used to manage customer experience quality.</li>
+    <li>Defined the KPIs and reporting standards, and presented results to senior leadership in weekly and monthly reviews.</li>
+    <li>Passed customer feedback to the product and operations teams, and coached direct reports to their monthly KPI targets.</li></ul></div></div>
   <div class="xp rv"><span class="when"><i class="dot hc"></i>2016 to 2019</span><div><h3>Customer Care Representative · Conduent (AstraZeneca account)</h3><ul>
-    <li>Handled inquiries on insurance coverage, Medicaid and claims within regulated health information standards.</li></ul></div></div>
+    <li>Answered questions about insurance coverage, Medicaid and claims under health information privacy rules.</li></ul></div></div>
 
   <div class="skills">
     <div><h3>Business analysis</h3><p>Requirements elicitation · user stories and acceptance criteria · gap analysis · process mapping (SIPOC, swimlane) · data mapping · UAT and regression testing · adoption and performance metrics</p></div>
@@ -303,10 +303,10 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 </section>
 
 <section class="cta g" id="call">
-  <h2>I'd like to build this with your team.</h2>
-  <p>Thirty minutes is enough to walk through the demo and talk about where an assistant like this fits in the review workflow.</p>
+  <h2>I would like to talk about the role.</h2>
+  <p>I can walk you through the demo in 30 minutes and answer questions about how I built and tested it.</p>
   <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a 30-minute call <span>↗</span></a>
-  <p style="margin-top:18px">Or email me: <a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></p>
+  <p style="margin-top:18px">Or email me at <a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></p>
 </section>
 <footer class="g"><span>Josh Morales · joshmorales.ai</span><span>Pembroke Pines, Florida</span></footer>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -368,7 +368,7 @@ const paint=p=>{const drop=clamp(p/.2,0,1),sw=clamp((p-.3)/.56,0,1);cx.clearRect
     cx.fillStyle='rgba(0,0,0,.28)';cx.fillRect(-w/2+1.5,-h/2+2,w,h);cx.fillStyle=t>0?'#F4EEE2':'#E4DBC8';cx.fillRect(-w/2,-h/2,w,h);
     if(t>0){cx.globalAlpha=a*t;cx.fillStyle=TAB[s.t];cx.fillRect(-w/2,-h/2,Math.max(2,w*.2),h)}cx.restore()}
   const st=p<.3?0:sw<1?1:2;if(st!==lastSt){lastSt=st;steps.forEach((e,i)=>e.classList.toggle('on',i===st));trays.classList.toggle('on',st>0)}
-  count.textContent=st===0?'~390':String(sorted);clab.textContent=st===0?'requests land today':st===1?'pre-checked and sorted':'sorted before she opens one'};
+  count.textContent=st===0?'~390':String(sorted);clab.textContent=st===0?'requests per working day':st===1?'checked so far':'checked and sorted'};
 new ResizeObserver(()=>{build();paint(still?1:prog(queue))}).observe(cv);
 /* result cards */
 const cds=[...document.querySelectorAll('.cd')];
