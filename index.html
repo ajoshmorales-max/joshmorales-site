@@ -130,6 +130,24 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 .work{height:auto}.wstick{position:static;height:auto;padding-block:64px}.htrack{flex-direction:column;transform:none!important;padding-right:max(5vw,16px)}.card{flex:none;grid-template-columns:minmax(0,1fr)}.art{min-height:220px}}
 @media(max-width:600px){.bar{padding:6px 7px;font-size:0}.bar b{font-size:13px}.axis span:nth-child(even),.axis span:last-child{display:none}.yrs{text-align:left}.s-led{width:44vw;left:-6vw;top:12vh}.s-pun{width:56vw;right:-10vw;top:9vh}.s-blu{width:46vw;right:-8vw;bottom:16vh}.s-hal{width:34vw;left:-6vw;bottom:14vh}.hero h1{font-size:11vw}.row{grid-template-columns:minmax(0,1fr);gap:4px}nav .hide{display:none}.pr{flex-direction:column;gap:4px}.pscrap{display:none}}
 @media(prefers-reduced-motion:reduce){.rot span,.card,.row,.huge span,.stage{transition:none}.bars div,.out,.cols div{animation:none}}
+
+/* entrance: collage assembles on load */
+@keyframes scrapIn{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(1.15)}}
+@keyframes tearIn{from{opacity:0;transform:rotate(-7deg) scale(.55)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(.4em)}}
+@keyframes introIn{from{opacity:0;transform:translate(-50%,24px)}}
+@keyframes navIn{from{opacity:0;transform:translateY(-16px)}}
+@keyframes tapeIn{from{opacity:0;transform:scale(1.8)}}
+.s-led{--fx:-60vw;--fy:-20vh;--fr:-30deg;animation:scrapIn 1s cubic-bezier(.2,.8,.2,1) .05s backwards}
+.s-pun{--fx:60vw;--fy:-30vh;--fr:25deg;animation:scrapIn 1s cubic-bezier(.2,.8,.2,1) .18s backwards}
+.s-blu{--fx:55vw;--fy:40vh;--fr:-22deg;animation:scrapIn 1s cubic-bezier(.2,.8,.2,1) .3s backwards}
+.s-hal{--fx:-50vw;--fy:45vh;--fr:35deg;animation:scrapIn 1s cubic-bezier(.2,.8,.2,1) .42s backwards}
+.tape{animation:tapeIn .35s ease-out 1.15s backwards}
+.tear{animation:tearIn .9s cubic-bezier(.3,1.35,.4,1) .6s backwards}
+.hero h1{animation:riseIn .7s cubic-bezier(.2,.8,.2,1) 1.05s backwards}
+.intro{animation:introIn .7s ease-out 1.35s backwards}
+nav{animation:navIn .6s ease-out 1.5s backwards}
+@media(prefers-reduced-motion:reduce){.scrap,.tape,.tear,.hero h1,.intro,nav{animation:none}}
 </style>
 </head>
 <body>
