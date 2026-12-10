@@ -220,15 +220,6 @@ nav{animation:navIn .6s ease-out 1.5s backwards}
   </div>
 </section>
 
-<section class="proof g" id="proof">
-  <div class="pscrap tex" data-t="sketch" aria-hidden="true"></div>
-  <h2 class="serif">The result: from a list of ideas to an agent in production. In a health system, where it has to be right.</h2>
-  <div class="pr" data-d="1"><span class="serif">20 → all</span><p>Charts audited: about 20 a week by hand, every patient every day with the agent.</p></div>
-  <div class="pr" data-d="-1"><span class="serif">1st</span><p>AI pilot in the division, led from use case discovery to production.</p></div>
-  <div class="pr" data-d="1"><span class="serif">Month → day</span><p>Audit results: about a month later by hand, every day with the agent.</p></div>
-  <a class="more" href="/portfolio/ai-pilot-playbook/">Read how I built it: AI pilot playbook ↗</a>
-</section>
-
 <section class="cta g" id="call">
   <div class="ctain">
     <h2>For small businesses</h2>
@@ -238,12 +229,12 @@ nav{animation:navIn .6s ease-out 1.5s backwards}
     </div>
   </div>
   <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a 30-minute call <span>↗</span></a>
-  <p class="mail">Or email me: <a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></p>
+  <p class="mail">Or email me: <a href="/cdn-cgi/l/email-protection#debff0b4b1adb6b3b1acbfb2bbad9eb9b3bfb7b2f0bdb1b3"><span class="__cf_email__" data-cfemail="e485ca8e8b978c898b9685888197a48389858d88ca878b89">[email&#160;protected]</span></a></p>
 </section>
 
 <footer class="g"><span>Josh Morales · joshmorales.ai</span><span>Pembroke Pines, Florida</span></footer>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -333,13 +324,12 @@ const fillBars=q=>bars.forEach(b=>{const s0=+b.dataset.s,e0=+b.dataset.e,f=clamp
 
 /* frame loop */
 const hero=document.getElementById('hero'),tear=document.getElementById('tear');
-const prs=[...document.querySelectorAll('.pr')],proof=document.getElementById('proof'),work=document.getElementById('work'),track=document.getElementById('track');
+const work=document.getElementById('work'),track=document.getElementById('track');
 const frame=t=>{if(lenis)lenis.raf(t);
   const hp=prog(hero);if(scrollY<innerHeight*2){const e2=ease(hp);scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number);e.style.transform=`translate(${v[0]*e2*40}vw,${v[1]*e2*60}vh) rotate(${+e.dataset.r+v[2]*e2}deg)`});tear.style.transform=`rotate(${-1.6+hp*1.6}deg) scale(${1+hp*.06})`}
   const sp=1.1+Math.min(12,Math.abs(vel)*.5);m1=(m1-sp)%(t1.scrollWidth/6||1);m2=(m2+sp*.8)%(t2.scrollWidth/6||1);
   t1.style.transform=`translateX(${m1}px)`;t2.style.transform=`translateX(${m2-(t2.scrollWidth/6)}px)`;
   paintGrid(prog(audit));
-  const r=proof.getBoundingClientRect(),q=(innerHeight-r.top)/(innerHeight+r.height);prs.forEach(e=>e.style.transform=`translateX(${(q-.5)*e.dataset.d*10}vw)`);
   if(innerWidth>900){const x=prog(work)*Math.max(0,track.scrollWidth-innerWidth+innerWidth*.05);track.style.transform=`translateX(${-x}px)`}
   {const r=bgSec.getBoundingClientRect();fillBars(clamp((innerHeight*.9-r.top)/(innerHeight*.55),0,1))}
   vel*=.92;requestAnimationFrame(frame)};
