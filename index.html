@@ -2,146 +2,333 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Josh Morales | AI agents and reporting tools for operations teams</title>
 <meta name="description" content="Josh Morales builds AI agents, dashboards, and workflows for healthcare operations teams and small businesses.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0E1220;--paper:#EFE8DA;--cream:#F4EEE2;--mus:#E6B52C;--org:#2F4BDB;--sky:#2D5A9A;--mute:#8F96A8;--line:rgba(244,238,226,.18)}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.26;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:12px;font-size:14px}
+nav a{text-decoration:none}
+nav .me{font-family:Newsreader,serif;font-size:19px;margin-right:auto;background:rgba(14,18,32,.72);color:var(--cream);border-radius:99px;padding:3px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav .pill{background:rgba(14,18,32,.72);color:var(--cream);border:1px solid rgba(244,238,226,.14);border-radius:99px;padding:6px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav .pill.call{background:var(--cream);color:var(--ink)}
+.hero{position:relative;height:170vh}
+.hs{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1A2033,var(--ink) 70%)}
+.scrap{position:absolute;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.4);will-change:transform}
+.s-led{left:4vw;top:13vh;width:min(30vw,440px);aspect-ratio:3/4}
+.s-pun{right:4vw;top:11vh;width:min(34vw,520px);aspect-ratio:7.4/3.25}
+.s-blu{right:7vw;bottom:5vh;width:min(27vw,400px);aspect-ratio:4/3}
+.s-hal{left:11vw;bottom:3vh;width:min(19vw,280px);aspect-ratio:1}
+.tape{position:absolute;width:86px;height:26px;background:rgba(236,226,200,.62);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tear{position:relative;z-index:3;filter:drop-shadow(0 20px 34px rgba(0,0,0,.55));transform:rotate(-1.6deg);width:min(86vw,1120px)}
+.strip{background-size:cover;color:var(--ink);padding:clamp(26px,4vw,54px) clamp(22px,4vw,60px);text-align:center}
+.hero h1{font-size:clamp(40px,6.2vw,108px);font-weight:500}
+.hero h1 .rot{color:var(--org)}
+.rot{display:block;height:1.12em;overflow:hidden}
+.rot span{display:block;transition:transform .7s cubic-bezier(.8,0,.2,1)}
+.rot i{display:block;font-style:normal;height:1.12em;line-height:1.12em;white-space:nowrap}
+.intro{position:absolute;z-index:3;bottom:clamp(20px,5vh,48px);left:50%;transform:translateX(-50%);width:min(90vw,520px);margin:0;text-align:center;background:rgba(14,18,32,.86);padding:12px 18px;color:#E9E1D2;font-size:clamp(15px,1.15vw,17px)}
+.marq{position:relative;height:clamp(150px,20vw,280px);overflow:hidden;background:var(--ink)}
+.band{position:absolute;left:-5vw;right:-5vw;white-space:nowrap;font-size:clamp(40px,6.6vw,104px);padding-block:.08em;color:var(--ink)}
+.b1{top:12%;transform:rotate(-2.5deg);z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.b2{top:46%;transform:rotate(1.8deg);background:var(--paper)}
+.track{display:inline-block;will-change:transform}
+.story{position:relative;padding-block:clamp(72px,10vw,150px) clamp(16px,3vw,40px)}
+.story h2{font-size:clamp(40px,6vw,96px);max-width:16ch}
+.story p{max-width:52ch;font-size:clamp(17px,1.5vw,20px);color:#C9CEDA;margin:24px 0 0}
+.more{display:inline-block;margin-top:clamp(24px,3vw,40px);font-family:Newsreader,serif;font-size:clamp(20px,2vw,28px);color:var(--org);text-decoration:none;border-bottom:2px solid currentColor}
+.audit{position:relative;height:300vh}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(16px,4vw,56px);align-items:center;transition:background .6s}
+.stage.done{background:var(--org)}
+.count{font-size:clamp(84px,13vw,210px);color:var(--mus);transition:color .4s}
+.stage.done .count{color:var(--cream)}
+.stage h2{font-family:Inter,sans-serif;font-size:clamp(20px,2vw,26px);font-weight:600;margin:16px 0 18px}
+.steps{display:grid;gap:14px}
+.step{border-left:2px solid var(--line);padding-left:14px;color:var(--mute);transition:color .3s,border-color .3s}
+.step b{display:block;color:inherit}
+.step.on{color:var(--cream);border-color:var(--mus)}
+.stage.done .step.on{border-color:var(--cream)}
+.stage.done .step{color:#D6DCFF}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.stage.done .note{color:#D6DCFF}
+.fig{position:relative;height:min(64svh,580px)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.proof{background:var(--paper);color:var(--ink);padding-block:clamp(56px,8vw,120px);overflow:hidden;position:relative}
+.proof h2{font-size:clamp(28px,3.4vw,50px);max-width:24ch;margin:0 0 clamp(24px,4vw,48px)}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:clamp(16px,3vw,40px);border-top:1px solid #CFC6B5;padding-block:clamp(12px,2vw,24px);will-change:transform}
+.pr .serif{font-size:clamp(80px,14vw,236px);white-space:nowrap;font-weight:500}
+.pr p{margin:0;max-width:30ch;font-size:clamp(15px,1.3vw,18px);color:#4A443B}
+.pscrap{position:absolute;width:clamp(90px,14vw,210px);aspect-ratio:3/4;right:6vw;top:8%;transform:rotate(6deg);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.work{position:relative;height:320vh}
+.wstick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,32px)}
+.wtitle{font-size:clamp(60px,9vw,150px)}
+.htrack{display:flex;gap:clamp(16px,2.4vw,32px);will-change:transform;padding-left:max(5vw,16px)}
+.card{flex:0 0 min(64vw,760px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);text-decoration:none;background:#161B2B;border:1px solid var(--line);overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:rotate(-1deg) scale(1.02)}
+.art{position:relative;min-height:clamp(260px,40vh,400px);overflow:hidden}
+.txt{padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:10px}
+.txt h3{font-family:Newsreader,serif;font-weight:500;font-size:clamp(26px,2.4vw,36px);line-height:1.05;margin:0;letter-spacing:-.01em}
+.txt p{margin:0;color:#C9CEDA;font-size:15.5px}
+.kind{margin-top:auto;color:var(--mus);font-weight:600;font-size:14px}
+.bars{position:absolute;inset:14%;display:grid;gap:12px;align-content:center}
+.bars div{height:18px;background:var(--ink);transform-origin:left;animation:grow 2.6s ease-in-out infinite alternate}
+.bars div:nth-child(1){background:var(--org)}
+.bars div:nth-child(2){animation-delay:.3s}.bars div:nth-child(3){animation-delay:.6s;opacity:.7}.bars div:nth-child(4){animation-delay:.9s;opacity:.45}
+@keyframes grow{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+.nib{position:absolute;inset:10%;display:grid;align-content:center;gap:12px;font-size:15px}
+.say{background:var(--cream);color:var(--ink);padding:12px 16px;max-width:88%;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.out{background:var(--ink);color:var(--cream);padding:12px 16px;max-width:88%;justify-self:end;animation:pop 3s ease-in-out infinite}
+@keyframes pop{0%,15%{transform:scale(.6);opacity:0}30%,85%{transform:scale(1);opacity:1}100%{opacity:0}}
+.cols{position:absolute;inset:16% 10% 12%;display:flex;align-items:flex-end;gap:8px}
+.cols div{flex:1;background:var(--ink);opacity:.8;transform-origin:bottom;animation:bob 1.8s ease-in-out infinite alternate}
+.cols div.hi{background:var(--org);opacity:1}
+@keyframes bob{from{transform:scaleY(.7)}to{transform:scaleY(1)}}
+.bg{background:var(--paper);color:var(--ink);padding-block:clamp(56px,8vw,120px)}
+.bg h2{font-size:clamp(56px,7vw,120px);margin-bottom:clamp(20px,3vw,40px)}
+.bghead{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.bghead h2{margin:0!important}
+.yrs{text-align:right;font-size:15px;color:#5A5348}
+.yrs .serif{display:block;font-size:clamp(48px,6vw,96px);font-weight:500;color:var(--org);line-height:1}
+.tlv{position:relative;padding-bottom:6px}
+.axis{position:relative;height:30px;border-bottom:1px solid #BDB4A2;font-size:13px;color:#5A5348}
+.axis span{position:absolute;bottom:7px;transform:translateX(-50%);white-space:nowrap}
+.axis span::after{content:"";position:absolute;left:50%;bottom:-8px;height:6px;border-left:1px solid #BDB4A2}
+.lane{position:relative;height:clamp(64px,7.6vw,110px);margin-top:12px}
+.bar{position:absolute;top:0;bottom:0;padding:9px 12px;color:var(--cream);font-size:clamp(11.5px,1.05vw,14px);line-height:1.25;overflow:hidden;clip-path:inset(0 var(--c,0%) 0 0)}
+.bar b{display:block;font-family:Newsreader,serif;font-weight:500;font-size:clamp(14px,1.5vw,21px);line-height:1.1;margin-bottom:2px}
+.hc{background:var(--org)}.cx{background:var(--mus);color:var(--ink)}.ai{background:#22423D}
+.now{position:absolute;top:22px;bottom:0;left:99.4%;border-left:2px dashed var(--ink)}
+.now span{position:absolute;top:-22px;left:0;transform:translateX(-50%);font-size:13px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 clamp(28px,4vw,48px);font-size:14px;color:#4A443B}
+.dot{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:1px}
+.row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;border-top:1px solid #CFC6B5;padding:20px 12px;background:linear-gradient(90deg,var(--mus) 50%,transparent 50%) right/200% 100% no-repeat;transition:background-position .5s cubic-bezier(.2,.7,.2,1)}
+.row:hover{background-position:left}
+.row span{font-family:Newsreader,serif;font-size:21px;white-space:nowrap}
+.row p{margin:0;max-width:72ch}
+.tools{margin:28px 0 0;color:#5A5348;max-width:72ch}
+.cta{background:var(--org);color:var(--cream);padding-block:clamp(56px,8vw,120px)}
+.ctain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.cta h2{font-family:Inter,sans-serif;font-size:clamp(24px,2.4vw,32px);font-weight:600;margin:0}
+.cta p{margin:0 0 14px;font-size:17px}
+.huge{display:block;text-decoration:none;font-size:clamp(56px,10vw,170px);margin-top:clamp(28px,4vw,56px)}
+.huge span{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.huge:hover span{transform:translate(.12em,-.12em)}
+.mail{font-size:17px;margin-top:18px}
+footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr);align-content:center;gap:10px}.count{font-size:clamp(72px,20vw,140px)}.fig{height:34svh}.steps{gap:8px}.ctain{grid-template-columns:minmax(0,1fr)}
+.work{height:auto}.wstick{position:static;height:auto;padding-block:64px}.htrack{flex-direction:column;transform:none!important;padding-right:max(5vw,16px)}.card{flex:none;grid-template-columns:minmax(0,1fr)}.art{min-height:220px}}
+@media(max-width:600px){.bar{padding:6px 7px;font-size:0}.bar b{font-size:13px}.axis span:nth-child(even),.axis span:last-child{display:none}.yrs{text-align:left}.s-led{width:44vw;left:-6vw;top:12vh}.s-pun{width:56vw;right:-10vw;top:9vh}.s-blu{width:46vw;right:-8vw;bottom:16vh}.s-hal{width:34vw;left:-6vw;bottom:14vh}.hero h1{font-size:11vw}.row{grid-template-columns:minmax(0,1fr);gap:4px}nav .hide{display:none}.pr{flex-direction:column;gap:4px}.pscrap{display:none}}
+@media(prefers-reduced-motion:reduce){.rot span,.card,.row,.huge span,.stage{transition:none}.bars div,.out,.cols div{animation:none}}
+</style>
 </head>
 <body>
-<header class="wrap nav">
-  <a class="name" href="/">Josh Morales</a>
-  <nav aria-label="Main"><ul>
-    <li><a href="/portfolio/">Work</a></li>
-    <li><a href="/blog/">Writing</a></li>
-    <li><a href="https://cal.com/joshmorales-ai">Book a call</a></li>
-  </ul></nav>
+<nav class="g"><a class="me" href="/">Josh Morales</a><a class="pill hide" href="/portfolio/">Work</a><a class="pill hide" href="/blog/">Writing</a><a class="pill call" href="https://cal.com/joshmorales-ai">Book a call</a></nav>
+
+<header class="hero" id="hero">
+  <div class="hs">
+    <div class="scrap s-led" data-t="ledger" data-v="-1,-.6,-8" aria-hidden="true"><i class="tape" style="left:38%;top:-12px;transform:rotate(-4deg)"></i></div>
+    <div class="scrap s-pun" data-t="punch" data-v="1,-.7,7" aria-hidden="true"><i class="tape" style="right:-22px;top:18px;transform:rotate(38deg)"></i></div>
+    <div class="scrap s-blu" data-t="blueprint" data-v=".9,.7,-6" aria-hidden="true"><i class="tape" style="left:-24px;top:22px;transform:rotate(-40deg)"></i></div>
+    <div class="scrap s-hal" data-t="halftone" data-v="-.9,.8,9" aria-hidden="true"></div>
+    <div class="tear" id="tear"><div class="strip" id="strip" data-t="paper">
+      <h1 class="serif" id="h1">I put AI to work&nbsp;in <span class="rot" aria-label="operations, healthcare, your business"><span id="rot"><i>operations.</i><i>healthcare.</i><i>your business.</i><i>operations.</i></span></span></h1>
+    </div></div>
+    <p class="intro" id="intro">I'm Josh Morales. Most business leaders I talk to know they should be doing something with AI. My job is figuring out exactly what.</p>
+  </div>
 </header>
-<main>
-<div class="wrap">
-  <section style="padding-top:3.5rem">
-    <div class="split" style="align-items:end">
-      <div>
-        <h1>I build the AI agents, dashboards, and workflows that operations teams use every day.</h1>
-      </div>
-      <p class="lede">I'm Josh Morales. Most business leaders I talk to know they should be doing something with AI — my job is figuring out exactly what.</p>
+
+<section class="marq" aria-hidden="true">
+  <div class="band b1 serif tex" data-t="yellow"><div class="track" id="t1"></div></div>
+  <div class="band b2 serif"><div class="track" id="t2"></div></div>
+</section>
+
+<section class="work" id="work">
+  <div class="wstick">
+    <h2 class="serif wtitle g">Work</h2>
+    <div class="htrack" id="track">
+      <a class="card" href="/portfolio/ai-pilot-playbook/"><div class="art tex" data-t="paper"><div class="bars"><div></div><div></div><div></div><div></div></div></div><div class="txt"><h3>AI pilot playbook</h3><p>How I took a health system division's first AI pilot from a list of ideas to an agent in production. The example is a chart audit that went from about 20 charts a week to every patient, every day.</p><span class="kind">Case study with a use case scoring tool</span></div></a>
+      <a class="card" href="/portfolio/nib/"><div class="art tex" data-t="yellow"><div class="nib"><div class="say">"Sort my inbox and flag anything about invoices."</div><div class="out">Got it. One question: should I archive the rest?</div></div></div><div class="txt"><h3>Nib</h3><p>Say what you want an AI to do, in your own words. Nib asks a question only when it needs one, then writes the prompt for you. A working app with voice input.</p><span class="kind">Live web app</span></div></a>
+      <a class="card" href="/portfolio/imaging-capacity/"><div class="art tex" data-t="sketch"><div class="cols" id="cols"></div></div><div class="txt"><h3>Healthcare analytics in diagnostics and outpatient services</h3><p>Two years as the main analyst for a health system's imaging service line: access, capacity, utilization, and scheduling metrics, quality scorecards, and the dashboards executives use.</p><span class="kind">Case study with an interactive dashboard on made-up data</span></div></a>
     </div>
+  </div>
+</section>
 
-    <figure class="exhibit" style="margin-top:3rem">
-      <div class="filters" style="justify-content:space-between;margin-bottom:1rem">
-        <h3 id="ex-title">A chart audit, done by hand</h3>
-        <div class="seg" role="group" aria-label="Audit method">
-          <button type="button" aria-pressed="true" data-mode="hand">By hand</button>
-          <button type="button" aria-pressed="false" data-mode="agent">With the agent</button>
-        </div>
-      </div>
-      <svg id="audit" viewBox="0 0 1060 250" role="img" aria-labelledby="ex-title ex-cap"></svg>
-      <figcaption id="ex-cap">Each square is one patient chart in a week. The quality team could audit about 20 of them by hand, and the results came about a month later. The grid is an illustration, not a patient count.</figcaption>
-    </figure>
-  </section>
+<section class="bg g" id="background">
+  <div class="bghead"><h2 class="serif">Background</h2><div class="yrs"><span class="serif">10 years</span>2016 to now</div></div>
+  <div class="tlv" id="tlv" role="img" aria-label="Timeline from 2016 to now: Conduent on AstraZeneca patient programs 2016 to 2019, Lume Deodorant 2020 to 2024, a South Florida health system 2024 to now, and an independent AI practice 2024 to now.">
+    <div class="axis" id="axis"></div>
+    <div class="lane"><div class="bar hc" data-s="2016" data-e="2019.75" style="left:0%;width:34.09%"><b>Healthcare operations</b>Medicaid, coverage and claims · Conduent</div><div class="bar cx" data-s="2020" data-e="2024" style="left:36.36%;width:36.36%"><b>QA auditing and KPI reporting</b>Customer experience · Lume (Harry's Inc.)</div><div class="bar hc" data-s="2024" data-e="2026.93" style="left:72.73%;width:26.64%"><b>Healthcare analytics and AI deployment</b>Outpatient services · first AI agent in production</div></div>
+    <div class="lane"><div class="bar ai" data-s="2024" data-e="2026.93" style="left:72.73%;width:26.64%"><b>Agents and automation</b>Independent AI practice</div></div>
+    <div class="now" id="now"><span>Now</span></div>
+  </div>
+  <div class="legend"><span><i class="dot hc"></i>Healthcare</span><span><i class="dot cx"></i>Customer experience</span><span><i class="dot ai"></i>AI implementation</span></div>
+  <div class="row"><span><i class="dot hc"></i>2024 to now</span><p>Analyst, outpatient services, at a South Florida health system. Main analyst for the imaging service line. Led the division's first AI pilot from use case discovery to production.</p></div>
+  <div class="row"><span><i class="dot ai"></i>2024 to now</span><p>Independent AI implementation practice. Agents and workflow automations for small businesses with n8n, Copilot Studio, Power Automate, and the Claude API.</p></div>
+  <div class="row"><span><i class="dot cx"></i>2020 to 2024</span><p>Customer experience team lead and analyst, Lume Deodorant (Harry's Inc.). Built the QA auditing and KPI reporting used to manage support quality.</p></div>
+  <div class="row"><span><i class="dot hc"></i>2016 to 2019</span><p>Customer experience roles at Conduent, on AstraZeneca patient programs: insurance coverage, Medicaid, and claims.</p></div>
+  <p class="tools">Some of the tools I use: SQL, Snowflake, Tableau, Power BI, Copilot Studio, Power Automate, Claude API and Claude Code, Gemini Enterprise, n8n, REDCap, Airtable, Jira.</p>
+</section>
 
-  <section id="work">
-    <h2>Work</h2>
-    <ul class="rows">
-  <li><a href="/portfolio/ai-pilot-playbook/">
+<section class="story g" id="story">
+  <div class="pscrap tex" data-t="ledger" style="width:clamp(120px,22vw,320px);top:18%;right:8vw;transform:rotate(-5deg)" aria-hidden="true"></div>
+  <h2 class="serif">What one agent changed for a quality team.</h2>
+  <p>Every week, a quality team checked patient charts by hand. Here's what happened when an agent took over the audit.</p>
+</section>
+
+<section class="audit" id="audit">
+  <div class="stage g" id="stage">
     <div>
-      <h3>AI pilot playbook</h3>
-      <p>How I took a health system division's first AI pilot from a list of ideas to an agent in production. The example is a chart audit that went from about 20 charts a week to every patient, every day.</p>
-      <span class="kind">Case study with a use case scoring tool</span>
-    </div>
-    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120" id="t-dots"></svg>
-      <script>(function(){var s=document.getElementById('t-dots'),p=[7,23,41,58,66,89,97,112,130,141,155,168,170,183,199,204,221,236,248,259];for(var i=0;i<270;i++){var e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',(i%30)*10.7);e.setAttribute('y',Math.floor(i/30)*13.3+1);e.setAttribute('width',8);e.setAttribute('height',10);e.setAttribute('rx',2);e.setAttribute('fill',p.indexOf(i)>-1?'#D9962F':'#D5EDEB');s.appendChild(e);}})();</script>
-    </div>
-  </a></li>
-  <li><a href="/portfolio/nib/">
-    <div>
-      <h3>Nib</h3>
-      <p>Say what you want an AI to do, in your own words. Nib asks a question only when it needs one, then writes the prompt for you. A working app with voice input.</p>
-      <span class="kind">Live web app</span>
-    </div>
-    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120">
-      <text x="96" y="84" font-size="72" font-weight="700" fill="#12222E" letter-spacing="-3" style="font-family:'Iowan Old Style','Hoefler Text',Georgia,serif">nib</text>
-      <circle cx="222" cy="72" r="13" fill="#E0A458"/><circle cx="218" cy="70" r="1.8" fill="#12222E"/><circle cx="226" cy="70" r="1.8" fill="#12222E"/>
-    </svg></div>
-  </a></li>
-  <li><a href="/portfolio/imaging-capacity/">
-    <div>
-      <h3>Healthcare analytics in diagnostics and outpatient services</h3>
-      <p>Two years as the main analyst for a health system's imaging service line: access, capacity, utilization, and scheduling metrics, quality scorecards, and the dashboards executives use.</p>
-      <span class="kind">Case study with an interactive dashboard on made-up data</span>
-    </div>
-    <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 120" role="img">
-      <g id="t-heat"></g>
-      <script>(function(){var g=document.currentScript.previousElementSibling,v=[.62,.71,.83,.91,.78,.66,.88,.94,.73,.58,.69,.81,.86,.97,.76,.64,.72,.9,.84,.6,.55,.79,.87,.93],c=['#D5EDEB','#9DD3CF','#5FB3AE','#2A8F8A','#0B6A66'],i=0;for(var r=0;r<4;r++)for(var k=0;k<6;k++){var x=v[i++],q=x<.65?0:x<.75?1:x<.85?2:x<.92?3:4,e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',k*54);e.setAttribute('y',r*31);e.setAttribute('width',50);e.setAttribute('height',27);e.setAttribute('rx',3);e.setAttribute('fill',c[q]);g.appendChild(e);}})();</script>
-    </svg></div>
-  </a></li>
-</ul>
-
-  </section>
-
-  <section>
-    <h2>Background</h2>
-    <div class="scroll"><table style="max-width:880px">
-      <tbody>
-        <tr><td class="num">2024 to now</td><td>Analyst, outpatient services, at a South Florida health system. Main analyst for the imaging service line. Led the division's first AI pilot from use case discovery to production.</td></tr>
-        <tr><td class="num">2024 to now</td><td>Independent AI implementation practice. Agents and workflow automations for small businesses with n8n, Copilot Studio, Power Automate, and the Claude API.</td></tr>
-        <tr><td class="num">2020 to 2024</td><td>Customer experience team lead and analyst, Lume Deodorant (Harry's Inc.). Built the QA auditing and KPI reporting used to manage support quality.</td></tr>
-        <tr><td class="num">2016 to 2019</td><td>Customer experience roles at Conduent, on AstraZeneca patient programs: insurance coverage, Medicaid, and claims.</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small" style="margin-top:1.25rem;max-width:80ch">Tools I use most: SQL, Snowflake, Tableau, Power BI, Copilot Studio, Power Automate, Claude API and Claude Code, Gemini Enterprise, n8n, REDCap, Airtable, Jira.</p>
-  </section>
-
-  <section>
-    <div class="split">
-      <div>
-        <h2>For small businesses</h2>
+      <div class="count serif" id="count">One week</div>
+      <h2>A chart audit, done by hand</h2>
+      <div class="steps">
+        <div class="step"><b>A week of charts</b>Each square is one patient chart in a week.</div>
+        <div class="step"><b>By hand</b>The quality team could audit about 20 of them, and the results came about a month later.</div>
+        <div class="step"><b>With the agent</b>Every patient, every day.</div>
       </div>
-      <div class="prose">
-        <p>I also work with owners of small service businesses. We find the task that eats the most staff time, such as intake, quotes, follow-ups, or scheduling, and I build the automation and teach your team to run it.</p>
-        <p>The first call is 30 minutes and free. You leave with a short list of where AI fits in your business and where it does not.</p>
-        <div class="actions"><a class="btn" href="https://cal.com/joshmorales-ai">Book a 30-minute call</a><a class="btn quiet" href="mailto:a.joshmorales@gmail.com">Email me</a></div>
-      </div>
+      <p class="note">The grid is an illustration, not a patient count.</p>
     </div>
-  </section>
-</div>
+    <div class="fig"><canvas id="grid" aria-label="Dots gather into a grid of patient charts. About 20 light up by hand, then every one lights up with the agent."></canvas></div>
+  </div>
+</section>
+
+<section class="proof g" id="proof">
+  <div class="pscrap tex" data-t="sketch" aria-hidden="true"></div>
+  <h2 class="serif">The result: from a list of ideas to an agent in production. In a health system, where it has to be right.</h2>
+  <div class="pr" data-d="1"><span class="serif">20 → all</span><p>Charts audited: about 20 a week by hand, every patient every day with the agent.</p></div>
+  <div class="pr" data-d="-1"><span class="serif">1st</span><p>AI pilot in the division, led from use case discovery to production.</p></div>
+  <div class="pr" data-d="1"><span class="serif">Month → day</span><p>Audit results: about a month later by hand, every day with the agent.</p></div>
+  <a class="more" href="/portfolio/ai-pilot-playbook/">Read how I built it: AI pilot playbook ↗</a>
+</section>
+
+<section class="cta g" id="call">
+  <div class="ctain">
+    <h2>For small businesses</h2>
+    <div>
+      <p>I also work with owners of small service businesses. We find the task that eats the most staff time, such as intake, quotes, follow-ups, or scheduling, and I build the automation and teach your team to run it.</p>
+      <p>The first call is 30 minutes and free. You leave with a short list of where AI fits in your business and where it does not.</p>
+    </div>
+  </div>
+  <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a 30-minute call <span>↗</span></a>
+  <p class="mail">Or email me: <a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></p>
+</section>
+
+<footer class="g"><span>Josh Morales · joshmorales.ai</span><span>Pembroke Pines, Florida</span></footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-(function () {
-  var svg = document.getElementById('audit'), NS = 'http://www.w3.org/2000/svg';
-  var cols = 53, rows = 12, n = cols * rows, sq = [], picked = {};
-  var seed = 11; function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-  while (Object.keys(picked).length < 20) picked[Math.floor(rnd() * n)] = 1;
-  for (var i = 0; i < n; i++) {
-    var r = document.createElementNS(NS, 'rect');
-    r.setAttribute('x', (i % cols) * 20); r.setAttribute('y', Math.floor(i / cols) * 21);
-    r.setAttribute('width', 16); r.setAttribute('height', 17); r.setAttribute('rx', 3);
-    r.style.transition = 'fill .35s'; svg.appendChild(r); sq.push(r);
-  }
-  var title = document.getElementById('ex-title'), cap = document.getElementById('ex-cap');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(mode) {
-    sq.forEach(function (r, i) {
-      r.style.transitionDelay = (mode === 'agent' && !reduce) ? (i % cols) * 12 + 'ms' : '0ms';
-      r.setAttribute('fill', mode === 'agent' ? '#0B7A75' : (picked[i] ? '#D9962F' : '#E3EAEE'));
-    });
-    title.textContent = mode === 'agent' ? 'The same audit, done by an agent' : 'A chart audit, done by hand';
-    cap.textContent = mode === 'agent'
-      ? 'The agent I built scores every chart, every day, on live record data. I tested it against known answers before the team used it. The grid is an illustration, not a patient count.'
-      : 'Each square is one patient chart in a week. The quality team could audit about 20 of them by hand, and the results came about a month later. The grid is an illustration, not a patient count.';
-    document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode); });
-  }
-  document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.mode); }); });
-  show('hand');
-})();
-</script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null,vel=0;
+if(!still&&window.Lenis){lenis=new Lenis({lerp:.085});lenis.on('scroll',e=>{vel=e.velocity||0})}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const prog=el=>{const r=el.getBoundingClientRect(),run=r.height-innerHeight;return run<=0?0:clamp(-r.top/run,0,1)};
 
-</main>
-<footer class="wrap foot small">
-  <span>Josh Morales, Pembroke Pines, Florida</span>
-  <span><a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></span>
-  <span><a href="https://cal.com/joshmorales-ai">Book a call</a></span>
-</footer>
+/* collage textures, painted once */
+const SZ={ledger:[600,800],punch:[740,325],blueprint:[600,450],halftone:[500,500]};
+const tex=(kind,w=(SZ[kind]||[700])[0],h=(SZ[kind]||[0,700])[1])=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');seed=kind.length*977+13;
+  const speck=(n,col,a)=>{for(let i=0;i<n;i++){x.fillStyle=`rgba(${col},${rnd()*a})`;x.fillRect(rnd()*w,rnd()*h,rnd()*2+.5,rnd()*2+.5)}};
+  if(kind==='yellow'||kind==='paper'||kind==='plain'){x.fillStyle=kind==='yellow'?'#E6B52C':'#ECE3D0';x.fillRect(0,0,w,h);speck(9000,'60,40,10',.18);speck(3000,'255,250,230',.25);
+    x.strokeStyle='rgba(40,30,12,.75)';for(let i=0;i<(kind==='plain'?0:5);i++){const px=rnd()*w;x.lineWidth=rnd()*1.2+.5;x.beginPath();x.moveTo(px,0);for(let y=0;y<=h;y+=40)x.lineTo(px+(rnd()-.5)*3,y);x.stroke();
+      for(let k=0;k<4;k++){const ty=rnd()*h;x.beginPath();x.moveTo(px-14-rnd()*20,ty);x.lineTo(px+14+rnd()*20,ty+(rnd()-.5)*6);x.stroke()}}}
+  if(kind==='sketch'){x.fillStyle='#E8E0CF';x.fillRect(0,0,w,h);x.strokeStyle='#1B1712';x.lineCap='round';
+    for(let i=0;i<150;i++){const y0=rnd()*h,amp=8+rnd()*26;x.lineWidth=rnd()*6+1.2;x.globalAlpha=.55+rnd()*.4;x.beginPath();x.moveTo(-20,y0);for(let px=0;px<=w+40;px+=40)x.quadraticCurveTo(px+20,y0+(rnd()-.5)*amp,px+40,y0+(rnd()-.5)*amp*.6);x.stroke()}x.globalAlpha=1;speck(4000,'30,24,18',.2)}
+  if(kind==='rock'){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#5E2312');g.addColorStop(1,'#2A110A');x.fillStyle=g;x.fillRect(0,0,w,h);
+    for(let i=0;i<700;i++){const px=rnd()*w,py=rnd()*h,r=rnd()*34+4,rg=x.createRadialGradient(px,py-r*.3,0,px,py,r);rg.addColorStop(0,`rgba(${210+rnd()*40|0},${90+rnd()*50|0},${40+rnd()*30|0},.9)`);rg.addColorStop(1,'rgba(60,20,10,0)');x.fillStyle=rg;x.beginPath();x.arc(px,py,r,0,7);x.fill()}speck(5000,'255,230,190',.5)}
+  if(kind==='ledger'){x.fillStyle='#EEE5CF';x.fillRect(0,0,w,h);speck(7000,'70,55,30',.16);
+    x.strokeStyle='rgba(70,95,115,.38)';x.lineWidth=1;for(let y=70;y<h;y+=34){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
+    x.strokeStyle='rgba(190,60,48,.65)';x.beginPath();x.moveTo(92,0);x.lineTo(92,h);x.stroke();
+    x.fillStyle='rgba(40,34,28,.85)';x.font='italic 22px Georgia,serif';x.fillText('Charts reviewed',110,50);
+    const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];x.font='italic 18px Georgia,serif';
+    x.strokeStyle='rgba(35,30,25,.85)';x.lineCap='round';
+    days.forEach((d,i)=>{const y=70+34*(i*2+1);x.fillText(d,22,y-8);const n=2+Math.floor(rnd()*4);for(let gI=0;gI<n;gI++){const gx=112+gI*64;for(let k=0;k<4;k++){x.lineWidth=1.6+rnd();x.beginPath();x.moveTo(gx+k*11+(rnd()-.5)*3,y-26);x.lineTo(gx+k*11+(rnd()-.5)*4,y-4);x.stroke()}x.beginPath();x.moveTo(gx-6,y-8);x.lineTo(gx+42,y-22);x.stroke()}});
+    speck(2500,'255,250,235',.3)}
+  if(kind==='punch'){x.fillStyle='#D9C79D';x.beginPath();x.moveTo(34,0);x.lineTo(w,0);x.lineTo(w,h);x.lineTo(0,h);x.lineTo(0,46);x.closePath();x.fill();speck(6000,'90,65,30',.18);
+    const cols=60,cw=(w-40)/cols,rh=(h-40)/12;x.font='9px monospace';x.textAlign='center';
+    for(let c=0;c<cols;c++)for(let r=2;r<12;r++){const cx0=20+c*cw+cw/2,cy0=20+r*rh+rh*.7;x.fillStyle='rgba(70,50,25,.55)';x.fillText(String(r-2),cx0,cy0)}
+    x.fillStyle='#0E1220';for(let c=0;c<cols;c++){const k=1+Math.floor(rnd()*3);for(let t=0;t<k;t++){const r=Math.floor(rnd()*12);x.fillRect(20+c*cw+cw*.25,20+r*rh+rh*.12,cw*.5,rh*.7)}}
+    x.strokeStyle='rgba(150,60,40,.5)';x.lineWidth=1;x.beginPath();x.moveTo(20,20+rh*2);x.lineTo(w-20,20+rh*2);x.stroke()}
+  if(kind==='blueprint'){x.fillStyle='#22423D';x.fillRect(0,0,w,h);speck(5000,'220,235,225',.14);
+    x.strokeStyle='rgba(225,238,228,.12)';x.lineWidth=1;for(let i=0;i<w;i+=22){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}for(let i=0;i<h;i+=22){x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}
+    x.strokeStyle='rgba(240,232,214,.85)';x.fillStyle='rgba(240,232,214,.85)';x.lineWidth=2;x.font='16px Georgia,serif';x.textAlign='center';
+    const box=(bx,by,t)=>{x.strokeRect(bx-60,by-24,120,48);x.fillText(t,bx,by+5)};
+    box(110,110,'intake');box(110,300,'review');
+    x.beginPath();x.moveTo(330,180);x.lineTo(400,240);x.lineTo(330,300);x.lineTo(260,240);x.closePath();x.stroke();x.fillText('rule?',330,245);
+    box(500,240,'agent');
+    const arr=(x1,y1,x2,y2)=>{x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();const a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-10*Math.cos(a-.4),y2-10*Math.sin(a-.4));x.lineTo(x2-10*Math.cos(a+.4),y2-10*Math.sin(a+.4));x.closePath();x.fill()};
+    arr(110,134,110,276);arr(170,300,262,252);arr(170,110,290,205);arr(400,240,440,240);
+    x.font='italic 14px Georgia,serif';x.textAlign='left';x.fillText('fig. 1 — every chart, every day',24,h-24)}
+  if(kind==='halftone'){x.fillStyle='#EEE5CF';x.fillRect(0,0,w,h);const st=16;
+    for(let yy=st/2;yy<h;yy+=st)for(let xx=st/2;xx<w;xx+=st){const d=Math.hypot(xx-w*.62,yy-h*.4)/(w*.75),r=Math.max(0,(1-d))*st*.55;if(r>.4){x.fillStyle='#2F4BDB';x.beginPath();x.arc(xx,yy,r,0,7);x.fill()}}
+    speck(3000,'60,40,20',.2)}
+  if(kind==='night'){x.fillStyle='#0E0C0A';x.fillRect(0,0,w,h);speck(2600,'240,230,210',.5)}
+  return c.toDataURL('image/jpeg',.82)};
+const cache={};document.querySelectorAll('.tex').forEach(e=>{const k=e.dataset.t;cache[k]=cache[k]||tex(k);e.style.backgroundImage=`url(${cache[k]})`});
+
+/* rotating word */
+const rot=document.getElementById('rot');let ri=0;
+if(!still)setInterval(()=>{ri++;rot.style.transition='';rot.style.transform=`translateY(${-1.12*ri}em)`;if(ri===3)setTimeout(()=>{rot.style.transition='none';rot.style.transform='translateY(0)';ri=0},750)},2400);
+
+/* hero scraps: rotations, textures, torn strip */
+const scraps=[...document.querySelectorAll('.hs .scrap')];const rots=[-6,5,-3,7];
+scraps.forEach((e,i)=>{e.style.backgroundImage=`url(${cache[e.dataset.t]=cache[e.dataset.t]||tex(e.dataset.t)})`;e.dataset.r=rots[i];e.style.transform=`rotate(${rots[i]}deg)`});
+const strip=document.getElementById('strip');strip.style.backgroundImage=`url(${cache.plain=cache.plain||tex('plain')})`;
+{seed=21;const pts=[];for(let x=0;x<=100;x+=2.5)pts.push(`${x}% ${rnd()*2.4}%`);for(let x=100;x>=0;x-=2.5)pts.push(`${x}% ${100-rnd()*2.4}%`);strip.style.clipPath=`polygon(${pts.join(',')})`}
+
+/* marquee */
+const t1=document.getElementById('t1'),t2=document.getElementById('t2');
+const phrase=w=>Array(6).fill(w).join(' ✦ ')+' ✦ ';
+t1.textContent=phrase('AI agents ✦ Dashboards ✦ Workflows');t2.textContent=phrase('Every patient ✦ Every day ✦ In production');
+let m1=0,m2=0;
+
+/* audit grid */
+const cv=document.getElementById('grid'),cx=cv.getContext('2d'),audit=document.getElementById('audit'),stage=document.getElementById('stage'),count=document.getElementById('count'),steps=[...document.querySelectorAll('.step')];
+let W=0,H=0,dots=[],hand=new Set(),lastSt=-1;
+const build=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  const cols=W<520?14:W<800?20:28,rows=7,gap=W<520?4:6,cell=Math.min((W-gap*(cols-1))/cols,(H-gap*(rows-1))/rows),ox=(W-(cols*cell+(cols-1)*gap))/2,oy=(H-(rows*cell+(rows-1)*gap))/2;
+  seed=3;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({tx:ox+i*(cell+gap),ty:oy+j*(cell+gap),sx:(rnd()-.5)*W*1.3+W/2,sy:(rnd()-.5)*H*1.3+H/2,c:cell,d:rnd()});
+  hand=new Set();while(hand.size<20)hand.add(Math.floor(rnd()*dots.length))};
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const paintGrid=p=>{const m=ease(Math.min(1,p/.36)),lit1=p>.42,sweep=clamp((p-.64)/.24,0,1),done=sweep>=1;cx.clearRect(0,0,W,H);
+  dots.forEach((d,k)=>{const x=d.sx+(d.tx-d.sx)*m,y=d.sy+(d.ty-d.sy)*m,s=2+(d.c-2)*m;let col='rgba(244,238,226,.18)';
+    if(lit1&&hand.has(k))col='#E6B52C';if(d.d<sweep*1.02)col=done?'#F4EEE2':'#2F4BDB';cx.fillStyle=col;cx.fillRect(x,y,s,s)});
+  const st=p<.4?0:p<.62?1:2;if(st!==lastSt){lastSt=st;steps.forEach((e,i)=>e.classList.toggle('on',i===st));count.textContent=['One week','~20','All'][st]}
+  stage.classList.toggle('done',done)};
+new ResizeObserver(()=>{build();paintGrid(still?1:prog(audit))}).observe(cv);
+
+
+/* background timeline */
+const axis=document.getElementById('axis');axis.innerHTML=Array.from({length:11},(_,i)=>`<span style="left:${i/11*100}%">${2016+i}</span>`).join('');
+const bgSec=document.getElementById('background'),bars=[...document.querySelectorAll('.bar')];
+const fillBars=q=>bars.forEach(b=>{const s0=+b.dataset.s,e0=+b.dataset.e,f=clamp((q*11-(s0-2016))/(e0-s0),0,1);b.style.setProperty('--c',((1-f)*100).toFixed(1)+'%')});
+
+/* frame loop */
+const hero=document.getElementById('hero'),tear=document.getElementById('tear');
+const prs=[...document.querySelectorAll('.pr')],proof=document.getElementById('proof'),work=document.getElementById('work'),track=document.getElementById('track');
+const frame=t=>{if(lenis)lenis.raf(t);
+  const hp=prog(hero);if(scrollY<innerHeight*2){const e2=ease(hp);scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number);e.style.transform=`translate(${v[0]*e2*40}vw,${v[1]*e2*60}vh) rotate(${+e.dataset.r+v[2]*e2}deg)`});tear.style.transform=`rotate(${-1.6+hp*1.6}deg) scale(${1+hp*.06})`}
+  const sp=1.1+Math.min(12,Math.abs(vel)*.5);m1=(m1-sp)%(t1.scrollWidth/6||1);m2=(m2+sp*.8)%(t2.scrollWidth/6||1);
+  t1.style.transform=`translateX(${m1}px)`;t2.style.transform=`translateX(${m2-(t2.scrollWidth/6)}px)`;
+  paintGrid(prog(audit));
+  const r=proof.getBoundingClientRect(),q=(innerHeight-r.top)/(innerHeight+r.height);prs.forEach(e=>e.style.transform=`translateX(${(q-.5)*e.dataset.d*10}vw)`);
+  if(innerWidth>900){const x=prog(work)*Math.max(0,track.scrollWidth-innerWidth+innerWidth*.05);track.style.transform=`translateX(${-x}px)`}
+  {const r=bgSec.getBoundingClientRect();fillBars(clamp((innerHeight*.9-r.top)/(innerHeight*.55),0,1))}
+  vel*=.92;requestAnimationFrame(frame)};
+if(!still)requestAnimationFrame(frame);else{paintGrid(1);fillBars(1);t1.style.transform='none';t2.style.transform='none'}
+
+document.getElementById('cols').innerHTML=[42,58,51,66,73,61,80,88,77,94].map((h,i)=>`<div class="${i>6?'hi':''}" style="height:${h}%;animation-delay:${i*.12}s"></div>`).join('');
+}
+</script>
 </body>
 </html>
