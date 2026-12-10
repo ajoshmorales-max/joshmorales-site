@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Josh Morales for Acentra Health</title>
+<meta name="description" content="A prior authorization review assistant built and tested for Acentra Health, with live demos and Josh Morales's background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0E1220;--paper:#EFE8DA;--cream:#F4EEE2;--mus:#E6B52C;--org:#2F4BDB;--teal:#22423D;--mute:#8F96A8;--slate:#4A443B;--line:rgba(244,238,226,.18)}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.24;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:12px;font-size:14px}
+nav a{text-decoration:none}
+nav .me{font-family:Newsreader,serif;font-size:19px;margin-right:auto;background:rgba(14,18,32,.72);color:var(--cream);border-radius:99px;padding:3px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav .pill{background:rgba(14,18,32,.72);color:var(--cream);border:1px solid rgba(244,238,226,.14);border-radius:99px;padding:6px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav .pill.call{background:var(--org);border-color:rgba(244,238,226,.55)}
+/* hero */
+.hero{position:relative;height:170vh}
+.hs{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1A2033,var(--ink) 70%)}
+.scrap{position:absolute;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.4);will-change:transform}
+.s-led{left:4vw;top:13vh;width:min(30vw,440px);aspect-ratio:3/4}
+.s-pun{right:4vw;top:11vh;width:min(34vw,520px);aspect-ratio:7.4/3.25}
+.s-blu{right:7vw;bottom:5vh;width:min(27vw,400px);aspect-ratio:4/3}
+.s-hal{left:11vw;bottom:3vh;width:min(19vw,280px);aspect-ratio:1}
+.tape{position:absolute;width:86px;height:26px;background:rgba(236,226,200,.62);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tear{position:relative;z-index:3;filter:drop-shadow(0 20px 34px rgba(0,0,0,.55));transform:rotate(-1.6deg);width:min(86vw,1120px)}
+.strip{background-size:cover;color:var(--ink);padding:clamp(26px,4vw,54px) clamp(22px,4vw,60px);text-align:center}
+.kick{font-size:clamp(13px,1.1vw,16px);font-weight:600;color:var(--org);margin:0 0 clamp(8px,1.2vw,16px);letter-spacing:.01em}
+.hero h1{font-size:clamp(38px,5.6vw,96px);font-weight:500}
+.hero h1 em{font-style:italic;color:var(--org)}
+.intro{position:absolute;z-index:3;bottom:clamp(20px,5vh,48px);left:50%;transform:translateX(-50%);width:min(90vw,560px);margin:0;text-align:center;background:rgba(14,18,32,.86);padding:12px 18px;color:#E9E1D2;font-size:clamp(15px,1.15vw,17px)}
+/* outcomes */
+.proof{background:var(--paper);color:var(--ink);padding-block:clamp(56px,8vw,120px);overflow:hidden;position:relative}
+.proof h2{font-size:clamp(30px,3.6vw,54px);max-width:22ch;margin:0 0 clamp(24px,4vw,48px)}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:clamp(16px,3vw,40px);border-top:1px solid #CFC6B5;padding-block:clamp(12px,2vw,24px);will-change:transform}
+.pr .serif{font-size:clamp(72px,12vw,200px);white-space:nowrap;font-weight:500}
+.pr .serif.b{color:var(--org)}
+.pr p{margin:0;max-width:32ch;font-size:clamp(15px,1.3vw,18px);color:var(--slate)}
+.pr p small{display:block;font-size:13px;color:#7C7568;margin-top:4px}
+.pscrap{position:absolute;width:clamp(90px,14vw,210px);aspect-ratio:3/4;right:6vw;top:8%;transform:rotate(6deg);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+/* story intro + pinned queue */
+.story{position:relative;padding-block:clamp(72px,10vw,150px) clamp(16px,3vw,40px)}
+.story h2{font-size:clamp(40px,6vw,96px);max-width:16ch}
+.story p{max-width:54ch;font-size:clamp(17px,1.5vw,20px);color:#C9CEDA;margin:24px 0 0}
+.queue{position:relative;height:300vh}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(16px,4vw,56px);align-items:center;transition:background .6s}
+.stage.done{background:var(--org)}
+.count{font-size:clamp(84px,13vw,210px);color:var(--mus);transition:color .4s}
+.stage.done .count{color:var(--cream)}
+.stage h2{font-family:Inter,sans-serif;font-size:clamp(20px,2vw,26px);font-weight:600;margin:16px 0 18px}
+.steps{display:grid;gap:14px}
+.step{border-left:2px solid var(--line);padding-left:14px;color:var(--mute);transition:color .3s,border-color .3s}
+.step b{display:block;color:inherit}
+.step.on{color:var(--cream);border-color:var(--mus)}
+.stage.done .step.on{border-color:var(--cream)}
+.stage.done .step{color:#D6DCFF}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.stage.done .note{color:#D6DCFF}
+.fig{position:relative;height:min(64svh,580px)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+/* demos */
+.work{position:relative;height:320vh}
+.wstick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,32px)}
+.wtitle{font-size:clamp(60px,9vw,150px)}
+.wsub{color:#C9CEDA;max-width:60ch;margin:-8px 0 0;font-size:clamp(15px,1.3vw,18px)}
+.htrack{display:flex;gap:clamp(16px,2.4vw,32px);will-change:transform;padding-left:max(5vw,16px)}
+.card{flex:0 0 min(64vw,780px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);text-decoration:none;background:#161B2B;border:1px solid var(--line);overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:rotate(-1deg) scale(1.02)}
+.art{position:relative;min-height:clamp(280px,42vh,420px);overflow:hidden;background-size:cover}
+.txt{padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:10px}
+.txt .out{font-weight:600;color:var(--mus);font-size:15px;margin:0}
+.txt h3{font-family:Newsreader,serif;font-weight:500;font-size:clamp(26px,2.4vw,36px);line-height:1.05;margin:0;letter-spacing:-.01em}
+.txt p{margin:0;color:#C9CEDA;font-size:15.5px}
+.kind{margin-top:auto;color:var(--cream);font-weight:600;font-size:14px;border-bottom:1px solid var(--mus);align-self:flex-start}
+.mock{position:absolute;inset:12% 9%;background:var(--cream);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-2deg);padding:12px;display:grid;gap:7px;align-content:start;font-size:12px}
+.mock .bar{height:12px;background:#1B2A55}
+.mock .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #D6CDBB;padding-bottom:5px}
+.mock .chip{padding:0 6px;font-weight:600}
+.c-ret{background:#F3DFA6}.c-ok{background:#D5DBF7}.c-j{background:#E2E6E4}
+.mock .sweep{position:absolute;left:0;right:0;height:3px;background:var(--org);top:20%;animation:sweep 2.8s ease-in-out infinite}
+@keyframes sweep{0%{top:22%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:92%;opacity:0}}
+.cols{position:absolute;inset:16% 10% 12%;display:flex;align-items:flex-end;gap:7px}
+.cols div{flex:1;background:var(--ink);opacity:.75;transform-origin:bottom;animation:bob 1.8s ease-in-out infinite alternate}
+.cols div.hi{background:var(--org);opacity:1}
+@keyframes bob{from{transform:scaleY(.72)}to{transform:scaleY(1)}}
+.checks{position:absolute;inset:14% 12%;display:grid;gap:10px;align-content:center}
+.checks div{display:flex;gap:10px;align-items:center;background:var(--cream);color:var(--ink);padding:8px 12px;font-size:13px;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:tick 3.2s ease-in-out infinite}
+.checks div:nth-child(2){animation-delay:.4s;margin-left:6%}.checks div:nth-child(3){animation-delay:.8s;margin-left:2%}.checks div:nth-child(4){animation-delay:1.2s;margin-left:8%}
+.checks i{width:14px;height:14px;border:2px solid var(--ink);flex:none;position:relative}
+.checks div::after{content:"";position:absolute}
+@keyframes tick{0%,20%{transform:translateX(-8px);opacity:.4}35%,100%{transform:none;opacity:1}}
+.checks i::after{content:"";position:absolute;inset:2px;background:var(--org);animation:fillc 3.2s ease-in-out infinite;animation-delay:inherit}
+@keyframes fillc{0%,30%{transform:scale(0)}40%,100%{transform:scale(1)}}
+/* evals */
+.ev{background:var(--teal);color:var(--cream);padding-block:clamp(56px,8vw,120px)}
+.ev h2{font-size:clamp(40px,5.4vw,88px);max-width:18ch;margin:0 0 clamp(16px,2vw,24px)}
+.ev .lead{max-width:60ch;color:#D2DED8;font-size:clamp(16px,1.4vw,19px);margin:0 0 clamp(28px,4vw,48px)}
+.evr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr);gap:12px 24px;border-top:1px solid rgba(244,238,226,.22);padding:16px 0;align-items:baseline}
+.evr b{font-family:Newsreader,serif;font-weight:500;font-size:clamp(19px,1.7vw,24px)}
+.evr span{color:#C9D6D0;font-size:15px}
+.evr strong{font-family:Newsreader,serif;font-weight:500;font-size:clamp(22px,2vw,30px);color:var(--mus);white-space:nowrap}
+.evh{color:#9FB4AC;font-size:13px;font-weight:600;border-top:0;padding-bottom:6px}
+.evh span,.evh b,.evh strong{font:inherit;color:inherit}
+.ev .more{display:inline-block;margin-top:clamp(24px,3vw,40px);font-family:Newsreader,serif;font-size:clamp(20px,2vw,28px);color:var(--cream);text-decoration:none;border-bottom:2px solid var(--mus)}
+/* background */
+.bg{background:var(--paper);color:var(--ink);padding-block:clamp(56px,8vw,120px)}
+.bg h2{font-size:clamp(56px,7vw,120px)}
+.bghead{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.yrs{text-align:right;font-size:15px;color:#5A5348}
+.yrs .serif{display:block;font-size:clamp(48px,6vw,96px);font-weight:500;color:var(--org);line-height:1}
+.tlv{position:relative;padding-bottom:6px}
+.axis{position:relative;height:30px;border-bottom:1px solid #BDB4A2;font-size:13px;color:#5A5348}
+.axis span{position:absolute;bottom:7px;transform:translateX(-50%);white-space:nowrap}
+.axis span::after{content:"";position:absolute;left:50%;bottom:-8px;height:6px;border-left:1px solid #BDB4A2}
+.lane{position:relative;height:clamp(64px,7.6vw,110px);margin-top:12px}
+.tb{position:absolute;top:0;bottom:0;padding:9px 12px;color:var(--cream);font-size:clamp(11.5px,1.05vw,14px);line-height:1.25;overflow:hidden;clip-path:inset(0 var(--c,0%) 0 0)}
+.tb b{display:block;font-family:Newsreader,serif;font-weight:500;font-size:clamp(14px,1.5vw,21px);line-height:1.1;margin-bottom:2px}
+.hc{background:var(--org)}.cx{background:var(--mus);color:var(--ink)}.ai{background:var(--teal)}
+.now{position:absolute;top:22px;bottom:0;left:99.4%;border-left:2px dashed var(--ink)}
+.now span{position:absolute;top:-22px;left:0;transform:translateX(-50%);font-size:13px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 clamp(28px,4vw,48px);font-size:14px;color:var(--slate)}
+.dot{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:1px}
+.xp{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;border-top:1px solid #CFC6B5;padding:22px 12px;background:linear-gradient(90deg,var(--mus) 50%,transparent 50%) right/200% 100% no-repeat;transition:background-position .5s cubic-bezier(.2,.7,.2,1)}
+.xp:hover{background-position:left}
+.xp .when{font-family:Newsreader,serif;font-size:21px;white-space:nowrap}
+.xp h3{font-family:Newsreader,serif;font-weight:500;font-size:clamp(21px,1.9vw,26px);margin:0 0 6px;letter-spacing:-.01em;line-height:1.15}
+.xp ul{margin:0;padding-left:18px;max-width:74ch;color:#2B2721}
+.xp li+li{margin-top:4px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--ink);padding-top:20px}
+.skills h3{font-family:Inter,sans-serif;font-size:14px;font-weight:600;margin:0 0 6px;color:var(--org)}
+.skills p{margin:0;font-size:15px;color:#2B2721}
+.cert{margin-top:28px;color:var(--slate);font-size:15px}
+/* cta */
+.cta{background:var(--org);color:var(--cream);padding-block:clamp(56px,8vw,120px)}
+.cta h2{font-family:Inter,sans-serif;font-size:clamp(24px,2.4vw,32px);font-weight:600;margin:0 0 14px;max-width:34ch}
+.cta p{margin:0 0 14px;font-size:17px;max-width:60ch}
+.huge{display:block;text-decoration:none;font-size:clamp(52px,9.4vw,160px);margin-top:clamp(28px,4vw,56px)}
+.huge span{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.huge:hover span{transform:translate(.12em,-.12em)}
+footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr);align-content:center;gap:10px;padding-top:64px}.count{font-size:clamp(56px,16vw,120px)}.stage h2{margin:6px 0 10px}.fig{height:34svh}.steps{gap:8px}
+.work{height:auto}.wstick{position:static;height:auto;padding-block:64px}.htrack{flex-direction:column;transform:none!important;padding-right:max(5vw,16px)}.card{flex:none;grid-template-columns:minmax(0,1fr)}.art{min-height:230px}.evr{grid-template-columns:minmax(0,1fr) auto}.evr span{grid-column:1/-1;order:3}}
+@media(max-width:600px){.tb{padding:6px 7px;font-size:0}.tb b{font-size:13px}.axis span:nth-child(even),.axis span:last-child{display:none}.yrs{text-align:left}.s-led{width:44vw;left:-6vw;top:12vh}.s-pun{width:56vw;right:-10vw;top:9vh}.s-blu{width:46vw;right:-8vw;bottom:18vh}.s-hal{width:34vw;left:-6vw;bottom:16vh}.hero h1{font-size:9.6vw}.xp{grid-template-columns:minmax(0,1fr);gap:4px}nav .hide{display:none}.pr{flex-direction:column;gap:4px}.pscrap{display:none}.evh{display:none}}
+/* entrance */
+@keyframes scrapIn{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(1.15)}}
+@keyframes tearIn{from{opacity:0;transform:rotate(-7deg) scale(.55)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(.4em)}}
+@keyframes introIn{from{opacity:0;transform:translate(-50%,24px)}}
+@keyframes navIn{from{opacity:0;transform:translateY(-16px)}}
+@keyframes tapeIn{from{opacity:0;transform:scale(1.8)}}
+.s-led{--fx:-60vw;--fy:-20vh;--fr:-30deg;animation:scrapIn 1s cubic-bezier(.2,.8,.2,1) .05s backwards}
+.s-pun{--fx:60vw;--fy:-30vh;--fr:25deg;animation:scrapIn 1s cubic-bezier(.2,.8,.2,1) .18s backwards}
+.s-blu{--fx:55vw;--fy:40vh;--fr:-22deg;animation:scrapIn 1s cubic-bezier(.2,.8,.2,1) .3s backwards}
+.s-hal{--fx:-50vw;--fy:45vh;--fr:35deg;animation:scrapIn 1s cubic-bezier(.2,.8,.2,1) .42s backwards}
+.tape{animation:tapeIn .35s ease-out 1.15s backwards}
+.tear{animation:tearIn .9s cubic-bezier(.3,1.35,.4,1) .6s backwards}
+.hero h1,.kick{animation:riseIn .7s cubic-bezier(.2,.8,.2,1) 1.05s backwards}
+.intro{animation:introIn .7s ease-out 1.35s backwards}
+nav{animation:navIn .6s ease-out 1.5s backwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="g"><a class="me" href="/">Josh Morales</a><a class="pill hide" href="/portfolio/">Work</a><a class="pill hide" href="/blog/">Writing</a><a class="pill call" href="https://cal.com/joshmorales-ai">Book a call</a></nav>
+
+<header class="hero" id="hero">
+  <div class="hs">
+    <div class="scrap s-led" data-t="ledger" data-v="-1,-.6,-8" aria-hidden="true"><i class="tape" style="left:38%;top:-12px;transform:rotate(-4deg)"></i></div>
+    <div class="scrap s-pun" data-t="punch" data-v="1,-.7,7" aria-hidden="true"><i class="tape" style="right:-22px;top:18px;transform:rotate(38deg)"></i></div>
+    <div class="scrap s-blu" data-t="blueprint" data-v=".9,.7,-6" aria-hidden="true"><i class="tape" style="left:-24px;top:22px;transform:rotate(-40deg)"></i></div>
+    <div class="scrap s-hal" data-t="halftone" data-v="-.9,.8,9" aria-hidden="true"></div>
+    <div class="tear" id="tear"><div class="strip" id="strip" data-t="paper">
+      <p class="kick">For Acentra Health · AI Business Partner</p>
+      <h1 class="serif">Every request checked <em>before the nurse opens&nbsp;it.</em></h1>
+    </div></div>
+    <p class="intro">I'm Josh Morales. I read Utah Medicaid's public prior authorization rules, built a review assistant for its nurse reviewers, and tested it blind. The demos and my background are below.</p>
+  </div>
+</header>
+
+<section class="proof g" id="outcomes">
+  <div class="pscrap tex" data-t="ledger" aria-hidden="true"></div>
+  <h2 class="serif rv">The outcome, up front.</h2>
+  <div class="pr" data-d="1"><span class="serif b">20/20</span><p>Right outcome on 20 synthetic prior authorization requests in a blind test, with pass lines set before the run.</p></div>
+  <div class="pr" data-d="-1"><span class="serif">0</span><p>Findings without a real Utah rule behind them. All 491 citations checked word for word.</p></div>
+  <div class="pr" data-d="1"><span class="serif">10–20 s</span><p>Per request, to read every document against the rules and draft the return note.</p></div>
+  <div class="pr" data-d="-1"><span class="serif b">2h 10m</span><p>Back for every nurse, every day, if the paperwork check takes 10 minutes a file.<small>Estimate: 97,136 reviews in 2025, about 30 reviewers, about 13 files a nurse a day.</small></p></div>
+</section>
+
+<section class="story g">
+  <h2 class="serif rv">A day in the review queue.</h2>
+  <p class="rv">Utah's PA team reviewed 97,136 authorizations in 2025, about 390 every working day. Each one gets read against the manual before anyone can make the clinical call.</p>
+</section>
+
+<section class="queue" id="queue">
+  <div class="stage g" id="stage">
+    <div>
+      <div class="count serif" id="count">~390</div>
+      <h2>One day of requests</h2>
+      <div class="steps">
+        <div class="step"><b>A day of requests</b>Each square is one request waiting for a nurse.</div>
+        <div class="step"><b>By hand</b>Each nurse opens her files one at a time and checks every page against the manual.</div>
+        <div class="step"><b>With the pre-check</b>Every file is checked against Utah's rules before a nurse opens it, in 10 to 20 seconds.</div>
+      </div>
+      <p class="note">The grid is an illustration of one day's volume, not a live count.</p>
+    </div>
+    <div class="fig"><canvas id="grid" aria-label="Squares gather into one day of requests. A few light up one by one by hand, then every one lights up with the pre-check."></canvas></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wstick">
+    <h2 class="serif wtitle g">Demos</h2>
+    <p class="wsub g">Three pieces, all built on Utah Medicaid's published rules and synthetic records.</p>
+    <div class="htrack" id="track">
+      <a class="card" href="/acentra/demo/"><div class="art tex" data-t="paper"><div class="mock"><div class="bar"></div><div class="row"><span>PA26120204 · hospice</span><span class="chip c-ret">Return</span></div><div class="row"><span>PA26120211 · dental</span><span class="chip c-j">Judgment</span></div><div class="row"><span>PA26120198 · home health</span><span class="chip c-ok">Ready</span></div><div class="row"><span>PA26120215 · autism therapy</span><span class="chip c-ret">Return</span></div><div class="sweep"></div></div></div><div class="txt"><p class="out">Every request arrives pre-checked, with each finding cited.</p><h3>The assistant inside the reviewer's screen</h3><p>A working mock of a PA review system: requests arrive live, the AI review sits beside each file with hoverable citations to the rule and the document line, and the nurse makes the call.</p><span class="kind">Open the live demo ↗</span></div></a>
+      <a class="card" href="/acentra/story/"><div class="art tex" data-t="blueprint"><div class="cols" id="cols"></div></div><div class="txt"><p class="out">2h 10m back for every nurse, every day (estimate).</p><h3>Before the Nurse Opens It</h3><p>A 3D walkthrough of one hospice request: the hand check, the year's workload, the pre-check catching three gaps, and the time it gives back to a team of 30.</p><span class="kind">Open the walkthrough ↗</span></div></a>
+      <a class="card" href="/acentra/evals/"><div class="art tex" data-t="yellow"><div class="checks"><div><i></i>Unsafe denials: 0</div><div><i></i>Citations verified: 491 of 491</div><div><i></i>Outcome agreement: 20 of 20</div><div><i></i>Next: 300 past requests</div></div></div><div class="txt"><p class="out">Pass lines set before every run, scored on cases it has never seen.</p><h3>Evaluation methodology</h3><p>How the assistant is tested before and after launch: failure modes ranked by harm, four eval sets, pass lines, release gates, and performance logs reviewers can see.</p><span class="kind">Read the methodology ↗</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="ev g" id="evals">
+  <h2 class="serif rv">Tested like it will run in production.</h2>
+  <p class="lead rv">An assistant that reads PHI-bearing records for state staff has to prove itself before it touches a real file. These are the lines it has to clear.</p>
+  <div class="evr evh"><b>What is measured</b><span>Why it matters</span><strong>First run</strong></div>
+  <div class="evr rv"><b>No unsafe denials</b><span>It never denies on its own; a nurse decides every file.</span><strong>0</strong></div>
+  <div class="evr rv"><b>Every claim has a source</b><span>Each finding quotes a Utah rule and the exact document line.</span><strong>491 / 491</strong></div>
+  <div class="evr rv"><b>Right outcome</b><span>Matches the answer key written before the run.</span><strong>20 / 20</strong></div>
+  <div class="evr rv"><b>Finds what is missing</b><span>Planted gaps: signatures, dates, expired orders, wrong NPI type.</span><strong>20 / 20</strong></div>
+  <div class="evr rv"><b>Fast enough for every file</b><span>Start to finished review, per request.</span><strong>10–20 s</strong></div>
+  <a class="more" href="/acentra/evals/">The full evaluation methodology ↗</a>
+</section>
+
+<section class="bg g" id="background">
+  <div class="bghead"><h2 class="serif">Background</h2><div class="yrs"><span class="serif">10 years</span>2016 to now</div></div>
+  <div class="tlv" role="img" aria-label="Timeline from 2016 to now: healthcare operations at Conduent 2016 to 2019, QA auditing and KPI reporting at Lume 2020 to 2024, healthcare analytics and AI deployment at a South Florida health system 2024 to now, and an independent AI practice 2024 to now.">
+    <div class="axis" id="axis"></div>
+    <div class="lane"><div class="tb hc" data-s="2016" data-e="2019.75" style="left:0%;width:34.09%"><b>Healthcare operations</b>Medicaid, coverage and claims · Conduent</div><div class="tb cx" data-s="2020" data-e="2024" style="left:36.36%;width:36.36%"><b>QA auditing and KPI reporting</b>Customer experience · Lume (Harry's Inc.)</div><div class="tb hc" data-s="2024" data-e="2026.93" style="left:72.73%;width:26.64%"><b>Healthcare analytics and AI deployment</b>Outpatient services · first AI agent in production</div></div>
+    <div class="lane"><div class="tb ai" data-s="2024" data-e="2026.93" style="left:72.73%;width:26.64%"><b>Agents and automation</b>Independent AI practice</div></div>
+    <div class="now"><span>Now</span></div>
+  </div>
+  <div class="legend"><span><i class="dot hc"></i>Healthcare</span><span><i class="dot cx"></i>Customer experience</span><span><i class="dot ai"></i>AI</span></div>
+
+  <div class="xp rv"><span class="when"><i class="dot hc"></i>2024 to now</span><div><h3>BOS Analyst, outpatient services · a South Florida health system</h3><ul>
+    <li>Led the division's first AI pilot from use case discovery to production: a chart audit that went from about 20 charts a week by hand to every patient, every day, with results daily instead of about a month later.</li>
+    <li>Own operational KPI reporting, quality scorecards and Tableau dashboards across outpatient services; support CMS quality reporting for MIPS and eCQM measures.</li>
+    <li>Translate clinical and operational requests into requirements, process flows and data models with IT, clinical and executive stakeholders.</li>
+    <li>Develop the test method and run UAT for reports and AI outputs, measuring accuracy and hallucination rates before results reach PHI-based reporting.</li>
+    <li>Build AI solutions with IT and clinical teams in Copilot and Power Automate, encoding business rules, edge cases and exceptions into agent logic.</li></ul></div></div>
+  <div class="xp rv"><span class="when"><i class="dot ai"></i>2024 to now</span><div><h3>AI Implementation Consultant · independent practice</h3><ul>
+    <li>Deliver agents and workflow automations across concurrent client engagements with n8n, Copilot Studio, Power Automate, the Claude API and custom API integrations.</li>
+    <li>Design RAG knowledge bases for client agents: content structure, metadata and chunking for better retrieval and grounding.</li>
+    <li>Monitor agents after launch, diagnose failure patterns and tune prompts and logic against business outcomes; train teams and hand over playbooks.</li></ul></div></div>
+  <div class="xp rv"><span class="when"><i class="dot cx"></i>2020 to 2024</span><div><h3>CX Team Lead and Analyst · Lume Deodorant (Harry's Inc.)</h3><ul>
+    <li>Developed and maintained the QA auditing and performance reporting used to manage customer experience quality.</li>
+    <li>Defined and standardized KPIs and reporting, presenting to senior leadership in weekly and monthly reviews that shaped CX strategy and staffing.</li>
+    <li>Channeled customer insights to product and operations; coached direct reports to monthly KPI targets.</li></ul></div></div>
+  <div class="xp rv"><span class="when"><i class="dot hc"></i>2016 to 2019</span><div><h3>Customer Care Representative · Conduent (AstraZeneca account)</h3><ul>
+    <li>Handled inquiries on insurance coverage, Medicaid and claims within regulated health information standards.</li></ul></div></div>
+
+  <div class="skills">
+    <div><h3>Business analysis</h3><p>Requirements elicitation · user stories and acceptance criteria · gap analysis · process mapping (SIPOC, swimlane) · data mapping · UAT and regression testing · adoption and performance metrics</p></div>
+    <div><h3>AI and automation</h3><p>Conversational AI agents · RAG and knowledge base design · prompt and context engineering · AI output validation (accuracy, hallucination) · workflow automation · LLM API integrations · MCP</p></div>
+    <div><h3>Governance and delivery</h3><p>Use case discovery · pilot design and success criteria · regulated environments (HIPAA, PHI) · CMS quality reporting (MIPS, eCQM) · training and adoption</p></div>
+    <div><h3>Data and platforms</h3><p>SQL · Snowflake · Tableau · Power BI · Python · Copilot Studio · Power Automate · Claude API and Claude Code · Gemini Enterprise · n8n · Jira · Airtable · REDCap · Cerner and Epic</p></div>
+  </div>
+  <p class="cert">Certifications and training: Google AI Professional Certificate · Anthropic Academy · Google Data Analytics Certificate</p>
+</section>
+
+<section class="cta g" id="call">
+  <h2>I'd like to build this with your team.</h2>
+  <p>Thirty minutes is enough to walk through the demo and talk about where an assistant like this fits in the review workflow.</p>
+  <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a 30-minute call <span>↗</span></a>
+  <p style="margin-top:18px">Or email me: <a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></p>
+</section>
+
+<footer class="g"><span>Josh Morales · joshmorales.ai</span><span>Pembroke Pines, Florida</span></footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null;
+if(!still&&window.Lenis){lenis=new Lenis({lerp:.085})}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const prog=el=>{const r=el.getBoundingClientRect(),run=r.height-innerHeight;return run<=0?0:clamp(-r.top/run,0,1)};
+const SZ={ledger:[600,800],punch:[740,325],blueprint:[600,450],halftone:[500,500]};
+const tex=(kind,w=(SZ[kind]||[700])[0],h=(SZ[kind]||[0,700])[1])=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');seed=kind.length*977+13;
+  const speck=(n,col,a)=>{for(let i=0;i<n;i++){x.fillStyle=`rgba(${col},${rnd()*a})`;x.fillRect(rnd()*w,rnd()*h,rnd()*2+.5,rnd()*2+.5)}};
+  if(kind==='yellow'||kind==='paper'||kind==='plain'){x.fillStyle=kind==='yellow'?'#E6B52C':'#ECE3D0';x.fillRect(0,0,w,h);speck(9000,'60,40,10',.18);speck(3000,'255,250,230',.25);
+    x.strokeStyle='rgba(40,30,12,.75)';for(let i=0;i<(kind==='plain'?0:5);i++){const px=rnd()*w;x.lineWidth=rnd()*1.2+.5;x.beginPath();x.moveTo(px,0);for(let y=0;y<=h;y+=40)x.lineTo(px+(rnd()-.5)*3,y);x.stroke();
+      for(let k=0;k<4;k++){const ty=rnd()*h;x.beginPath();x.moveTo(px-14-rnd()*20,ty);x.lineTo(px+14+rnd()*20,ty+(rnd()-.5)*6);x.stroke()}}}
+  if(kind==='sketch'){x.fillStyle='#E8E0CF';x.fillRect(0,0,w,h);x.strokeStyle='#1B1712';x.lineCap='round';
+    for(let i=0;i<150;i++){const y0=rnd()*h,amp=8+rnd()*26;x.lineWidth=rnd()*6+1.2;x.globalAlpha=.55+rnd()*.4;x.beginPath();x.moveTo(-20,y0);for(let px=0;px<=w+40;px+=40)x.quadraticCurveTo(px+20,y0+(rnd()-.5)*amp,px+40,y0+(rnd()-.5)*amp*.6);x.stroke()}x.globalAlpha=1;speck(4000,'30,24,18',.2)}
+  if(kind==='rock'){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#5E2312');g.addColorStop(1,'#2A110A');x.fillStyle=g;x.fillRect(0,0,w,h);
+    for(let i=0;i<700;i++){const px=rnd()*w,py=rnd()*h,r=rnd()*34+4,rg=x.createRadialGradient(px,py-r*.3,0,px,py,r);rg.addColorStop(0,`rgba(${210+rnd()*40|0},${90+rnd()*50|0},${40+rnd()*30|0},.9)`);rg.addColorStop(1,'rgba(60,20,10,0)');x.fillStyle=rg;x.beginPath();x.arc(px,py,r,0,7);x.fill()}speck(5000,'255,230,190',.5)}
+  if(kind==='ledger'){x.fillStyle='#EEE5CF';x.fillRect(0,0,w,h);speck(7000,'70,55,30',.16);
+    x.strokeStyle='rgba(70,95,115,.38)';x.lineWidth=1;for(let y=70;y<h;y+=34){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
+    x.strokeStyle='rgba(190,60,48,.65)';x.beginPath();x.moveTo(92,0);x.lineTo(92,h);x.stroke();
+    x.fillStyle='rgba(40,34,28,.85)';x.font='italic 22px Georgia,serif';x.fillText('Files reviewed',110,50);
+    const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];x.font='italic 18px Georgia,serif';
+    x.strokeStyle='rgba(35,30,25,.85)';x.lineCap='round';
+    days.forEach((d,i)=>{const y=70+34*(i*2+1);x.fillText(d,22,y-8);const n=2+Math.floor(rnd()*4);for(let gI=0;gI<n;gI++){const gx=112+gI*64;for(let k=0;k<4;k++){x.lineWidth=1.6+rnd();x.beginPath();x.moveTo(gx+k*11+(rnd()-.5)*3,y-26);x.lineTo(gx+k*11+(rnd()-.5)*4,y-4);x.stroke()}x.beginPath();x.moveTo(gx-6,y-8);x.lineTo(gx+42,y-22);x.stroke()}});
+    speck(2500,'255,250,235',.3)}
+  if(kind==='punch'){x.fillStyle='#D9C79D';x.beginPath();x.moveTo(34,0);x.lineTo(w,0);x.lineTo(w,h);x.lineTo(0,h);x.lineTo(0,46);x.closePath();x.fill();speck(6000,'90,65,30',.18);
+    const cols=60,cw=(w-40)/cols,rh=(h-40)/12;x.font='9px monospace';x.textAlign='center';
+    for(let c=0;c<cols;c++)for(let r=2;r<12;r++){const cx0=20+c*cw+cw/2,cy0=20+r*rh+rh*.7;x.fillStyle='rgba(70,50,25,.55)';x.fillText(String(r-2),cx0,cy0)}
+    x.fillStyle='#0E1220';for(let c=0;c<cols;c++){const k=1+Math.floor(rnd()*3);for(let t=0;t<k;t++){const r=Math.floor(rnd()*12);x.fillRect(20+c*cw+cw*.25,20+r*rh+rh*.12,cw*.5,rh*.7)}}
+    x.strokeStyle='rgba(150,60,40,.5)';x.lineWidth=1;x.beginPath();x.moveTo(20,20+rh*2);x.lineTo(w-20,20+rh*2);x.stroke()}
+  if(kind==='blueprint'){x.fillStyle='#22423D';x.fillRect(0,0,w,h);speck(5000,'220,235,225',.14);
+    x.strokeStyle='rgba(225,238,228,.12)';x.lineWidth=1;for(let i=0;i<w;i+=22){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}for(let i=0;i<h;i+=22){x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}
+    x.strokeStyle='rgba(240,232,214,.85)';x.fillStyle='rgba(240,232,214,.85)';x.lineWidth=2;x.font='16px Georgia,serif';x.textAlign='center';
+    const box=(bx,by,t)=>{x.strokeRect(bx-60,by-24,120,48);x.fillText(t,bx,by+5)};
+    box(110,110,'intake');box(110,300,'review');
+    x.beginPath();x.moveTo(330,180);x.lineTo(400,240);x.lineTo(330,300);x.lineTo(260,240);x.closePath();x.stroke();x.fillText('rule?',330,245);
+    box(500,240,'agent');
+    const arr=(x1,y1,x2,y2)=>{x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();const a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-10*Math.cos(a-.4),y2-10*Math.sin(a-.4));x.lineTo(x2-10*Math.cos(a+.4),y2-10*Math.sin(a+.4));x.closePath();x.fill()};
+    arr(110,134,110,276);arr(170,300,262,252);arr(170,110,290,205);arr(400,240,440,240);
+    x.font='italic 14px Georgia,serif';x.textAlign='left';x.fillText('fig. 1 — every request, every day',24,h-24)}
+  if(kind==='halftone'){x.fillStyle='#EEE5CF';x.fillRect(0,0,w,h);const st=16;
+    for(let yy=st/2;yy<h;yy+=st)for(let xx=st/2;xx<w;xx+=st){const d=Math.hypot(xx-w*.62,yy-h*.4)/(w*.75),r=Math.max(0,(1-d))*st*.55;if(r>.4){x.fillStyle='#2F4BDB';x.beginPath();x.arc(xx,yy,r,0,7);x.fill()}}
+    speck(3000,'60,40,20',.2)}
+  if(kind==='night'){x.fillStyle='#0E0C0A';x.fillRect(0,0,w,h);speck(2600,'240,230,210',.5)}
+  return c.toDataURL('image/jpeg',.82)};
+
+const cache={};document.querySelectorAll('.tex').forEach(e=>{const k=e.dataset.t;cache[k]=cache[k]||tex(k);e.style.backgroundImage=`url(${cache[k]})`});
+
+/* hero scraps + torn strip */
+const scraps=[...document.querySelectorAll('.hs .scrap')];const rots=[-6,5,-3,7];
+scraps.forEach((e,i)=>{e.style.backgroundImage=`url(${cache[e.dataset.t]=cache[e.dataset.t]||tex(e.dataset.t)})`;e.dataset.r=rots[i];e.style.transform=`rotate(${rots[i]}deg)`});
+const strip=document.getElementById('strip');strip.style.backgroundImage=`url(${cache.plain=cache.plain||tex('plain')})`;
+{seed=21;const pts=[];for(let x=0;x<=100;x+=2.5)pts.push(`${x}% ${rnd()*2.4}%`);for(let x=100;x>=0;x-=2.5)pts.push(`${x}% ${100-rnd()*2.4}%`);strip.style.clipPath=`polygon(${pts.join(',')})`}
+
+/* queue grid: one day of requests */
+const cv=document.getElementById('grid'),cx=cv.getContext('2d'),queue=document.getElementById('queue'),stage=document.getElementById('stage'),count=document.getElementById('count'),steps=[...document.querySelectorAll('.step')];
+let W=0,H=0,dots=[],order=[],lastSt=-1;
+const build=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  const cols=W<520?20:W<800?26:30,rows=13,gap=W<520?3:4,cell=Math.min((W-gap*(cols-1))/cols,(H-gap*(rows-1))/rows),ox=(W-(cols*cell+(cols-1)*gap))/2,oy=(H-(rows*cell+(rows-1)*gap))/2;
+  seed=3;dots=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)dots.push({tx:ox+i*(cell+gap),ty:oy+j*(cell+gap),sx:(rnd()-.5)*W*1.3+W/2,sy:(rnd()-.5)*H*1.3+H/2,c:cell,d:rnd()});
+  order=dots.map((_,k)=>k).sort((a,b)=>dots[a].d-dots[b].d)};
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const paint=p=>{const m=ease(Math.min(1,p/.32)),hand=clamp((p-.36)/.26,0,1),sweep=clamp((p-.66)/.2,0,1),done=sweep>=1,nHand=Math.round(hand*24);cx.clearRect(0,0,W,H);
+  const handSet=new Set(order.slice(0,nHand));
+  dots.forEach((d,k)=>{const x=d.sx+(d.tx-d.sx)*m,y=d.sy+(d.ty-d.sy)*m,s=2+(d.c-2)*m;let col='rgba(244,238,226,.18)';
+    if(handSet.has(k))col='#E6B52C';if(d.d<sweep*1.02)col=done?'#F4EEE2':'#2F4BDB';cx.fillStyle=col;cx.fillRect(x,y,s,s)});
+  const st=p<.36?0:p<.64?1:2;if(st!==lastSt){lastSt=st;steps.forEach((e,i)=>e.classList.toggle('on',i===st))}
+  count.textContent=st===0?'~390':st===1?String(nHand):(done?'All':String(Math.round(24+sweep*366)));
+  stage.classList.toggle('done',done)};
+new ResizeObserver(()=>{build();paint(still?1:prog(queue))}).observe(cv);
+
+/* timeline */
+const axis=document.getElementById('axis');axis.innerHTML=Array.from({length:11},(_,i)=>`<span style="left:${i/11*100}%">${2016+i}</span>`).join('');
+const bgSec=document.getElementById('background'),tbs=[...document.querySelectorAll('.tb')];
+const fillBars=q=>tbs.forEach(b=>{const s0=+b.dataset.s,e0=+b.dataset.e,f=clamp((q*11-(s0-2016))/(e0-s0),0,1);b.style.setProperty('--c',((1-f)*100).toFixed(1)+'%')});
+
+/* reveals */
+const rvs=[...document.querySelectorAll('.rv')];
+if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});rvs.forEach(el=>io.observe(el))}else rvs.forEach(el=>el.classList.add('in'));
+
+document.getElementById('cols').innerHTML=[42,58,51,66,73,61,80,88,77,94].map((h,i)=>`<div class="${i>6?'hi':''}" style="height:${h}%;animation-delay:${i*.12}s"></div>`).join('');
+
+/* frame loop */
+const hero=document.getElementById('hero'),tear=document.getElementById('tear');
+const prs=[...document.querySelectorAll('.pr')],proof=document.getElementById('outcomes'),work=document.getElementById('work'),track=document.getElementById('track');
+const frame=t=>{if(lenis)lenis.raf(t);
+  const hp=prog(hero);if(scrollY<innerHeight*2){const e2=ease(hp);scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number);e.style.transform=`translate(${v[0]*e2*40}vw,${v[1]*e2*60}vh) rotate(${+e.dataset.r+v[2]*e2}deg)`});tear.style.transform=`rotate(${-1.6+hp*1.6}deg) scale(${1+hp*.06})`}
+  paint(prog(queue));
+  const r=proof.getBoundingClientRect(),q=(innerHeight-r.top)/(innerHeight+r.height);prs.forEach(e=>e.style.transform=`translateX(${(q-.5)*e.dataset.d*8}vw)`);
+  if(innerWidth>900){const x=prog(work)*Math.max(0,track.scrollWidth-innerWidth+innerWidth*.05);track.style.transform=`translateX(${-x}px)`}
+  {const r2=bgSec.getBoundingClientRect();fillBars(clamp((innerHeight*.9-r2.top)/(innerHeight*.55),0,1))}
+  requestAnimationFrame(frame)};
+if(!still)requestAnimationFrame(frame);else{paint(1);fillBars(1)}
+}
+</script>
+</body>
+</html>
