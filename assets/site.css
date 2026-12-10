@@ -164,3 +164,12 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* stop motion */
+@keyframes grainJump{0%{background-position:0 0;opacity:0.22}20%{background-position:-37px 81px;opacity:0.25}40%{background-position:53px -24px;opacity:0.20}60%{background-position:-91px -57px;opacity:0.24}80%{background-position:29px 67px;opacity:0.21}}
+body::after{animation:grainJump .6s steps(1,end) infinite}
+html[data-b="0"] .tape2{filter:url(#boil0)}html[data-b="1"] .tape2{filter:url(#boil1)}html[data-b="2"] .tape2{filter:url(#boil2)}html[data-b="3"] .tape2{filter:url(#boil3)}
+.sc-a,.sc-b,.sc-c,.tear2{animation-timing-function:steps(5,start)}
+.strip2 h1,.desk .nav{animation-timing-function:steps(4,start)}.pscrap2 .tape2{animation-timing-function:steps(3,start)}
+.rv{transition:opacity .45s steps(4,start),transform .5s steps(5,start)}
+@media (prefers-reduced-motion: reduce){body::after{animation:none}.tape2{filter:none!important}}
