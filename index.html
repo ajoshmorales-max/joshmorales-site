@@ -36,7 +36,7 @@ nav .pill.call{background:var(--cream);color:var(--ink)}
 .hero h1{font-size:clamp(40px,6.2vw,108px);font-weight:500}
 .hero h1 .rot{color:var(--org)}
 .rot{display:block;height:1.12em;overflow:hidden}
-.rot span{display:block;transition:transform .7s cubic-bezier(.8,0,.2,1)}
+.rot span{display:block;transition:transform .32s cubic-bezier(.8,0,.2,1)}
 .rot i{display:block;font-style:normal;height:1.12em;line-height:1.12em;white-space:nowrap}
 .intro{position:absolute;z-index:3;bottom:clamp(20px,5vh,48px);left:50%;transform:translateX(-50%);width:min(90vw,520px);margin:0;text-align:center;background:rgba(14,18,32,.86);padding:12px 18px;color:#E9E1D2;font-size:clamp(15px,1.15vw,17px)}
 .marq{position:relative;height:clamp(150px,20vw,280px);overflow:hidden;background:var(--ink)}
@@ -170,7 +170,7 @@ html[data-b="0"] .hs .tape{filter:url(#boil0)}html[data-b="1"] .hs .tape{filter:
     <div class="scrap s-blu" data-t="blueprint" data-v=".9,.7,-6" aria-hidden="true"><i class="tape" style="left:-24px;top:22px;transform:rotate(-40deg)"></i></div>
     <div class="scrap s-hal" data-t="halftone" data-v="-.9,.8,9" aria-hidden="true"></div>
     <div class="tear" id="tear"><div class="strip" id="strip" data-t="paper">
-      <h1 class="serif" id="h1">I put AI to work&nbsp;in <span class="rot" aria-label="operations, healthcare, your business"><span id="rot"><i>operations.</i><i>healthcare.</i><i>your business.</i><i>operations.</i></span></span></h1>
+      <h1 class="serif" id="h1">I put AI to work&nbsp;in <span class="rot" aria-label="operations, healthcare, automation, analytics, reporting, customer care, your business"><span id="rot"><i>operations.</i><i>healthcare.</i><i>automation.</i><i>analytics.</i><i>reporting.</i><i>customer care.</i><i>your business.</i><i>operations.</i></span></span></h1>
     </div></div>
     <p class="intro" id="intro">I'm Josh Morales. Most business leaders I talk to know they should be doing something with AI. My job is figuring out exactly what.</p>
   </div>
@@ -297,7 +297,7 @@ const cache={};document.querySelectorAll('.tex').forEach(e=>{const k=e.dataset.t
 
 /* rotating word */
 const rot=document.getElementById('rot');let ri=0;
-if(!still)setInterval(()=>{ri++;rot.style.transition='';rot.style.transform=`translateY(${-1.12*ri}em)`;if(ri===3)setTimeout(()=>{rot.style.transition='none';rot.style.transform='translateY(0)';ri=0},750)},2400);
+if(!still)setInterval(()=>{ri++;rot.style.transition='';rot.style.transform=`translateY(${-1.12*ri}em)`;if(ri===rot.children.length-1)setTimeout(()=>{rot.style.transition='none';rot.style.transform='translateY(0)';ri=0},380)},1150);
 
 /* hero scraps: rotations, textures, torn strip */
 const scraps=[...document.querySelectorAll('.hs .scrap')];const rots=[-6,5,-3,7];
