@@ -148,9 +148,19 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 .intro{animation:introIn .7s ease-out 1.35s backwards}
 nav{animation:navIn .6s ease-out 1.5s backwards}
 @media(prefers-reduced-motion:reduce){.scrap,.tape,.tear,.hero h1,.intro,nav{animation:none}}
+
+/* stop motion */
+@keyframes grainJump{0%{background-position:0 0;opacity:0.26}20%{background-position:-37px 81px;opacity:0.29}40%{background-position:53px -24px;opacity:0.24}60%{background-position:-91px -57px;opacity:0.28}80%{background-position:29px 67px;opacity:0.25}}
+body::after{animation:grainJump .6s steps(1,end) infinite}
+html[data-b="0"] .hs .tape{filter:url(#boil0)}html[data-b="1"] .hs .tape{filter:url(#boil1)}html[data-b="2"] .hs .tape{filter:url(#boil2)}html[data-b="3"] .hs .tape{filter:url(#boil3)}
+.scrap{animation-timing-function:steps(5,start)}.tear{animation-timing-function:steps(5,start)}
+.hero h1,.intro,nav{animation-timing-function:steps(4,start)}.tape{animation-timing-function:steps(3,start)}
+.card{transition:transform .3s steps(3,start)}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.hs .tape{filter:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>
 <nav class="g"><a class="me" href="/">Josh Morales</a><a class="pill hide" href="/portfolio/">Work</a><a class="pill hide" href="/blog/">Writing</a><a class="pill call" href="https://cal.com/joshmorales-ai">Book a call</a></nav>
 
 <header class="hero" id="hero">
@@ -325,13 +335,16 @@ const fillBars=q=>bars.forEach(b=>{const s0=+b.dataset.s,e0=+b.dataset.e,f=clamp
 /* frame loop */
 const hero=document.getElementById('hero'),tear=document.getElementById('tear');
 const work=document.getElementById('work'),track=document.getElementById('track');
+const SJ=new Map();let TJ=0,lastP=0;
+if(!still){setInterval(()=>{document.documentElement.dataset.b=Math.floor(Math.random()*4);TJ=(Math.random()-.5)*.25;
+  scraps.forEach(e=>SJ.set(e,[(Math.random()-.5)*1.6,(Math.random()-.5)*1.6,(Math.random()-.5)*.5]))},170)}
 const frame=t=>{if(lenis)lenis.raf(t);
-  const hp=prog(hero);if(scrollY<innerHeight*2){const e2=ease(hp);scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number);e.style.transform=`translate(${v[0]*e2*40}vw,${v[1]*e2*60}vh) rotate(${+e.dataset.r+v[2]*e2}deg)`});tear.style.transform=`rotate(${-1.6+hp*1.6}deg) scale(${1+hp*.06})`}
+  const hp=prog(hero);if(scrollY<innerHeight*2){const e2=Math.round(ease(hp)*14)/14,hq=Math.round(hp*14)/14;scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=SJ.get(e)||[0,0,0];e.style.transform=`translate(calc(${v[0]*e2*40}vw + ${j[0]}px),calc(${v[1]*e2*60}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`});tear.style.transform=`rotate(${-1.6+hq*1.6+TJ}deg) scale(${1+hq*.06})`}
   const sp=1.1+Math.min(12,Math.abs(vel)*.5);m1=(m1-sp)%(t1.scrollWidth/6||1);m2=(m2+sp*.8)%(t2.scrollWidth/6||1);
   t1.style.transform=`translateX(${m1}px)`;t2.style.transform=`translateX(${m2-(t2.scrollWidth/6)}px)`;
-  paintGrid(prog(audit));
-  if(innerWidth>900){const x=prog(work)*Math.max(0,track.scrollWidth-innerWidth+innerWidth*.05);track.style.transform=`translateX(${-x}px)`}
-  {const r=bgSec.getBoundingClientRect();fillBars(clamp((innerHeight*.9-r.top)/(innerHeight*.55),0,1))}
+  if(t-lastP>82){lastP=t;paintGrid(prog(audit))}
+  if(innerWidth>900){const x=Math.round(prog(work)*48)/48*Math.max(0,track.scrollWidth-innerWidth+innerWidth*.05);track.style.transform=`translateX(${-x}px)`}
+  {const r=bgSec.getBoundingClientRect();fillBars(Math.round(clamp((innerHeight*.9-r.top)/(innerHeight*.55),0,1)*22)/22)}
   vel*=.92;requestAnimationFrame(frame)};
 if(!still)requestAnimationFrame(frame);else{paintGrid(1);fillBars(1);t1.style.transform='none';t2.style.transform='none'}
 
