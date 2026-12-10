@@ -73,6 +73,29 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 @media(max-width:900px){.hs{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;padding-top:calc(84px + env(safe-area-inset-top,0px));gap:22px}
 .hero h1{font-size:clamp(40px,11.4vw,80px)}.pile{width:min(64vw,40svh);justify-self:end;margin-right:4vw}nav .hide{display:none}.tg{right:auto;left:62%}}
 
+
+/* hero cover sheet */
+.cover{position:relative;justify-self:center;width:min(100%,640px);background:#F1EADB center/cover;color:var(--ink);padding:0 0 clamp(16px,2.2vw,30px);box-shadow:0 22px 44px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);transform:rotate(-1.5deg);animation:coverIn .7s steps(6,start) .05s backwards;z-index:2}
+@keyframes coverIn{from{opacity:0;transform:translate(-50vw,-12vh) rotate(-22deg) scale(1.08)}}
+.cover>*{margin-left:clamp(18px,2.6vw,36px);margin-right:clamp(18px,2.6vw,36px)}
+.cover>.tape{margin:0;left:40%;width:22%;height:22px;top:-11px}
+.cvhead{margin:0;padding:clamp(12px,1.6vw,20px) clamp(18px,2.6vw,36px) clamp(8px,1vw,12px) 0;display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);background:radial-gradient(circle,#2F4BDB 1.7px,transparent 1.9px) 0 0/9px 9px;-webkit-mask:none}
+.cvhead::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none}
+.cvhead .serif{font-style:italic;font-size:clamp(40px,min(5vw,9svh),76px);font-weight:500;background:#F1EADB;padding:0 12px 0 clamp(18px,2.6vw,36px)}
+.cvhead small{font-weight:600;font-size:13px;background:#F1EADB;padding:2px 8px}
+.cvf{margin-top:0;margin-bottom:0;display:grid;font-size:clamp(14px,1.15vw,16.5px)}
+.cvf div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:clamp(5px,.9svh,9px) 0;border-bottom:1px solid rgba(28,26,34,.35)}
+.cvf dt{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5A5348;align-self:center}
+.cvf dd{margin:0;font-family:Newsreader,serif;font-size:1.18em;line-height:1.25}
+.cvf a{white-space:nowrap;margin-right:.7em;text-decoration:none;border-bottom:1px solid var(--org);color:var(--org)}
+.cvchk{display:flex;gap:18px;flex-wrap:wrap;padding:clamp(6px,1.1svh,11px) 0;font-size:12.5px;font-weight:600;color:#5A5348;border-bottom:2px solid var(--ink)}
+.cvchk span::before{content:"";display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);margin-right:7px;vertical-align:-2px}
+.cvchk .on{color:var(--ink)}.cvchk .on::before{background:linear-gradient(45deg,transparent 42%,var(--org) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--org) 42% 58%,transparent 58%)}
+.hero .cover h1{color:var(--ink);font-size:clamp(26px,min(3.5vw,6.6svh),56px);line-height:1.08;font-weight:500;margin-top:clamp(12px,2.2svh,24px);animation:none}
+.cover h1 mark{background:linear-gradient(transparent 12%,rgba(230,181,44,.85) 12% 88%,transparent 88%);color:inherit;padding:0 .08em}
+.cover .intro{color:#2B2721;margin-top:clamp(8px,1.6svh,16px);margin-bottom:0;max-width:none;font-size:clamp(14.5px,1.2vw,17px);animation:none}
+.sh3{animation-delay:.3s}.sh2{animation-delay:.42s}.sh1{animation-delay:.55s}
+@media(max-width:900px){.hero .cover h1{font-size:clamp(25px,min(7.4vw,5.6svh),44px)}.cover{transform:rotate(-1deg)}.pile{margin-top:-6svh}}
 /* stop motion */
 @keyframes grainJump{0%{background-position:0 0;opacity:.24}20%{background-position:-37px 81px;opacity:.27}40%{background-position:53px -24px;opacity:.22}60%{background-position:-91px -57px;opacity:.26}80%{background-position:29px 67px;opacity:.23}}
 body::after{animation:grainJump .6s steps(1,end) infinite}
@@ -211,10 +234,17 @@ html[data-b="0"] .boil{filter:url(#boil0)}html[data-b="1"] .boil{filter:url(#boi
 
 <header class="hero" id="hero">
   <div class="hs g">
-    <div class="htxt">
-      <p class="kick">For the Acentra Health team · AI Business Partner role</p>
-      <h1 class="serif">A review assistant for Utah's <em>prior authorization nurses.</em></h1>
-      <p class="intro">I'm Josh Morales. For this application I built an assistant that checks each prior authorization request against Utah Medicaid's published rules before a nurse reviews it. The demo, the test results and my background are below.</p>
+    <div class="htxt cover" id="cover"><i class="tape boil"></i>
+      <div class="cvhead"><span class="serif">Fax</span><small>Cover sheet</small></div>
+      <dl class="cvf">
+        <div><dt>To</dt><dd>Acentra Health team</dd></div>
+        <div><dt>From</dt><dd>Josh Morales</dd></div>
+        <div><dt>Re</dt><dd>AI Business Partner role</dd></div>
+        <div><dt>Pages</dt><dd><a href="#walkthrough">1&nbsp;Walkthrough</a> <a href="#work">2&nbsp;Demo</a> <a href="#outcomes">3&nbsp;Test&nbsp;results</a> <a href="#background">4&nbsp;Background</a></dd></div>
+      </dl>
+      <div class="cvchk"><span class="on">For review</span><span>Urgent</span><span class="on">Please reply</span></div>
+      <h1 class="serif">I built a review assistant for Utah's <mark>prior authorization</mark> nurses.</h1>
+      <p class="intro">It checks each request against Utah Medicaid's published rules before a nurse reviews it.</p>
     </div>
     <div class="pile" aria-hidden="true">
       <div class="sh sh3" data-t="notes" data-r="9" data-x="9" data-y="-3" data-v=".7,-.6,12"></div>
@@ -366,11 +396,11 @@ const sheet=kind=>{const w=620,h=800,c=document.createElement('canvas');c.width=
   return c.toDataURL('image/jpeg',.9)};
 const shs=[...document.querySelectorAll('.pile .sh')];
 shs.forEach(e=>{e.style.backgroundImage=`url(${sheet(e.dataset.t)})`;e.style.transform=`translate(${e.dataset.x||0}%,${e.dataset.y||0}%) rotate(${e.dataset.r}deg)`});
-const hero=document.getElementById('hero'),htxt=document.querySelector('.htxt');
+const hero=document.getElementById('hero'),htxt=document.querySelector('.htxt');if(htxt.classList.contains('cover'))htxt.style.backgroundImage=`url(${sheet('cover')})`;
 const J=new Map();const jit=e=>J.get(e)||[0,0,0];
 const heroFrame=()=>{if(scrollY>innerHeight*2)return;const hp=prog(hero),e2=Math.round(ease(hp)*14)/14;
   shs.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=jit(e);e.style.transform=`translate(calc(${e.dataset.x||0}% + ${v[0]*e2*34}vw + ${j[0]}px),calc(${e.dataset.y||0}% + ${v[1]*e2*46}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`});
-  htxt.style.transform=`translateY(${-hp*10}vh)`;htxt.style.opacity=1-clamp((hp-.45)/.4,0,1)};
+  htxt.style.transform=`translate(${-hp*10}vw,${-hp*78}vh) rotate(${-1.5-hp*5}deg)`};
 const rvs=[...document.querySelectorAll('.rv')];
 if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});rvs.forEach(el=>io.observe(el))}else rvs.forEach(el=>el.classList.add('in'));
 
