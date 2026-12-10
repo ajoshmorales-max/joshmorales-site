@@ -96,6 +96,13 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 .cover .intro{color:#2B2721;margin-top:clamp(8px,1.6svh,16px);margin-bottom:0;max-width:none;font-size:clamp(14.5px,1.2vw,17px);animation:none}
 .sh3{animation-delay:.3s}.sh2{animation-delay:.42s}.sh1{animation-delay:.55s}
 @media(max-width:900px){.hero .cover h1{font-size:clamp(25px,min(7.4vw,5.6svh),44px)}.cover{transform:rotate(-1deg)}.pile{margin-top:-6svh}}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important;animation:none!important}
+.cvmsg{padding-top:clamp(8px,1.6svh,16px)}
+.cvmsg .lab{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5A5348}
+.cvmsg .note{font-family:Newsreader,serif;font-size:clamp(17px,min(1.75vw,3.4svh),25px);line-height:1.36;margin:clamp(4px,1svh,10px) 0 0;color:var(--ink)}
+.cvmsg mark{background:linear-gradient(transparent 14%,rgba(230,181,44,.8) 14% 90%,transparent 90%);color:inherit;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cvmsg .sig{font-family:Newsreader,serif;font-style:italic;font-size:clamp(24px,min(2.6vw,5svh),38px);line-height:1;margin:clamp(8px,1.6svh,16px) 0 0;color:var(--org);transform:rotate(-3deg);transform-origin:left}
+@media(max-width:900px){.cvmsg .note{font-size:clamp(16px,min(4.5vw,3svh),22px)}}
 /* stop motion */
 @keyframes grainJump{0%{background-position:0 0;opacity:.24}20%{background-position:-37px 81px;opacity:.27}40%{background-position:53px -24px;opacity:.22}60%{background-position:-91px -57px;opacity:.26}80%{background-position:29px 67px;opacity:.23}}
 body::after{animation:grainJump .6s steps(1,end) infinite}
@@ -243,8 +250,10 @@ html[data-b="0"] .boil{filter:url(#boil0)}html[data-b="1"] .boil{filter:url(#boi
         <div><dt>Pages</dt><dd><a href="#walkthrough">1&nbsp;Walkthrough</a> <a href="#work">2&nbsp;Demo</a> <a href="#outcomes">3&nbsp;Test&nbsp;results</a> <a href="#background">4&nbsp;Background</a></dd></div>
       </dl>
       <div class="cvchk"><span class="on">For review</span><span>Urgent</span><span class="on">Please reply</span></div>
-      <h1 class="serif">I built a review assistant for Utah's <mark>prior authorization</mark> nurses.</h1>
-      <p class="intro">It checks each request against Utah Medicaid's published rules before a nurse reviews it.</p>
+      <h1 class="sr">Josh Morales for Acentra Health: a prior authorization review assistant</h1>
+      <div class="cvmsg"><span class="lab">Message</span>
+        <p class="note">I'm applying for the AI Business Partner role. To show how I work, I took one problem from your Utah Medicaid work and built a tool for it. The tool <mark>checks a prior authorization request against the state's rules</mark> before a nurse reviews it. Page 1 is the best place to start.</p>
+        <p class="sig">Josh</p></div>
     </div>
     <div class="pile" aria-hidden="true">
       <div class="sh sh3" data-t="notes" data-r="9" data-x="9" data-y="-3" data-v=".7,-.6,12"></div>
