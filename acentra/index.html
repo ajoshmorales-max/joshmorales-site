@@ -141,6 +141,10 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 @keyframes tick{0%,20%{transform:translateX(-8px);opacity:.4}35%,100%{transform:none;opacity:1}}
 .checks i::after{content:"";position:absolute;inset:2px;background:var(--org);animation:fillc 3.2s ease-in-out infinite;animation-delay:inherit}
 @keyframes fillc{0%,30%{transform:scale(0)}40%,100%{transform:scale(1)}}
+.first{padding-block:clamp(40px,6vw,90px) 0}
+.ex.solo{position:relative;top:auto;margin-bottom:0}
+.exs.one{padding-bottom:clamp(56px,8vw,120px)}
+.board{border-top:1px solid #CFC6B5}
 /* evals */
 .ev{background:var(--teal);color:var(--cream);padding-block:clamp(56px,8vw,120px)}
 .ev h2{font-size:clamp(40px,5.4vw,88px);max-width:18ch;margin:0 0 clamp(16px,2vw,24px)}
@@ -211,14 +215,9 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
   </div>
 </header>
 
-<section class="board g" id="outcomes">
-  <h2 class="serif rv">Results from the first test</h2>
-  <div class="cards">
-    <div class="cd c1" style="--r:-2deg;--d:0s"><span class="serif">20/20</span><p>The assistant suggested the correct outcome on all 20 synthetic test requests. I wrote the answer key and the pass lines before I ran it.</p></div>
-    <div class="cd c2" style="--r:1.5deg;--d:.1s;--t:4deg"><span class="serif">0</span><p>Findings that did not trace back to a Utah rule. I also checked all 491 citations against the source text.</p></div>
-    <div class="cd c3" style="--r:-1deg;--d:.2s"><span class="serif">10–20 s</span><p>Time to review one request and draft the note back to the provider.</p></div>
-    <div class="cd c4" style="--r:2deg;--d:.3s;--t:5deg"><span class="serif">2h 10m</span><p>Estimated time saved per nurse per day, if checking the paperwork by hand takes 10 minutes a request.<small>Based on 97,136 reviews in 2025, about 30 reviewers and about 13 requests per nurse per day.</small></p></div>
-  </div>
+<section class="first g" id="walkthrough">
+  <a class="ex e2 solo rv" style="--i:1;--r:.4deg" href="/acentra/story/"><div class="tx"><span class="no">Start here · 3D walkthrough</span><p class="out">An estimated 2 hours 10 minutes saved per nurse per day.</p><h3>Before the Nurse Opens It</h3><p class="ds">A 3D walkthrough that follows one hospice request. It shows the check done by hand, the yearly workload, the three gaps the assistant found and the time saved for a team of 30.</p><span class="go">Open the walkthrough ↗</span></div>
+    <div class="art"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#F4EEE2" stroke-width="3"/><path d="M100 100L100 20A80 80 0 0 1 172.5 66.2Z" fill="#E6B52C"/><g stroke="#F4EEE2" stroke-width="3"><line x1="100.0" y1="30.0" x2="100.0" y2="22.0"/><line x1="135.0" y1="39.4" x2="139.0" y2="32.5"/><line x1="160.6" y1="65.0" x2="167.5" y2="61.0"/><line x1="170.0" y1="100.0" x2="178.0" y2="100.0"/><line x1="160.6" y1="135.0" x2="167.5" y2="139.0"/><line x1="135.0" y1="160.6" x2="139.0" y2="167.5"/><line x1="100.0" y1="170.0" x2="100.0" y2="178.0"/><line x1="65.0" y1="160.6" x2="61.0" y2="167.5"/><line x1="39.4" y1="135.0" x2="32.5" y2="139.0"/><line x1="30.0" y1="100.0" x2="22.0" y2="100.0"/><line x1="39.4" y1="65.0" x2="32.5" y2="61.0"/><line x1="65.0" y1="39.4" x2="61.0" y2="32.5"/></g><line class="hand" x1="100" y1="100" x2="100" y2="34" stroke="#F4EEE2" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#F4EEE2"/></svg></div></div></a>
 </section>
 
 <section class="story g">
@@ -243,15 +242,22 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
   </div>
 </section>
 
-<section class="exs g" id="work">
-  <h2 class="serif rv">Demos</h2>
-  <p class="rv">I built all three with Utah Medicaid's published rules and synthetic records. No real member data was used.</p>
-  <a class="ex e1" style="--i:0;--r:-.5deg" href="/acentra/demo/"><div class="tx"><span class="no">Demo 1 of 3 · Working mock</span><p class="out">Each request opens with the review already done and the sources attached.</p><h3>The assistant inside a review screen</h3><p class="ds">This is a mock of a PA review system with the assistant built in. Hover over any finding to see the rule and the line in the document it came from. The nurse still makes the decision.</p><span class="go">Open the demo ↗</span></div>
+<section class="exs g one" id="work">
+  <h2 class="serif rv">The demo</h2>
+  <p class="rv">I built it with Utah Medicaid's published rules and synthetic records. No real member data was used.</p>
+  <a class="ex e1 solo" style="--i:0;--r:-.5deg" href="/acentra/demo/"><div class="tx"><span class="no">Working mock</span><p class="out">Each request opens with the review already done and the sources attached.</p><h3>The assistant inside a review screen</h3><p class="ds">This is a mock of a PA review system with the assistant built in. Hover over any finding to see the rule and the line in the document it came from. The nurse still makes the decision.</p><span class="go">Open the demo ↗</span></div>
     <div class="art"><div class="mock"><div class="bar"></div><div class="row"><span>PA26120204 · hospice</span><span class="chip c-ret">Return</span></div><div class="row"><span>PA26120211 · dental</span><span class="chip c-j">Judgment</span></div><div class="row"><span>PA26120198 · home health</span><span class="chip c-ok">Ready</span></div><div class="row"><span>PA26120215 · autism therapy</span><span class="chip c-ret">Return</span></div><div class="sweep"></div></div></div></a>
-  <a class="ex e2" style="--i:1;--r:.4deg" href="/acentra/story/"><div class="tx"><span class="no">Demo 2 of 3 · 3D walkthrough</span><p class="out">An estimated 2 hours 10 minutes saved per nurse per day.</p><h3>Before the Nurse Opens It</h3><p class="ds">A 3D walkthrough that follows one hospice request. It shows the check done by hand, the yearly workload, the three gaps the assistant found and the time saved for a team of 30.</p><span class="go">Open the walkthrough ↗</span></div>
-    <div class="art"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#F4EEE2" stroke-width="3"/><path d="M100 100L100 20A80 80 0 0 1 172.5 66.2Z" fill="#E6B52C"/><g stroke="#F4EEE2" stroke-width="3"><line x1="100.0" y1="30.0" x2="100.0" y2="22.0"/><line x1="135.0" y1="39.4" x2="139.0" y2="32.5"/><line x1="160.6" y1="65.0" x2="167.5" y2="61.0"/><line x1="170.0" y1="100.0" x2="178.0" y2="100.0"/><line x1="160.6" y1="135.0" x2="167.5" y2="139.0"/><line x1="135.0" y1="160.6" x2="139.0" y2="167.5"/><line x1="100.0" y1="170.0" x2="100.0" y2="178.0"/><line x1="65.0" y1="160.6" x2="61.0" y2="167.5"/><line x1="39.4" y1="135.0" x2="32.5" y2="139.0"/><line x1="30.0" y1="100.0" x2="22.0" y2="100.0"/><line x1="39.4" y1="65.0" x2="32.5" y2="61.0"/><line x1="65.0" y1="39.4" x2="61.0" y2="32.5"/></g><line class="hand" x1="100" y1="100" x2="100" y2="34" stroke="#F4EEE2" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#F4EEE2"/></svg></div></div></a>
-  <a class="ex e3" style="--i:2;--r:-.3deg" href="/acentra/evals/"><div class="tx"><span class="no">Demo 3 of 3 · Method</span><p class="out">I set the pass lines before each test run and used cases the assistant had not seen.</p><h3>Evaluation methodology</h3><p class="ds">My plan for testing the assistant before and after launch. It covers which errors do the most harm, the test sets, the pass lines, the release checks and the logs that reviewers can see.</p><span class="go">Read the methodology ↗</span></div>
-    <div class="art"><div class="checks"><div><i></i>Unsafe denials: 0</div><div><i></i>Citations verified: 491 of 491</div><div><i></i>Outcome agreement: 20 of 20</div><div><i></i>Next: 300 past requests</div></div></div></a>
+</section>
+
+
+<section class="board g" id="outcomes">
+  <h2 class="serif rv">Results from the first test</h2>
+  <div class="cards">
+    <div class="cd c1" style="--r:-2deg;--d:0s"><span class="serif">20/20</span><p>The assistant suggested the correct outcome on all 20 synthetic test requests. I wrote the answer key and the pass lines before I ran it.</p></div>
+    <div class="cd c2" style="--r:1.5deg;--d:.1s;--t:4deg"><span class="serif">0</span><p>Findings that did not trace back to a Utah rule. I also checked all 491 citations against the source text.</p></div>
+    <div class="cd c3" style="--r:-1deg;--d:.2s"><span class="serif">10–20 s</span><p>Time to review one request and draft the note back to the provider.</p></div>
+    <div class="cd c4" style="--r:2deg;--d:.3s;--t:5deg"><span class="serif">2h 10m</span><p>Estimated time saved per nurse per day, if checking the paperwork by hand takes 10 minutes a request.<small>Based on 97,136 reviews in 2025, about 30 reviewers and about 13 requests per nurse per day.</small></p></div>
+  </div>
 </section>
 
 <section class="ev g" id="evals">
