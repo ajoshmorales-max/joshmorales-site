@@ -151,12 +151,8 @@ nav{animation:navIn .6s ease-out 1.5s backwards}
 
 /* stop motion */
 @keyframes grainJump{0%{background-position:0 0;opacity:0.26}20%{background-position:-37px 81px;opacity:0.29}40%{background-position:53px -24px;opacity:0.24}60%{background-position:-91px -57px;opacity:0.28}80%{background-position:29px 67px;opacity:0.25}}
-body::after{animation:grainJump .6s steps(1,end) infinite}
-html[data-b="0"] .hs .tape{filter:url(#boil0)}html[data-b="1"] .hs .tape{filter:url(#boil1)}html[data-b="2"] .hs .tape{filter:url(#boil2)}html[data-b="3"] .hs .tape{filter:url(#boil3)}
-.scrap{animation-timing-function:steps(12,start);animation-timing-function:linear(0.334 0.00%, 0.334 8.33%, 0.605 8.33%, 0.605 16.67%, 0.767 16.67%, 0.767 25.00%, 0.858 25.00%, 0.858 33.33%, 0.912 33.33%, 0.912 41.67%, 0.946 41.67%, 0.946 50.00%, 0.968 50.00%, 0.968 58.33%, 0.982 58.33%, 0.982 66.67%, 0.991 66.67%, 0.991 75.00%, 0.996 75.00%, 0.996 83.33%, 0.999 83.33%, 0.999 91.67%, 1.000 91.67%, 1.000 100.00%)}
-.tear{animation-timing-function:steps(11,start);animation-timing-function:linear(0.380 0.00%, 0.380 9.09%, 0.681 9.09%, 0.681 18.18%, 0.883 18.18%, 0.883 27.27%, 0.990 27.27%, 0.990 36.36%, 1.033 36.36%, 1.033 45.45%, 1.041 45.45%, 1.041 54.55%, 1.033 54.55%, 1.033 63.64%, 1.021 63.64%, 1.021 72.73%, 1.010 72.73%, 1.010 81.82%, 1.003 81.82%, 1.003 90.91%, 1.000 90.91%, 1.000 100.00%)}
-.tape{animation-timing-function:steps(4,start)}
-.card{transition:transform .3s steps(3,start)}
+body::after{animation:grainJump .625s steps(1,end) infinite}
+html[data-b="0"] .hs .tape{filter:url(#boil0)}html[data-b="1"] .hs .tape{filter:url(#boil1)}html[data-b="2"] .hs .tape{filter:url(#boil2)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}.hs .tape{filter:none!important}}
 </style>
 </head>
@@ -337,20 +333,22 @@ const fillBars=q=>bars.forEach(b=>{const s0=+b.dataset.s,e0=+b.dataset.e,f=clamp
 const hero=document.getElementById('hero'),tear=document.getElementById('tear');
 const work=document.getElementById('work'),track=document.getElementById('track');
 const SJ=new Map();let TJ=0,lastP=0;
-if(!still){setInterval(()=>{document.documentElement.dataset.b=Math.floor(Math.random()*4);TJ=(Math.random()-.5)*.25;
-  scraps.forEach(e=>SJ.set(e,[(Math.random()-.5)*1.6,(Math.random()-.5)*1.6,(Math.random()-.5)*.5]))},170)}
+let FR=0;const POSE=new Map();const pose=(e,a,r)=>{let p=POSE.get(e);if(!p){p=[0,1,2].map(()=>[(Math.random()-.5)*a,(Math.random()-.5)*a,(Math.random()-.5)*r]);POSE.set(e,p)}return p[FR%3]};
+const TP=[.08,-.1,.03];if(!still){setInterval(()=>{FR++;document.documentElement.dataset.b=FR%3;TJ=TP[FR%3];
+  scraps.forEach(e=>SJ.set(e,pose(e,1.6,.5)))},125)}
 const frame=t=>{if(lenis)lenis.raf(t);
-  const hp=prog(hero);if(scrollY<innerHeight*2){const e2=Math.round(ease(hp)*14)/14,hq=Math.round(hp*14)/14;scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=SJ.get(e)||[0,0,0];e.style.transform=`translate(calc(${v[0]*e2*40}vw + ${j[0]}px),calc(${v[1]*e2*60}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`});tear.style.transform=`rotate(${-1.6+hq*1.6+TJ}deg) scale(${1+hq*.06})`}
+  const hp=prog(hero);if(scrollY<innerHeight*2){const e2=ease(hp),hq=hp;scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=SJ.get(e)||[0,0,0];e.style.transform=`translate(calc(${v[0]*e2*40}vw + ${j[0]}px),calc(${v[1]*e2*60}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`});tear.style.transform=`rotate(${-1.6+hq*1.6+TJ}deg) scale(${1+hq*.06})`}
   const sp=1.1+Math.min(12,Math.abs(vel)*.5);m1=(m1-sp)%(t1.scrollWidth/6||1);m2=(m2+sp*.8)%(t2.scrollWidth/6||1);
   t1.style.transform=`translateX(${m1}px)`;t2.style.transform=`translateX(${m2-(t2.scrollWidth/6)}px)`;
-  if(t-lastP>82){lastP=t;paintGrid(prog(audit))}
+  if(t-lastP>=83){lastP=t;paintGrid(prog(audit))}
   if(innerWidth>900){const x=prog(work)*Math.max(0,track.scrollWidth-innerWidth+innerWidth*.05);track.style.transform=`translateX(${-x}px)`}
-  {const r=bgSec.getBoundingClientRect();fillBars(Math.round(clamp((innerHeight*.9-r.top)/(innerHeight*.55),0,1)*22)/22)}
+  {const r=bgSec.getBoundingClientRect();fillBars(clamp((innerHeight*.9-r.top)/(innerHeight*.55),0,1))}
   vel*=.92;requestAnimationFrame(frame)};
 if(!still)requestAnimationFrame(frame);else{paintGrid(1);fillBars(1);t1.style.transform='none';t2.style.transform='none'}
 
 document.getElementById('cols').innerHTML=[42,58,51,66,73,61,80,88,77,94].map((h,i)=>`<div class="${i>6?'hi':''}" style="height:${h}%;animation-delay:${i*.12}s"></div>`).join('');
 }
 </script>
+<script>/* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".scrap,.tear,.tape,.card",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);new MutationObserver(function(){scan()}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["class"]});})();</script>
 </body>
 </html>
