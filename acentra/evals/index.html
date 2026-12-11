@@ -153,7 +153,10 @@ html[data-b="0"] .boil{filter:url(#boil0)}html[data-b="1"] .boil{filter:url(#boi
 .set{transition:transform .3s steps(3,start),box-shadow .3s steps(3,start)}
 .nodes g,.lbl text{transition:opacity .3s steps(3,start),transform .3s steps(3,start)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}.boil{filter:none!important}}
+html.hold body *,html.hold body::after{animation-play-state:paused!important}
 </style>
+<script>document.documentElement.classList.add("hold");setTimeout(function(){document.documentElement.classList.remove("hold")},3000)</script>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>
@@ -469,5 +472,6 @@ const frame=t=>{if(lenis)lenis.raf(t);settle(t);heroFrame();if(t-lastP>82){lastP
 if(!still)requestAnimationFrame(frame);else paintLoop(1);
 }
 </script>
+<script>(function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("hold")})})};Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,1200)})]).then(go)})();</script>
 </body>
 </html>
