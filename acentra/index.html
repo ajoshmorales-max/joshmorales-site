@@ -233,7 +233,10 @@ html[data-b="0"] .boil{filter:url(#boil0)}html[data-b="1"] .boil{filter:url(#boi
 .evr{grid-template-columns:minmax(0,1fr) auto}.evr span{grid-column:1/-1;order:3}}
 @media(max-width:600px){.tb{padding:6px 7px;font-size:0}.tb b{font-size:13px}.axis span:nth-child(even),.axis span:last-child{display:none}.yrs{text-align:left}.xp{grid-template-columns:minmax(0,1fr);gap:4px}.evh{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.cd{opacity:1;transform:none;translate:0 0}.scan{display:none}}
+html.hold body *,html.hold body::after{animation-play-state:paused!important}
 </style>
+<script>document.documentElement.classList.add("hold");setTimeout(function(){document.documentElement.classList.remove("hold")},3000)</script>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>
@@ -461,5 +464,6 @@ const frame=t=>{if(lenis)lenis.raf(t);settle(t);heroFrame();if(t-lastP>82){lastP
 if(!still)requestAnimationFrame(frame);else{paint(1);fillBars(1)}
 }
 </script>
+<script>(function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("hold")})})};Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,1200)})]).then(go)})();</script>
 </body>
 </html>
