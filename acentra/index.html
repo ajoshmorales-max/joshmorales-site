@@ -75,7 +75,7 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 
 
 /* hero cover sheet */
-.cover{position:relative;justify-self:center;width:min(100%,640px);background:#F1EADB center/cover;color:var(--ink);padding:0 0 clamp(16px,2.2vw,30px);box-shadow:0 22px 44px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);transform:rotate(-1.5deg);animation:coverIn .8s steps(10,start) .05s backwards;animation-timing-function:linear(0.424 0.00%, 0.424 10.00%, 0.717 10.00%, 0.717 20.00%, 0.886 20.00%, 0.886 30.00%, 0.969 30.00%, 0.969 40.00%, 1.003 40.00%, 1.003 50.00%, 1.012 50.00%, 1.012 60.00%, 1.011 60.00%, 1.011 70.00%, 1.006 70.00%, 1.006 80.00%, 1.002 80.00%, 1.002 90.00%, 1.000 90.00%, 1.000 100.00%);z-index:2}
+.cover{position:relative;justify-self:center;width:min(100%,640px);background:#F1EADB center/cover;color:var(--ink);padding:0 0 clamp(16px,2.2vw,30px);box-shadow:0 22px 44px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);transform:rotate(-1.5deg);animation:coverIn .8s cubic-bezier(.25,1.2,.4,1) .05s backwards;z-index:2}
 @keyframes coverIn{from{opacity:0;transform:translate(-50vw,-12vh) rotate(-22deg) scale(1.08)}}
 .cover>*{margin-left:clamp(18px,2.6vw,36px);margin-right:clamp(18px,2.6vw,36px)}
 .cover>.tape{margin:0;left:40%;width:22%;height:22px;top:-11px}
@@ -105,16 +105,9 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 @media(max-width:900px){.cvmsg .note{font-size:clamp(16px,min(4.5vw,3svh),22px)}}
 /* stop motion */
 @keyframes grainJump{0%{background-position:0 0;opacity:.24}20%{background-position:-37px 81px;opacity:.27}40%{background-position:53px -24px;opacity:.22}60%{background-position:-91px -57px;opacity:.26}80%{background-position:29px 67px;opacity:.23}}
-body::after{animation:grainJump .6s steps(1,end) infinite}
-html[data-b="0"] .boil{filter:url(#boil0)}html[data-b="1"] .boil{filter:url(#boil1)}html[data-b="2"] .boil{filter:url(#boil2)}html[data-b="3"] .boil{filter:url(#boil3)}
-.sh3,.sh2{animation-timing-function:steps(10,start);animation-timing-function:linear(0.397 0.00%, 0.397 10.00%, 0.682 10.00%, 0.682 20.00%, 0.828 20.00%, 0.828 30.00%, 0.903 30.00%, 0.903 40.00%, 0.946 40.00%, 0.946 50.00%, 0.971 50.00%, 0.971 60.00%, 0.986 60.00%, 0.986 70.00%, 0.995 70.00%, 0.995 80.00%, 0.999 80.00%, 0.999 90.00%, 1.000 90.00%, 1.000 100.00%)}.sh1{animation-timing-function:steps(10,start);animation-timing-function:linear(0.424 0.00%, 0.424 10.00%, 0.717 10.00%, 0.717 20.00%, 0.886 20.00%, 0.886 30.00%, 0.969 30.00%, 0.969 40.00%, 1.003 40.00%, 1.003 50.00%, 1.012 50.00%, 1.012 60.00%, 1.011 60.00%, 1.011 70.00%, 1.006 70.00%, 1.006 80.00%, 1.002 80.00%, 1.002 90.00%, 1.000 90.00%, 1.000 100.00%)}
-.scan{animation-timing-function:steps(11,start)}.hl,.tg{animation-timing-function:steps(3,start)}.stamp{animation-timing-function:steps(4,start)}
-.rv{transition:opacity .45s steps(4,start),transform .5s steps(5,start)}
-.cd{transition:opacity .4s steps(3,start),translate .5s steps(5,start),transform .3s steps(3,start);transition-delay:var(--d),var(--d),0s}
-.ex{transition:transform .3s steps(3,start)}
-.step{transition:none}.trays{transition:opacity .4s steps(3,start)}
-.mock .sweep{animation-timing-function:steps(9,start)}.clock .hand{animation:spin 6s steps(36,end) infinite}
-.checks div,.checks i::after{animation-timing-function:steps(8,start)}
+body::after{animation:grainJump .625s steps(1,end) infinite}
+html[data-b="0"] .boil{filter:url(#boil0)}html[data-b="1"] .boil{filter:url(#boil1)}html[data-b="2"] .boil{filter:url(#boil2)}
+.step{transition:none}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}.boil{filter:none!important}}
 /* results board */
 .board{background:var(--paper);color:var(--ink);padding-block:clamp(56px,8vw,120px)}
@@ -410,7 +403,7 @@ const shs=[...document.querySelectorAll('.pile .sh')];
 shs.forEach(e=>{e.style.backgroundImage=`url(${sheet(e.dataset.t)})`;e.style.transform=`translate(${e.dataset.x||0}%,${e.dataset.y||0}%) rotate(${e.dataset.r}deg)`});
 const hero=document.getElementById('hero'),htxt=document.querySelector('.htxt');if(htxt.classList.contains('cover'))htxt.style.backgroundImage=`url(${sheet('cover')})`;
 const J=new Map();const jit=e=>J.get(e)||[0,0,0];
-const heroFrame=()=>{if(scrollY>innerHeight*2)return;const hp=prog(hero),e2=Math.round(ease(hp)*14)/14;
+const heroFrame=()=>{if(scrollY>innerHeight*2)return;const hp=prog(hero),e2=ease(hp);
   shs.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=jit(e);e.style.transform=`translate(calc(${e.dataset.x||0}% + ${v[0]*e2*34}vw + ${j[0]}px),calc(${e.dataset.y||0}% + ${v[1]*e2*46}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`});
   htxt.style.transform=`translate(${-hp*10}vw,${-hp*78}vh) rotate(${-1.5-hp*5}deg)`};
 const rvs=[...document.querySelectorAll('.rv')];
@@ -455,15 +448,17 @@ const settle=t=>{const y=scrollY;if(Math.abs(y-lastY)>.5){lastY=y;stillSince=t;r
   if(bd>6&&bd<vh*.3){snapping=true;if(lenis)lenis.scrollTo(best,{duration:.7,easing:x=>1-Math.pow(1-x,3)});else scrollTo({top:best,behavior:'smooth'})}};
 let lastP=0,lastQ=-1;
 const loose=[...document.querySelectorAll('.cd,.ex,.lfig')];
-if(!still){setInterval(()=>{document.documentElement.dataset.b=Math.floor(Math.random()*4);
-  shs.forEach(e=>J.set(e,[(Math.random()-.5)*1.6,(Math.random()-.5)*1.6,(Math.random()-.5)*.5]));
-  loose.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)e.style.rotate=((Math.random()-.5)*.5).toFixed(2)+'deg'})},170)}
-const frame=t=>{if(lenis)lenis.raf(t);settle(t);heroFrame();if(t-lastP>82){lastP=t;paint(prog(queue))}
-  {const r2=bgSec.getBoundingClientRect();fillBars(Math.round(clamp((innerHeight*.9-r2.top)/(innerHeight*.55),0,1)*22)/22)}
+let FR=0;const POSE=new Map();const pose=(e,a,r)=>{let p=POSE.get(e);if(!p){p=[0,1,2].map(()=>[(Math.random()-.5)*a,(Math.random()-.5)*a,(Math.random()-.5)*r]);POSE.set(e,p)}return p[FR%3]};
+if(!still){setInterval(()=>{FR++;document.documentElement.dataset.b=FR%3;
+  shs.forEach(e=>J.set(e,pose(e,1.6,.5)));
+  loose.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)e.style.rotate=pose(e,0,.5)[2].toFixed(2)+'deg'})},125)}
+const frame=t=>{if(lenis)lenis.raf(t);settle(t);heroFrame();if(t-lastP>=83){lastP=t;paint(prog(queue))}
+  {const r2=bgSec.getBoundingClientRect();fillBars(clamp((innerHeight*.9-r2.top)/(innerHeight*.55),0,1))}
   requestAnimationFrame(frame)};
 if(!still)requestAnimationFrame(frame);else{paint(1);fillBars(1)}
 }
 </script>
 <script>(function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("hold")})})};Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,1200)})]).then(go)})();</script>
+<script>/* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".sh,.cover,.tape,.hl,.tg,.scan,.stamp,.cd,.ex,.sweep,.hand,.checks div,.checks i,.trays,.pg",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);new MutationObserver(function(){scan()}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["class"]});})();</script>
 </body>
 </html>
