@@ -80,3 +80,6 @@ if(!still){
 }
 })();
 /* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".sc-a,.sc-b,.sc-c,.tear2,.tape2,.pscrap2",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);})();
+
+/* headshot grows out of the name on hover */
+(function(){var n=document.querySelector('.nav .name');if(!n)return;var i=document.createElement('img');i.className='pop';i.src='/assets/josh.jpg';i.width=200;i.height=200;i.alt='';i.setAttribute('aria-hidden','true');n.appendChild(i)})();
