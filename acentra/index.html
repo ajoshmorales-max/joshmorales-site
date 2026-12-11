@@ -75,7 +75,7 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 
 
 /* hero cover sheet */
-.cover{position:relative;justify-self:center;width:min(100%,640px);background:#F1EADB center/cover;color:var(--ink);padding:0 0 clamp(16px,2.2vw,30px);box-shadow:0 22px 44px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);transform:rotate(-1.5deg);animation:coverIn .7s steps(6,start) .05s backwards;z-index:2}
+.cover{position:relative;justify-self:center;width:min(100%,640px);background:#F1EADB center/cover;color:var(--ink);padding:0 0 clamp(16px,2.2vw,30px);box-shadow:0 22px 44px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);transform:rotate(-1.5deg);animation:coverIn .8s steps(10,start) .05s backwards;animation-timing-function:linear(0.424 0.00%, 0.424 10.00%, 0.717 10.00%, 0.717 20.00%, 0.886 20.00%, 0.886 30.00%, 0.969 30.00%, 0.969 40.00%, 1.003 40.00%, 1.003 50.00%, 1.012 50.00%, 1.012 60.00%, 1.011 60.00%, 1.011 70.00%, 1.006 70.00%, 1.006 80.00%, 1.002 80.00%, 1.002 90.00%, 1.000 90.00%, 1.000 100.00%);z-index:2}
 @keyframes coverIn{from{opacity:0;transform:translate(-50vw,-12vh) rotate(-22deg) scale(1.08)}}
 .cover>*{margin-left:clamp(18px,2.6vw,36px);margin-right:clamp(18px,2.6vw,36px)}
 .cover>.tape{margin:0;left:40%;width:22%;height:22px;top:-11px}
@@ -107,7 +107,7 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 @keyframes grainJump{0%{background-position:0 0;opacity:.24}20%{background-position:-37px 81px;opacity:.27}40%{background-position:53px -24px;opacity:.22}60%{background-position:-91px -57px;opacity:.26}80%{background-position:29px 67px;opacity:.23}}
 body::after{animation:grainJump .6s steps(1,end) infinite}
 html[data-b="0"] .boil{filter:url(#boil0)}html[data-b="1"] .boil{filter:url(#boil1)}html[data-b="2"] .boil{filter:url(#boil2)}html[data-b="3"] .boil{filter:url(#boil3)}
-.sh3,.sh2{animation-timing-function:steps(5,start)}.sh1{animation-timing-function:steps(6,start)}
+.sh3,.sh2{animation-timing-function:steps(10,start);animation-timing-function:linear(0.397 0.00%, 0.397 10.00%, 0.682 10.00%, 0.682 20.00%, 0.828 20.00%, 0.828 30.00%, 0.903 30.00%, 0.903 40.00%, 0.946 40.00%, 0.946 50.00%, 0.971 50.00%, 0.971 60.00%, 0.986 60.00%, 0.986 70.00%, 0.995 70.00%, 0.995 80.00%, 0.999 80.00%, 0.999 90.00%, 1.000 90.00%, 1.000 100.00%)}.sh1{animation-timing-function:steps(10,start);animation-timing-function:linear(0.424 0.00%, 0.424 10.00%, 0.717 10.00%, 0.717 20.00%, 0.886 20.00%, 0.886 30.00%, 0.969 30.00%, 0.969 40.00%, 1.003 40.00%, 1.003 50.00%, 1.012 50.00%, 1.012 60.00%, 1.011 60.00%, 1.011 70.00%, 1.006 70.00%, 1.006 80.00%, 1.002 80.00%, 1.002 90.00%, 1.000 90.00%, 1.000 100.00%)}
 .scan{animation-timing-function:steps(11,start)}.hl,.tg{animation-timing-function:steps(3,start)}.stamp{animation-timing-function:steps(4,start)}
 .rv{transition:opacity .45s steps(4,start),transform .5s steps(5,start)}
 .cd{transition:opacity .4s steps(3,start),translate .5s steps(5,start),transform .3s steps(3,start);transition-delay:var(--d),var(--d),0s}
