@@ -97,6 +97,7 @@ nav .pill.call{background:var(--cream);color:var(--ink)}
 @keyframes bob{from{transform:scaleY(.7)}to{transform:scaleY(1)}}
 .bg{background:var(--paper);color:var(--ink);padding-block:clamp(56px,8vw,120px)}
 .bg h2{font-size:clamp(56px,7vw,120px);margin-bottom:clamp(20px,3vw,40px)}
+.bgh{display:flex;align-items:center}.bgh .pop2{flex:none;width:0;height:.92em;margin-right:0;border-radius:50%;object-fit:cover;opacity:0;transform:scale(.3) rotate(-20deg);border:.05em solid #FBF7EE;box-shadow:0 6px 16px rgba(14,18,32,.22);filter:saturate(.88) sepia(.08) contrast(1.03);transition:width .6s cubic-bezier(.2,1.2,.35,1),margin .6s cubic-bezier(.2,1.2,.35,1),opacity .25s,transform .6s cubic-bezier(.2,1.3,.35,1)}.bgh.in .pop2{width:.92em;margin-right:.24em;opacity:1;transform:rotate(-4deg)}@media(max-width:600px){.bghead h2.bgh{font-size:min(56px,14.6vw)}.bgh.in .pop2{width:.78em;margin-right:.16em}.bgh .pop2{height:.78em}}@media(prefers-reduced-motion:reduce){.bgh .pop2{transition:none;width:.92em;margin-right:.24em;opacity:1;transform:none}}
 .bghead{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
 .bghead h2{margin:0!important}
 .yrs{text-align:right;font-size:15px;color:#5A5348}
@@ -198,7 +199,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
 </section>
 
 <section class="bg g" id="background">
-  <div class="bghead"><h2 class="serif">Background</h2><div class="yrs"><span class="serif">10 years</span>2016 to now</div></div>
+  <div class="bghead"><h2 class="serif bgh"><img class="pop2" src="/assets/josh.jpg" width="200" height="200" alt="">Background</h2><div class="yrs"><span class="serif">10 years</span>2016 to now</div></div>
   <div class="tlv" id="tlv" role="img" aria-label="Timeline from 2016 to now: Conduent on AstraZeneca patient programs 2016 to 2019, Lume Deodorant 2020 to 2024, a South Florida health system 2024 to now, and an independent AI practice 2024 to now.">
     <div class="axis" id="axis"></div>
     <div class="lane"><div class="bar hc" data-s="2016" data-e="2019.75" style="left:0%;width:34.09%"><b>Healthcare operations</b>Medicaid, coverage and claims · Conduent</div><div class="bar cx" data-s="2020" data-e="2024" style="left:36.36%;width:36.36%"><b>QA auditing and KPI reporting</b>Customer experience · Lume (Harry's Inc.)</div><div class="bar hc" data-s="2024" data-e="2026.93" style="left:72.73%;width:26.64%"><b>Healthcare analytics and AI deployment</b>Outpatient services · first AI agent in production</div></div>
@@ -360,5 +361,6 @@ document.getElementById('cols').innerHTML=[42,58,51,66,73,61,80,88,77,94].map((h
 }
 </script>
 <script>/* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".scrap,.tear,.tape,.card",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);})();</script>
+<script>(function(){var h=document.querySelector('.bgh');if(!h)return;if(!('IntersectionObserver' in window)){h.classList.add('in');return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){h.classList.add('in')},250);io.disconnect()}})},{rootMargin:'0px 0px -25% 0px'});io.observe(h)})()</script>
 </body>
 </html>
