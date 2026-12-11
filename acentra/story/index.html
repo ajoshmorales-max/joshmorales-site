@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before the Nurse Opens It</title>
-<meta name="claude:search" content="An interactive 3D story about Medicaid prior authorization review. The viewer clicks through scenes in a night-time data world where requests stream toward reviewer columns, follows one hospice request as a nurse checks it by hand, sees the yearly workload, watches an AI pre-check catch its gaps with cited rules, drags a slider that lights up reviewer time saved, and sees blind-test proof. It ends with a wall of what is proven, sources and a link to the live demo. A cinematic click-through pitch.">
+<meta name="claude:search" content="An interactive 3D story about Medicaid prior authorization review. The viewer clicks through scenes in a night-time data world where requests stream toward reviewer columns, follows one hospice request as a nurse checks it by hand, sees the yearly workload, watches an AI pre-check catch its gaps with cited rules, drags a slider that lights up reviewer time saved, and sees test proof. It ends with a wall of what is proven, sources and a link to the live demo. A cinematic click-through pitch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -92,6 +92,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 @media (max-width:760px){.card{top:auto;bottom:10px;right:50%;transform:translateX(50%);max-height:46vh;overflow:auto;padding:16px 18px}.card.hide{transform:translateX(50%) translateY(12px)}#copy.up{margin-bottom:calc(46vh + 4px);background:rgba(7,13,26,.72);padding:12px 14px;border-radius:10px;margin-left:-6px;margin-right:-6px}#top:has(#inst:not(.hide)) #brand{display:none}#brand{max-width:70vw;font-size:11px}#inst{align-items:stretch;width:100%}.strip{justify-content:space-between}.strip span{white-space:nowrap}.strip .cells{flex:1;min-width:0;overflow:hidden}#head{font-size:clamp(25px,7.4vw,34px);margin-bottom:8px}#sub{font-size:14.5px;line-height:1.5}#foot{margin-top:12px}#copy.up #foot{margin-top:8px}.cells i{width:4px}.big b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.fade,.card,#wall{transition:none}}
 </style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -138,7 +139,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 </div>
 
 <div class="card hide" id="c-proof">
-  <h3>Blind test · 20 synthetic requests on Utah's rules</h3>
+  <h3>Test · 20 synthetic requests on Utah's rules</h3>
   <div id="tally"><div><b style="color:var(--tl)" id="t1">0</b><span>Ready</span></div><div><b style="color:var(--amb)" id="t2">0</b><span>Return</span></div><div><b style="color:var(--vio)" id="t3">0</b><span>Judgment</span></div><div><b style="color:var(--red)" id="t4">0</b><span>3rd try</span></div></div>
   <div class="big" style="margin-top:14px"><div><b id="t5">0/20</b><span>right outcome</span></div><div><b>0</b><span>findings without a rule</span></div><div><b>10–20 s</b><span>per request</span></div></div>
   <small style="margin-top:12px">Pass lines set before the run. One first-run miss was traced to the rulebook (first-time vs renewal autism checklists) and fixed.</small>
@@ -155,10 +156,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 <div id="wall" class="hide">
   <div class="in">
     <h1>Every request checked before a nurse opens it.</h1>
-    <div class="figs"><div><b>20/20</b><span>right outcome, blind test</span></div><div><b>0</b><span>findings without a Utah rule</span></div><div><b>10–20 s</b><span>per request</span></div><div><b>2h 10m</b><span>back for every nurse, every day, at 10 min a file (estimate)</span></div></div>
+    <div class="figs"><div><b>20/20</b><span>right outcome, synthetic test</span></div><div><b>0</b><span>findings without a Utah rule</span></div><div><b>10–20 s</b><span>per request</span></div><div><b>2h 10m</b><span>back for every nurse, every day, at 10 min a file (estimate)</span></div></div>
     <div class="two">
       <div><h2>What it does</h2><ul><li>Reads every document in a request against the Utah rules for that service.</li><li>Cites each finding to the rule text and the exact document line.</li><li>Drafts one return note with every missing item.</li><li>Answers the reviewer's questions about the case, with citations.</li><li>Never approves or denies. A nurse decides, and every override is logged.</li></ul></div>
-      <div><h2>Proven, and what is estimated</h2><ul><li>Proven: about 30 reviewers handled 97,136 reviews in 2025, about 390 a working day, with a 2.7-day average against a 5-day goal (Utah 2026 PA training).</li><li>Proven: federal rule CMS-0057-F sets 7-day standard and 72-hour expedited decision deadlines.</li><li>Proven on synthetic files: 20 of 20 outcomes right in a blind test.</li><li>Estimated: minutes a nurse spends on the paperwork check. At 10 minutes, that is about 2 hours 10 minutes a nurse a day, 16,200 hours a year, the time of 7.8 full-time nurses. PRISM timestamps can measure the real number.</li><li>Possible bonus, not measured: one complete return note may cut repeat rounds with providers.</li></ul></div>
+      <div><h2>Proven, and what is estimated</h2><ul><li>Proven: about 30 reviewers handled 97,136 reviews in 2025, about 390 a working day, with a 2.7-day average against a 5-day goal (Utah 2026 PA training).</li><li>Proven: federal rule CMS-0057-F sets 7-day standard and 72-hour expedited decision deadlines.</li><li>Proven on synthetic files: 20 of 20 outcomes right after one rulebook fix (19 of 20 on the first run).</li><li>Estimated: minutes a nurse spends on the paperwork check. At 10 minutes, that is about 2 hours 10 minutes a nurse a day, 16,200 hours a year, the time of 7.8 full-time nurses. PRISM timestamps can measure the real number.</li><li>Possible bonus, not measured: one complete return note may cut repeat rounds with providers.</li></ul></div>
     </div>
     <div class="two">
       <div><h2>Try it</h2><a class="cta" href="/acentra/demo/" target="_blank" rel="noopener">Open the live demo →</a><br><a class="cta" style="background:none;color:var(--paper);border:1px solid currentColor;margin-top:12px" href="/acentra/">← Back to the main page</a><p style="color:var(--mut);font-size:14px;margin:12px 0 0">Next step: run it on a few hundred past requests and compare its calls with the nurses' decisions.</p></div>
@@ -320,12 +321,12 @@ const lanes=Object.keys(laneX).map(k=>{const l=new THREE.Mesh(new THREE.PlaneGeo
 /* ---------- scenes ---------- */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const S=[
- {k:0,h:'97,136 requests. 30 reviewers.',s:'One year of Utah Medicaid prior authorization reviews. '+(TOUCH?'Tap':'Click')+' anywhere to follow one request into the queue.',pos:V(0,42,105),look:V(0,8,-40)},
- {k:1,h:'One hospice request. Five documents.',s:'The nurse opens each one and checks it against Utah\'s 16 written rules for hospice before making the clinical call. On the election statement, the signature line is blank.',pos:V(0,9,22),look:V(0,4.6,6),dur:6,inst:1},
+ {k:0,h:'Utah Medicaid prior authorization.',s:'About 30 reviewers, mostly nurses, check every request before it is approved. '+(TOUCH?'Tap':'Click')+' anywhere to follow one request into the queue.',pos:V(0,42,105),look:V(0,8,-40)},
+ {k:1,h:'One hospice request. Five documents.',s:'Before making the clinical call, the nurse opens each document and checks it against Utah\'s 16 written rules for hospice. That paperwork check takes about 10 minutes (estimate). In this request, the signature line on the election statement is blank.',pos:V(0,9,22),look:V(0,4.6,6),dur:6,inst:1},
  {k:9,h:'Now do that 97,136 times a year.',s:'The same page-by-page check, on every request, by a team of about thirty, against a 5-day goal and new federal deadlines.',pos:V(30,26,70),look:V(0,10,-50),card:'c-load',up:1},
- {k:4,h:'Now a pre-check does it first.',s:'The moment a request lands in the queue, the assistant reads all five documents against the 16 rules. Three gaps, each with its rule and the exact line. The return note is already written. The nurse opens a file that is already checked.',pos:V(9,12,26),look:V(0,6,-2),dur:5,inst:3,card:'c-ai',up:1},
+ {k:4,h:'Now an AI pre-check reads it first.',s:'When the request lands in the queue, the assistant checks all five documents against the same 16 rules in seconds. It finds three gaps, each with its rule and the exact line, and writes the return note. The nurse opens a file that is already checked.',pos:V(9,12,26),look:V(0,6,-2),dur:5,inst:3,card:'c-ai',up:1},
  {k:5,h:'Every nurse gets hours back, every day.',s:'Drag the slider. Each column that lights up is one nurse\'s full year of time moved from paperwork to clinical review.',pos:V(-18,40,70),look:V(-14,14,-44),card:'c-calc',up:1},
- {k:6,h:'Tested blind on 20 requests.',s:'Pass lines were set first. Home health, hospice, autism therapy and dental, built on Utah\'s published manuals.',pos:V(0,30,40),look:V(0,2,-18),dur:7,card:'c-proof',up:1},
+ {k:6,h:'Tested on 20 requests.',s:'20 synthetic requests across home health, hospice, autism therapy and dental, checked against Utah\'s published manuals. The pass lines were set before the run.',pos:V(0,30,40),look:V(0,2,-18),dur:7,card:'c-proof',up:1},
  {k:7,h:'It suggests. The nurse decides.',s:'Nothing moves until a reviewer acts. Try it.',pos:V(COL0.x+10,14,COL0.z+26),look:V(COL0.x,9,COL0.z),card:'c-dec',up:1,wait:1},
  {k:8,h:'',s:'',pos:V(0,90,180),look:V(0,0,-30),wall:1}
 ];
@@ -350,7 +351,7 @@ function go(i){
 function next(){if(S[cur].wait&&!decided)return;if(cur<S.length-1)go(cur+1)}
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.card,#wall')&&(e.key===' '||e.target.tagName==='INPUT'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
 canvas.addEventListener('click',next);
-$('copy').addEventListener('click',e=>{if(!e.target.closest('#dots'))next()});if(TOUCH){addEventListener('click',e=>{if(e.target.closest('#copy,.card,#wall,#dots,a,button,input,label,.rid,#back'))return;next()})}
+$('copy').addEventListener('click',e=>{if(!e.target.closest('#dots'))next()});
 $('again').addEventListener('click',()=>{cam.position.set(0,140,320);go(0)});
 
 /* calculator */
