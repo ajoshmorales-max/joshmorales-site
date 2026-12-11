@@ -159,6 +159,7 @@ h1,h2.serif,.serif.wtitle{text-shadow:-.018em .006em 0 rgba(47,75,219,.42),.014e
 @keyframes grainLive{0.0%{transform:translate3d(0px,0px,0);opacity:0.44}12.5%{transform:translate3d(-37px,81px,0);opacity:0.49}25.0%{transform:translate3d(53px,-24px,0);opacity:0.42}37.5%{transform:translate3d(-91px,-57px,0);opacity:0.50}50.0%{transform:translate3d(29px,67px,0);opacity:0.45}62.5%{transform:translate3d(-63px,12px,0);opacity:0.48}75.0%{transform:translate3d(88px,-71px,0);opacity:0.41}87.5%{transform:translate3d(-14px,-96px,0);opacity:0.49}}
 body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;background-image:url(/assets/grain-d.png);background-size:200px 200px;animation:grainLive .667s steps(1,end) infinite}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
+.arr{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;overflow:visible}
 </style>
 <script>document.documentElement.classList.add("hold");setTimeout(function(){document.documentElement.classList.remove("hold")},3000)</script>
 
@@ -395,7 +396,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
 <section class="cta g">
   <h2>See it working.</h2>
   <p><a href="/acentra/demo/">Open the live demo</a> · <a href="/acentra/story/">Open the walkthrough</a> · <a href="/acentra/">Back to the Acentra page</a></p>
-  <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a <b style="font-weight:inherit;white-space:nowrap">30-minute</b> call <span>↗</span></a>
+  <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a <b style="font-weight:inherit;white-space:nowrap">30-minute</b> call <span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></a>
 </section>
 <footer class="g"><span>Josh Morales · joshmorales.ai</span><span>Pembroke Pines, Florida</span></footer>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
