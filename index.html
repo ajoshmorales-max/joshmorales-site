@@ -153,8 +153,9 @@ nav{animation:navIn .6s ease-out 1.5s backwards}
 @keyframes grainJump{0%{background-position:0 0;opacity:0.26}20%{background-position:-37px 81px;opacity:0.29}40%{background-position:53px -24px;opacity:0.24}60%{background-position:-91px -57px;opacity:0.28}80%{background-position:29px 67px;opacity:0.25}}
 body::after{animation:grainJump .6s steps(1,end) infinite}
 html[data-b="0"] .hs .tape{filter:url(#boil0)}html[data-b="1"] .hs .tape{filter:url(#boil1)}html[data-b="2"] .hs .tape{filter:url(#boil2)}html[data-b="3"] .hs .tape{filter:url(#boil3)}
-.scrap{animation-timing-function:steps(5,start)}.tear{animation-timing-function:steps(5,start)}
-.hero h1,.intro,nav{animation-timing-function:steps(4,start)}.tape{animation-timing-function:steps(3,start)}
+.scrap{animation-timing-function:steps(12,start);animation-timing-function:linear(0.334 0.00%, 0.334 8.33%, 0.605 8.33%, 0.605 16.67%, 0.767 16.67%, 0.767 25.00%, 0.858 25.00%, 0.858 33.33%, 0.912 33.33%, 0.912 41.67%, 0.946 41.67%, 0.946 50.00%, 0.968 50.00%, 0.968 58.33%, 0.982 58.33%, 0.982 66.67%, 0.991 66.67%, 0.991 75.00%, 0.996 75.00%, 0.996 83.33%, 0.999 83.33%, 0.999 91.67%, 1.000 91.67%, 1.000 100.00%)}
+.tear{animation-timing-function:steps(11,start);animation-timing-function:linear(0.380 0.00%, 0.380 9.09%, 0.681 9.09%, 0.681 18.18%, 0.883 18.18%, 0.883 27.27%, 0.990 27.27%, 0.990 36.36%, 1.033 36.36%, 1.033 45.45%, 1.041 45.45%, 1.041 54.55%, 1.033 54.55%, 1.033 63.64%, 1.021 63.64%, 1.021 72.73%, 1.010 72.73%, 1.010 81.82%, 1.003 81.82%, 1.003 90.91%, 1.000 90.91%, 1.000 100.00%)}
+.tape{animation-timing-function:steps(4,start)}
 .card{transition:transform .3s steps(3,start)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}.hs .tape{filter:none!important}}
 </style>
