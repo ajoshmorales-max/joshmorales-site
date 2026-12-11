@@ -166,11 +166,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* stop motion */
-@keyframes grainJump{0%{background-position:0 0;opacity:0.22}20%{background-position:-37px 81px;opacity:0.25}40%{background-position:53px -24px;opacity:0.20}60%{background-position:-91px -57px;opacity:0.24}80%{background-position:29px 67px;opacity:0.21}}
-body::after{animation:grainJump .6s steps(1,end) infinite}
-html[data-b="0"] .tape2{filter:url(#boil0)}html[data-b="1"] .tape2{filter:url(#boil1)}html[data-b="2"] .tape2{filter:url(#boil2)}html[data-b="3"] .tape2{filter:url(#boil3)}
-.sc-a,.sc-b,.sc-c{animation-timing-function:steps(12,start);animation-timing-function:linear(0.334 0.00%, 0.334 8.33%, 0.605 8.33%, 0.605 16.67%, 0.767 16.67%, 0.767 25.00%, 0.858 25.00%, 0.858 33.33%, 0.912 33.33%, 0.912 41.67%, 0.946 41.67%, 0.946 50.00%, 0.968 50.00%, 0.968 58.33%, 0.982 58.33%, 0.982 66.67%, 0.991 66.67%, 0.991 75.00%, 0.996 75.00%, 0.996 83.33%, 0.999 83.33%, 0.999 91.67%, 1.000 91.67%, 1.000 100.00%)}
-.tear2{animation-timing-function:steps(11,start);animation-timing-function:linear(0.380 0.00%, 0.380 9.09%, 0.681 9.09%, 0.681 18.18%, 0.883 18.18%, 0.883 27.27%, 0.990 27.27%, 0.990 36.36%, 1.033 36.36%, 1.033 45.45%, 1.041 45.45%, 1.041 54.55%, 1.033 54.55%, 1.033 63.64%, 1.021 63.64%, 1.021 72.73%, 1.010 72.73%, 1.010 81.82%, 1.003 81.82%, 1.003 90.91%, 1.000 90.91%, 1.000 100.00%)}
-.pscrap2 .tape2{animation-timing-function:steps(4,start)}
-.rv{transition:opacity .45s steps(4,start),transform .5s steps(5,start)}
+@keyframes grainJump{0%{background-position:0 0;opacity:.22}20%{background-position:-37px 81px;opacity:.25}40%{background-position:53px -24px;opacity:.20}60%{background-position:-91px -57px;opacity:.24}80%{background-position:29px 67px;opacity:.21}}
+body::after{animation:grainJump .625s steps(1,end) infinite}
+html[data-b="0"] .tape2{filter:url(#boil0)}html[data-b="1"] .tape2{filter:url(#boil1)}html[data-b="2"] .tape2{filter:url(#boil2)}
 @media (prefers-reduced-motion: reduce){body::after{animation:none}.tape2{filter:none!important}}
