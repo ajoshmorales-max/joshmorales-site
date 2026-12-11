@@ -149,6 +149,10 @@ body::after{animation:grainJump .625s steps(1,end) infinite}
 html[data-b="0"] .boil{filter:url(#boil0)}html[data-b="1"] .boil{filter:url(#boil1)}html[data-b="2"] .boil{filter:url(#boil2)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}.boil{filter:none!important}}
 html.hold body *,html.hold body::after{animation-play-state:paused!important}
+/* grain motion: livelier noise grain, no dust */
+@keyframes grainLive{0.0%{background-position:0 0;opacity:0.28}12.5%{background-position:-37px 81px;opacity:0.32}25.0%{background-position:53px -24px;opacity:0.27}37.5%{background-position:-91px -57px;opacity:0.33}50.0%{background-position:29px 67px;opacity:0.29}62.5%{background-position:-63px 12px;opacity:0.31}75.0%{background-position:88px -71px;opacity:0.26}87.5%{background-position:-14px -96px;opacity:0.32}}
+body::after{animation:grainLive .667s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
 </style>
 <script>document.documentElement.classList.add("hold");setTimeout(function(){document.documentElement.classList.remove("hold")},3000)</script>
 
