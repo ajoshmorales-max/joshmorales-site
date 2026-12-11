@@ -89,7 +89,7 @@ input[type=range]{width:100%;accent-color:var(--tl);height:30px;cursor:pointer}
 .cta{display:inline-flex;gap:10px;align-items:center;background:var(--paper);color:var(--ink);font:800 20px var(--display);padding:16px 22px;border-radius:10px;text-decoration:none;width:max-content}
 #by{font-family:var(--mono);font-size:12px;color:var(--mut)}
 button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
-@media (max-width:760px){.card{top:auto;bottom:12px;right:50%;transform:translateX(50%);max-height:52vh;overflow:auto}.card.hide{transform:translateX(50%) translateY(12px)}#copy.up{margin-bottom:54vh}.cells i{width:4px}.big b{font-size:24px}}
+@media (max-width:760px){.card{top:auto;bottom:10px;right:50%;transform:translateX(50%);max-height:46vh;overflow:auto;padding:16px 18px}.card.hide{transform:translateX(50%) translateY(12px)}#copy.up{margin-bottom:calc(46vh + 4px);background:rgba(7,13,26,.72);padding:12px 14px;border-radius:10px;margin-left:-6px;margin-right:-6px}#top:has(#inst:not(.hide)) #brand{display:none}#brand{max-width:70vw;font-size:11px}#inst{align-items:stretch;width:100%}.strip{justify-content:space-between}.strip span{white-space:nowrap}.strip .cells{flex:1;min-width:0;overflow:hidden}#head{font-size:clamp(25px,7.4vw,34px);margin-bottom:8px}#sub{font-size:14.5px;line-height:1.5}#foot{margin-top:12px}#copy.up #foot{margin-top:8px}.cells i{width:4px}.big b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.fade,.card,#wall{transition:none}}
 </style>
 </head>
@@ -147,7 +147,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 <div class="card hide" id="c-dec">
   <h3>Reviewer decision · PA26120204</h3>
   <div class="out">Suggested: return to provider <span>3 findings</span></div>
-  <p style="margin:0;font-size:14.5px;line-height:1.5;color:#dfe6f0">The request waits at the reviewer until a nurse acts. Whatever she picks is logged, with whether it matched the suggestion.</p>
+  <p style="margin:0;font-size:14.5px;line-height:1.5;color:#dfe6f0">The request waits at the reviewer until a nurse acts. Whatever the nurse picks is logged, with whether it matched the suggestion.</p>
   <div class="row"><button class="btn" id="dSend">Send return note</button><button class="btn alt" id="dOver">Override: clinical review</button></div>
   <div class="note" id="dRes" style="display:none"></div>
 </div>
@@ -174,7 +174,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 </div>
 
 <script src="three.min.js"></script>
-<script>
+<script>var TOUCH=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window&&matchMedia('(max-width:900px)').matches);</script><script>
 (function(){
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -320,8 +320,8 @@ const lanes=Object.keys(laneX).map(k=>{const l=new THREE.Mesh(new THREE.PlaneGeo
 /* ---------- scenes ---------- */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const S=[
- {k:0,h:'97,136 requests. 30 reviewers.',s:'One year of Utah Medicaid prior authorization reviews. Click anywhere to follow one request into the queue.',pos:V(0,42,105),look:V(0,8,-40)},
- {k:1,h:'One hospice request. Five documents.',s:'The nurse opens each one and checks it against Utah\'s 16 written rules for hospice before she can make the clinical call. On the election statement, the signature line is blank.',pos:V(0,9,22),look:V(0,4.6,6),dur:6,inst:1},
+ {k:0,h:'97,136 requests. 30 reviewers.',s:'One year of Utah Medicaid prior authorization reviews. '+(TOUCH?'Tap':'Click')+' anywhere to follow one request into the queue.',pos:V(0,42,105),look:V(0,8,-40)},
+ {k:1,h:'One hospice request. Five documents.',s:'The nurse opens each one and checks it against Utah\'s 16 written rules for hospice before making the clinical call. On the election statement, the signature line is blank.',pos:V(0,9,22),look:V(0,4.6,6),dur:6,inst:1},
  {k:9,h:'Now do that 97,136 times a year.',s:'The same page-by-page check, on every request, by a team of about thirty, against a 5-day goal and new federal deadlines.',pos:V(30,26,70),look:V(0,10,-50),card:'c-load',up:1},
  {k:4,h:'Now a pre-check does it first.',s:'The moment a request lands in the queue, the assistant reads all five documents against the 16 rules. Three gaps, each with its rule and the exact line. The return note is already written. The nurse opens a file that is already checked.',pos:V(9,12,26),look:V(0,6,-2),dur:5,inst:3,card:'c-ai',up:1},
  {k:5,h:'Every nurse gets hours back, every day.',s:'Drag the slider. Each column that lights up is one nurse\'s full year of time moved from paperwork to clinical review.',pos:V(-18,40,70),look:V(-14,14,-44),card:'c-calc',up:1},
@@ -342,7 +342,7 @@ function go(i){
   $('copy').classList.toggle('up',!!sc.up);
   $('wall').classList.toggle('hide',!sc.wall);$('ui').style.opacity=sc.wall?0:1;
   $('inst').classList.toggle('hide',!sc.inst);$('s2').style.display='none';$('s3').style.display=sc.inst===3?'flex':'none';
-  $('hint').textContent=sc.wait?'Make the decision on the right':(i===S.length-2?'Click for the summary':'Click or press →');
+  $('hint').textContent=sc.wait?(TOUCH?'Make the decision below':'Make the decision on the right'):(i===S.length-2?(TOUCH?'Tap for the summary':'Click for the summary'):(TOUCH?'Tap to continue →':'Click or press →'));
   if(sc.k===7){decided=false;$('dRes').style.display='none'}
   if(sc.k<2)$('da').textContent='0:00';
   if(RM){cam.position.copy(sc.pos);look.copy(sc.look)}
@@ -350,7 +350,7 @@ function go(i){
 function next(){if(S[cur].wait&&!decided)return;if(cur<S.length-1)go(cur+1)}
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.card,#wall')&&(e.key===' '||e.target.tagName==='INPUT'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
 canvas.addEventListener('click',next);
-$('copy').addEventListener('click',e=>{if(!e.target.closest('#dots'))next()});
+$('copy').addEventListener('click',e=>{if(!e.target.closest('#dots'))next()});if(TOUCH){addEventListener('click',e=>{if(e.target.closest('#copy,.card,#wall,#dots,a,button,input,label,.rid,#back'))return;next()})}
 $('again').addEventListener('click',()=>{cam.position.set(0,140,320);go(0)});
 
 /* calculator */
@@ -362,7 +362,7 @@ $('mins').addEventListener('input',calc);calc();
 /* decision */
 let decT=0,decKind='';
 function decide(kind){decided=true;decKind=kind;decT=performance.now();const r=$('dRes');r.style.display='block';
-  r.textContent=kind==='send'?'Logged: returned to provider, matched the AI suggestion. Note sent with all three items. Click to continue.':'Logged: sent to clinical review, overrode the AI suggestion. The reviewer\'s call stands. Click to continue.';$('hint').textContent='Click or press →'}
+  r.textContent=kind==='send'?'Logged: returned to provider, matched the AI suggestion. Note sent with all three items. '+(TOUCH?'Tap':'Click')+' to continue.':'Logged: sent to clinical review, overrode the AI suggestion. The reviewer\'s call stands. '+(TOUCH?'Tap':'Click')+' to continue.';$('hint').textContent=TOUCH?'Tap to continue →':'Click or press →'}
 $('dSend').addEventListener('click',()=>decide('send'));$('dOver').addEventListener('click',()=>decide('over'));
 
 /* ---------- frame ---------- */
