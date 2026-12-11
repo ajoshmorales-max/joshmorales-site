@@ -20,6 +20,7 @@ a{color:inherit}
 .serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:12px;font-size:14px}
 nav a{text-decoration:none}
+nav .me{display:inline-flex;align-items:center;transition:padding .45s cubic-bezier(.2,1.2,.35,1),background-color .3s}nav .me .pop{order:-1;flex:none;width:0;height:32px;margin:-4px 0;border-radius:50%;object-fit:cover;opacity:0;transform:scale(.3) rotate(-20deg);transition:width .45s cubic-bezier(.2,1.2,.35,1),margin .45s cubic-bezier(.2,1.2,.35,1),opacity .2s,transform .45s cubic-bezier(.2,1.3,.35,1);filter:saturate(.88) sepia(.08) contrast(1.03)}@media(hover:hover){nav .me:hover,nav .me:focus-visible{padding-left:5px;background-color:rgba(36,42,62,.95)}nav .me:hover .pop,nav .me:focus-visible .pop{width:32px;margin:-4px 10px -4px 0;opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){nav .me,nav .me .pop{transition:none}}
 nav .me{font-family:Newsreader,serif;font-size:19px;margin-right:auto;background:rgba(14,18,32,.9);color:var(--cream);border-radius:99px;padding:3px 14px;}
 nav .pill{background:rgba(14,18,32,.9);color:var(--cream);border:1px solid rgba(244,238,226,.14);border-radius:99px;padding:6px 14px;}
 nav .pill.call{background:var(--org);border-color:rgba(244,238,226,.55)}
@@ -101,7 +102,8 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 .cvmsg .lab{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5A5348}
 .cvmsg .note{font-family:Newsreader,serif;font-size:clamp(17px,min(1.75vw,3.4svh),25px);line-height:1.36;margin:clamp(4px,1svh,10px) 0 0;color:var(--ink)}
 .cvmsg mark{background:linear-gradient(transparent 14%,rgba(230,181,44,.8) 14% 90%,transparent 90%);color:inherit;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.cvmsg .sig{font-family:Newsreader,serif;font-style:italic;font-size:clamp(24px,min(2.6vw,5svh),38px);line-height:1;margin:clamp(8px,1.6svh,16px) 0 0;color:var(--org);transform:rotate(-3deg);transform-origin:left}
+.cvmsg .sigrow{display:flex;align-items:center;gap:clamp(10px,1.2vw,14px);margin-top:clamp(8px,1.6svh,16px)}.sigrow .sig{margin:0}.mug{width:clamp(40px,min(4vw,7svh),58px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #FBF7EE;box-shadow:0 2px 6px rgba(14,18,32,.28);transform:rotate(-4deg);filter:saturate(.88) contrast(1.03) sepia(.08)}
+.sig{font-family:Newsreader,serif;font-style:italic;font-size:clamp(24px,min(2.6vw,5svh),38px);line-height:1;margin:clamp(8px,1.6svh,16px) 0 0;color:var(--org);transform:rotate(-3deg);transform-origin:left}
 @media(max-width:900px){.cvmsg .note{font-size:clamp(16px,min(4.5vw,3svh),22px)}}
 .cvf .to dd{display:flex;align-items:center;gap:.55em}
 .aclogo{height:clamp(22px,2.1vw,28px);width:auto;display:block;mix-blend-mode:multiply;transform:rotate(-.6deg) translateY(-1px)}
@@ -243,7 +245,7 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>
-<nav class="g"><a class="me" href="/">Josh Morales</a><a class="pill hide" href="/portfolio/">Work</a><a class="pill hide" href="/blog/">Writing</a><a class="pill call" href="https://cal.com/joshmorales-ai">Book a call</a></nav>
+<nav class="g"><a class="me" href="/">Josh Morales<img class="pop" src="/assets/josh.jpg" width="200" height="200" alt="" aria-hidden="true"></a><a class="pill hide" href="/portfolio/">Work</a><a class="pill hide" href="/blog/">Writing</a><a class="pill call" href="https://cal.com/joshmorales-ai">Book a call</a></nav>
 
 <header class="hero" id="hero">
   <div class="hs g">
@@ -412,7 +414,7 @@ const sheet=kind=>{const w=620,h=800,c=document.createElement('canvas');c.width=
     bars(640,760,20)}
   return c.toDataURL('image/jpeg',.9)};
 const shs=[...document.querySelectorAll('.pile .sh')];
-shs.forEach(e=>{e.style.backgroundImage=`url(${sheet(e.dataset.t)})`;e.style.transform=`translate(${e.dataset.x||0}%,${e.dataset.y||0}%) rotate(${e.dataset.r}deg)`});
+shs.forEach(e=>{if(e.dataset.t)e.style.backgroundImage=`url(${sheet(e.dataset.t)})`;e.style.transform=`translate(${e.dataset.x||0}%,${e.dataset.y||0}%) rotate(${e.dataset.r}deg)`});
 const hero=document.getElementById('hero'),htxt=document.querySelector('.htxt');if(htxt.classList.contains('cover'))htxt.style.backgroundImage=`url(${sheet('cover')})`;
 const J=new Map();const jit=e=>J.get(e)||[0,0,0];
 const heroFrame=()=>{if(scrollY>innerHeight*2)return;const hp=prog(hero),e2=ease(hp);
