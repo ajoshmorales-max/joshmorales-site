@@ -27,13 +27,28 @@
   .flow li.opt { background: #FBEFD9; }
   @media (max-width: 760px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .say { font-family: var(--display); font-style: italic; font-size: 1.15rem; line-height: 1.5; }
+
+  .hero-n{position:relative}
+  .clipn{position:relative;width:auto;background:#ECE4D2;color:#1A1A22;padding:1.05rem 1.15rem 1rem;transform:rotate(3deg);box-shadow:0 12px 26px rgba(14,18,32,.22),0 1px 2px rgba(14,18,32,.2);
+    clip-path:polygon(0 2%,6% 0,13% 1.5%,21% .3%,30% 1.8%,39% .4%,48% 1.6%,57% .2%,66% 1.4%,75% .3%,84% 1.7%,92% .2%,100% 1.2%,99% 30%,100% 62%,98.8% 99%,90% 97.8%,81% 99.6%,72% 98%,63% 99.5%,54% 98.2%,45% 99.7%,36% 98%,27% 99.4%,18% 98.1%,9% 99.6%,0 98.4%,1% 60%,0 28%);
+    background-image:radial-gradient(rgba(90,70,40,.10) 1px,transparent 1.2px);background-size:5px 5px}
+  .clipn .tp{position:absolute;top:-6px;left:50%;width:86px;height:22px;margin-left:-43px;background:rgba(236,226,200,.8);transform:rotate(-5deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .clipn p.dl{column-count:auto;columns:auto;column-rule:none;display:flex;justify-content:space-between;font-family:var(--text);font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5A5348;border-bottom:1px solid #1A1A22;padding-bottom:.35rem;margin:0 0 .55rem}
+  .clipn h4{font-family:var(--display);font-weight:500;font-size:1.32rem;line-height:1.12;letter-spacing:-.01em;margin:0 0 .5rem}
+  .clipn p{font-family:var(--display);font-size:.9rem;line-height:1.4;margin:0;color:#2B2721;column-count:2;column-gap:.9rem;column-rule:1px solid rgba(26,26,34,.25);hyphens:auto}
+  .clipn .src{display:block;margin-top:.6rem;font-family:var(--text);font-size:.68rem;color:#7C7568}
+  .clipn .src a{color:inherit}
+  @media(min-width:901px){.hero-n{display:grid;grid-template-columns:minmax(0,1fr) min(300px,28vw);column-gap:clamp(2rem,6vw,6rem);align-items:start}
+    .hero-n>*{grid-column:1}.hero-n>.clipn{grid-column:2;grid-row:1 / span 4;margin-top:.6rem;align-self:start}.hero-n>.spec{grid-column:1 / -1}}
+  @media(max-width:900px){.clipn{max-width:340px;margin:2.2rem 0 .4rem auto;transform:rotate(2deg)}}
 </style>
 <div class="wrap">
-  <section style="padding-top:3.5rem">
+  <section class="hero-n" style="padding-top:3.5rem">
     <p class="small"><a href="/portfolio/">Work</a></p>
     <h1 style="margin-top:0.5rem">Nib</h1>
     <p class="lede" style="margin-top:1.5rem">Most people know what they want from an AI. They do not know how to write it as a prompt. With Nib you say it out loud, and Nib writes the prompt.</p>
     <div class="actions" style="margin-top:1.75rem"><a class="btn" href="/nib/">Open Nib</a></div>
+    <aside class="clipn" aria-label="News clipping"><i class="tp" aria-hidden="true"></i><p class="dl"><span>Tech</span><span>Nov. 17, 2026</span></p><h4>Microsoft adds prompt coaching to Copilot</h4><p>Copilot's Learning Agent now walks people through writing a prompt, using a task from their own work, and gives feedback until the prompt is good.</p><span class="src">Via <a href="https://windowsforum.com/news/microsoft-365-copilot-learning-agent-adds-ai-upskilling-and-prompt-coaching.452913/">WindowsForum</a></span></aside>
     <dl class="spec">
       <div><dt>What this is</dt><dd>A web app I designed, built, and run</dd></div>
       <div><dt>Input</dt><dd>Voice or typed text</dd></div>
