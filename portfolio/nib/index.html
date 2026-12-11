@@ -118,7 +118,7 @@ Before you start, ask me for the on-call number, the callback time, and how you 
       <h2>How the parts connect</h2>
       <div>
         <figure class="exhibit">
-          <svg viewBox="0 0 520 250" role="img" aria-label="The browser sends audio and text to a Cloudflare Worker. The Worker calls Whisper for speech to text, Llama for transcript cleanup, and Claude to write the prompt.">
+          <svg class="dg-wide" viewBox="0 0 520 250" role="img" aria-label="The browser sends audio and text to a Cloudflare Worker. The Worker calls Whisper for speech to text, Llama for transcript cleanup, and Claude to write the prompt.">
             <g font-size="14" fill="#0E1220">
               <rect x="1" y="95" width="120" height="60" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="61" y="122" text-anchor="middle" font-weight="600">Browser</text><text x="61" y="141" text-anchor="middle" font-size="12" fill="#4A443B">one HTML page</text>
               <rect x="190" y="95" width="130" height="60" rx="5" fill="#0E1220"/><text x="255" y="122" text-anchor="middle" font-weight="600" fill="#fff">Worker</text><text x="255" y="141" text-anchor="middle" font-size="12" fill="#CFC6B5">keys, daily limit</text>
@@ -130,6 +130,7 @@ Before you start, ask me for the on-call number, the callback time, and how you 
               <path d="M121 125 H190"/><path d="M320 115 C355 115 355 35 389 35"/><path d="M320 125 H389"/><path d="M320 135 C355 135 355 215 389 215"/>
             </g>
           </svg>
+          <svg class="dg-tall" viewBox="0 0 300 350" role="img" aria-label="The browser sends audio and text to a Cloudflare Worker. The Worker calls Whisper for speech to text, Llama for transcript cleanup, and Claude to write the prompt."><g font-size="14" fill="#0E1220"><rect x="40" y="1" width="220" height="52" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="150" y="24" text-anchor="middle" font-weight="600" fill="#0E1220">Browser</text><text x="150" y="42" text-anchor="middle" font-size="12" fill="#4A443B">one HTML page</text><rect x="40" y="85" width="220" height="52" rx="5" fill="#0E1220"/><text x="150" y="108" text-anchor="middle" font-weight="600" fill="#fff">Worker</text><text x="150" y="126" text-anchor="middle" font-size="12" fill="#CFC6B5">keys, daily limit</text><rect x="56" y="169" width="243" height="52" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="177.5" y="192" text-anchor="middle" font-weight="600" fill="#0E1220">Whisper</text><text x="177.5" y="210" text-anchor="middle" font-size="12" fill="#4A443B">speech to text</text><rect x="56" y="233" width="243" height="52" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="177.5" y="256" text-anchor="middle" font-weight="600" fill="#0E1220">Llama</text><text x="177.5" y="274" text-anchor="middle" font-size="12" fill="#4A443B">transcript cleanup</text><rect x="56" y="297" width="243" height="52" rx="5" fill="#EFE8DA" stroke="#D6CDBB"/><text x="177.5" y="320" text-anchor="middle" font-weight="600" fill="#0E1220">Claude</text><text x="177.5" y="338" text-anchor="middle" font-size="12" fill="#4A443B">writes the prompt</text></g><g stroke="#7C7568" stroke-width="1.5" fill="none"><path d="M150 53 V85"/><path d="M150 137 V153 H28 V323"/><path d="M28 195 H56"/><path d="M28 259 H56"/><path d="M28 323 H56"/></g></svg>
         </figure>
       </div>
     </div>
