@@ -20,8 +20,8 @@ a{color:inherit}
 .serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:12px;font-size:14px}
 nav a{text-decoration:none}
-nav .me{font-family:Newsreader,serif;font-size:19px;margin-right:auto;background:rgba(14,18,32,.72);color:var(--cream);border-radius:99px;padding:3px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-nav .pill{background:rgba(14,18,32,.72);color:var(--cream);border:1px solid rgba(244,238,226,.14);border-radius:99px;padding:6px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav .me{font-family:Newsreader,serif;font-size:19px;margin-right:auto;background:rgba(14,18,32,.9);color:var(--cream);border-radius:99px;padding:3px 14px;}
+nav .pill{background:rgba(14,18,32,.9);color:var(--cream);border:1px solid rgba(244,238,226,.14);border-radius:99px;padding:6px 14px;}
 nav .pill.call{background:var(--cream);color:var(--ink)}
 .hero{position:relative;height:170vh}
 .hs{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1A2033,var(--ink) 70%)}
@@ -121,7 +121,7 @@ nav .pill.call{background:var(--cream);color:var(--ink)}
 .ctain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
 .cta h2{font-family:Inter,sans-serif;font-size:clamp(24px,2.4vw,32px);font-weight:600;margin:0}
 .cta p{margin:0 0 14px;font-size:17px}
-.huge{display:block;text-decoration:none;font-size:clamp(56px,10vw,170px);margin-top:clamp(28px,4vw,56px)}
+.huge{display:block;text-decoration:none;font-size:clamp(56px,10vw,170px);margin-top:clamp(28px,4vw,56px)}@media(max-width:600px){.huge{font-size:14vw}}
 .huge span{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .huge:hover span{transform:translate(.12em,-.12em)}
 .mail{font-size:17px;margin-top:18px}
@@ -152,14 +152,14 @@ nav{animation:navIn .6s ease-out 1.5s backwards}
 /* stop motion */
 @keyframes grainJump{0%{background-position:0 0;opacity:0.26}20%{background-position:-37px 81px;opacity:0.29}40%{background-position:53px -24px;opacity:0.24}60%{background-position:-91px -57px;opacity:0.28}80%{background-position:29px 67px;opacity:0.25}}
 body::after{animation:grainJump .625s steps(1,end) infinite}
-html[data-b="0"] .hs .tape{filter:url(#boil0)}html[data-b="1"] .hs .tape{filter:url(#boil1)}html[data-b="2"] .hs .tape{filter:url(#boil2)}
+.hs .tape[data-b="0"]{filter:url(#boil0)}.hs .tape[data-b="1"]{filter:url(#boil1)}.hs .tape[data-b="2"]{filter:url(#boil2)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}.hs .tape{filter:none!important}}
 /* retro print: fine halftone screen + slight plate misregistration */
 html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(circle,rgba(244,238,226,.075) .6px,transparent 1.05px) 0 0/3.6px 3.6px;will-change:transform;transform:translateZ(0)}
 h1,h2.serif,.serif.wtitle{text-shadow:-.018em .006em 0 rgba(47,75,219,.42),.014em -.004em 0 rgba(230,181,44,.30)}
 /* grain motion: livelier noise grain, no dust */
 @keyframes grainLive{0.0%{transform:translate3d(0px,0px,0);opacity:0.46}12.5%{transform:translate3d(-37px,81px,0);opacity:0.51}25.0%{transform:translate3d(53px,-24px,0);opacity:0.44}37.5%{transform:translate3d(-91px,-57px,0);opacity:0.52}50.0%{transform:translate3d(29px,67px,0);opacity:0.47}62.5%{transform:translate3d(-63px,12px,0);opacity:0.50}75.0%{transform:translate3d(88px,-71px,0);opacity:0.43}87.5%{transform:translate3d(-14px,-96px,0);opacity:0.51}}
-body::after{inset:-120px;will-change:transform,opacity;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.1' intercept='-.55'/%3E%3CfeFuncG type='linear' slope='2.1' intercept='-.55'/%3E%3CfeFuncB type='linear' slope='2.1' intercept='-.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:200px 200px;animation:grainLive .667s steps(1,end) infinite}
+body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;background-image:url(/assets/grain-d.png);background-size:200px 200px;animation:grainLive .667s steps(1,end) infinite}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
 </style>
 </head>
@@ -242,7 +242,7 @@ body::after{inset:-120px;will-change:transform,opacity;background-image:url("dat
       <p>The first call is 30 minutes and free. You leave with a short list of where AI fits in your business and where it does not.</p>
     </div>
   </div>
-  <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a 30-minute call <span>↗</span></a>
+  <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a <b style="font-weight:inherit;white-space:nowrap">30-minute</b> call <span>↗</span></a>
   <p class="mail">Or email me: <a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></p>
 </section>
 
@@ -256,7 +256,9 @@ let lenis=null,vel=0;
 if(!still&&window.Lenis){lenis=new Lenis({lerp:.085});lenis.on('scroll',e=>{vel=e.velocity||0})}
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const prog=el=>{const r=el.getBoundingClientRect(),run=r.height-innerHeight;return run<=0?0:clamp(-r.top/run,0,1)};
+const GEO=new Map();const geo=el=>{let g=GEO.get(el);if(!g){const r=el.getBoundingClientRect();g=[r.top+scrollY,r.height];GEO.set(el,g)}return g};addEventListener('resize',()=>GEO.clear());new ResizeObserver(()=>GEO.clear()).observe(document.body);setInterval(()=>GEO.clear(),1500);
+const vis=el=>{const g=geo(el);return g[0]-scrollY<innerHeight*1.1&&g[0]+g[1]-scrollY>-innerHeight*.1};
+const prog=el=>{const g=geo(el),run=g[1]-innerHeight;return run<=0?0:clamp((scrollY-g[0])/run,0,1)};const SETS=new WeakMap();const setT=(e,v)=>{if(SETS.get(e)!==v){SETS.set(e,v);e.style.transform=v}};
 
 /* collage textures, painted once */
 const SZ={ledger:[600,800],punch:[740,325],blueprint:[600,450],halftone:[500,500]};
@@ -339,23 +341,23 @@ const fillBars=q=>bars.forEach(b=>{const s0=+b.dataset.s,e0=+b.dataset.e,f=clamp
 /* frame loop */
 const hero=document.getElementById('hero'),tear=document.getElementById('tear');
 const work=document.getElementById('work'),track=document.getElementById('track');
-const SJ=new Map();let TJ=0,lastP=0;
-let FR=0;const POSE=new Map();const pose=(e,a,r)=>{let p=POSE.get(e);if(!p){p=[0,1,2].map(()=>[(Math.random()-.5)*a,(Math.random()-.5)*a,(Math.random()-.5)*r]);POSE.set(e,p)}return p[FR%3]};
-const TP=[.08,-.1,.03];if(!still){setInterval(()=>{FR++;document.documentElement.dataset.b=FR%3;TJ=TP[FR%3];
+const SJ=new Map();let TJ=0,lastP=0,TW1=0,TW2=0,TKW=0,LQ=-1;addEventListener('resize',()=>{TW1=0;TKW=0});
+const BOILS=[...document.querySelectorAll('.hs .tape')];const BOIL=n=>{for(const e of BOILS)e.dataset.b=n};let FR=0;const POSE=new Map();const pose=(e,a,r)=>{let p=POSE.get(e);if(!p){p=[0,1,2].map(()=>[(Math.random()-.5)*a,(Math.random()-.5)*a,(Math.random()-.5)*r]);POSE.set(e,p)}return p[FR%3]};
+const TP=[.08,-.1,.03];if(!still){let SCR=0;addEventListener('scroll',()=>{SCR=performance.now()},{passive:true});setInterval(()=>{if(performance.now()-SCR<220)return;FR++;BOIL(FR%3);TJ=TP[FR%3];
   scraps.forEach(e=>SJ.set(e,pose(e,1.6,.5)))},125)}
 const frame=t=>{if(lenis)lenis.raf(t);
-  const hp=prog(hero);if(scrollY<innerHeight*2){const e2=ease(hp),hq=hp;scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=SJ.get(e)||[0,0,0];e.style.transform=`translate(calc(${v[0]*e2*40}vw + ${j[0]}px),calc(${v[1]*e2*60}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`});tear.style.transform=`rotate(${-1.6+hq*1.6+TJ}deg) scale(${1+hq*.06})`}
-  const sp=1.1+Math.min(12,Math.abs(vel)*.5);m1=(m1-sp)%(t1.scrollWidth/6||1);m2=(m2+sp*.8)%(t2.scrollWidth/6||1);
-  t1.style.transform=`translateX(${m1}px)`;t2.style.transform=`translateX(${m2-(t2.scrollWidth/6)}px)`;
-  if(t-lastP>=83){lastP=t;paintGrid(prog(audit))}
-  if(innerWidth>900){const x=prog(work)*Math.max(0,track.scrollWidth-innerWidth+innerWidth*.05);track.style.transform=`translateX(${-x}px)`}
-  {const r=bgSec.getBoundingClientRect();fillBars(clamp((innerHeight*.9-r.top)/(innerHeight*.55),0,1))}
+  const hp=prog(hero);if(scrollY<innerHeight*2){const e2=ease(hp),hq=hp;scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=SJ.get(e)||[0,0,0];setT(e,`translate(calc(${v[0]*e2*40}vw + ${j[0]}px),calc(${v[1]*e2*60}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`)});setT(tear,`rotate(${-1.6+hq*1.6+TJ}deg) scale(${1+hq*.06})`)}
+  if(TW1===0){TW1=t1.scrollWidth/6||1;TW2=t2.scrollWidth/6||1}if(vis(t1.parentNode)){const sp=1.1+Math.min(12,Math.abs(vel)*.5);m1=(m1-sp)%TW1;m2=(m2+sp*.8)%TW2;
+  t1.style.transform=`translate3d(${m1}px,0,0)`;t2.style.transform=`translate3d(${m2-TW2}px,0,0)`}
+  if(t-lastP>=83&&vis(audit)){lastP=t;paintGrid(prog(audit))}
+  if(innerWidth>900&&vis(work)){if(!TKW)TKW=track.scrollWidth;const x=prog(work)*Math.max(0,TKW-innerWidth+innerWidth*.05);setT(track,`translate3d(${(-x).toFixed(1)}px,0,0)`)}
+  if(vis(bgSec)){const q=clamp((innerHeight*.9-(geo(bgSec)[0]-scrollY))/(innerHeight*.55),0,1);if(q!==LQ){LQ=q;fillBars(q)}}
   vel*=.92;requestAnimationFrame(frame)};
 if(!still)requestAnimationFrame(frame);else{paintGrid(1);fillBars(1);t1.style.transform='none';t2.style.transform='none'}
 
 document.getElementById('cols').innerHTML=[42,58,51,66,73,61,80,88,77,94].map((h,i)=>`<div class="${i>6?'hi':''}" style="height:${h}%;animation-delay:${i*.12}s"></div>`).join('');
 }
 </script>
-<script>/* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".scrap,.tear,.tape,.card",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);new MutationObserver(function(){scan()}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["class"]});})();</script>
+<script>/* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".scrap,.tear,.tape,.card",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);})();</script>
 </body>
 </html>
