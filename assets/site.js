@@ -69,12 +69,14 @@ if(!still&&'IntersectionObserver' in window){
 
 /* 3. smooth scroll + scrap drift */
 const scraps=[...document.querySelectorAll('.pscrap2')];
-const drift=()=>{const y=Math.round(scrollY/28)*28,v=[[-1,-.5],[1,-.4],[.6,.6]];scraps.forEach((s,i)=>{s.style.translate=`${v[i][0]*y*.08}px ${v[i][1]*y*.12}px`})};
+const drift=()=>{const y=scrollY,v=[[-1,-.5],[1,-.4],[.6,.6]];scraps.forEach((s,i)=>{s.style.translate=`${v[i][0]*y*.08}px ${v[i][1]*y*.12}px`})};
 if(!still){
   document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>');
   const t2=document.querySelector('.tear2');
-  setInterval(()=>{document.documentElement.dataset.b=Math.floor(Math.random()*4);scraps.forEach(s=>{s.style.rotate=((Math.random()-.5)*.6).toFixed(2)+'deg'});if(t2)t2.style.rotate=((Math.random()-.5)*.25).toFixed(2)+'deg'},170);
+  let FR=0;const RP=new Map();const rp=(e,a)=>{let p=RP.get(e);if(!p){p=[0,1,2].map(()=>((Math.random()-.5)*a).toFixed(2)+'deg');RP.set(e,p)}return p[FR%3]};
+  setInterval(()=>{FR++;document.documentElement.dataset.b=FR%3;scraps.forEach(s=>{s.style.rotate=rp(s,.6)});if(t2)t2.style.rotate=rp(t2,.25)},125);
   const go=()=>{let lenis=null;if(window.Lenis){lenis=new Lenis({lerp:.09})}const f=t=>{if(lenis)lenis.raf(t);drift();requestAnimationFrame(f)};requestAnimationFrame(f)};
   const sc=document.createElement('script');sc.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';sc.onload=go;sc.onerror=go;document.head.appendChild(sc);
 }
 })();
+/* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".sc-a,.sc-b,.sc-c,.tear2,.tape2,.pscrap2",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);new MutationObserver(function(){scan()}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["class"]});})();
