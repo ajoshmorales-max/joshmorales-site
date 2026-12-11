@@ -154,6 +154,9 @@ nav{animation:navIn .6s ease-out 1.5s backwards}
 body::after{animation:grainJump .625s steps(1,end) infinite}
 html[data-b="0"] .hs .tape{filter:url(#boil0)}html[data-b="1"] .hs .tape{filter:url(#boil1)}html[data-b="2"] .hs .tape{filter:url(#boil2)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}.hs .tape{filter:none!important}}
+/* retro print: fine halftone screen + slight plate misregistration */
+html::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:49;transform:rotate(15deg);background:radial-gradient(circle,rgba(244,238,226,.9) .55px,transparent 1.05px) 0 0/3.6px 3.6px;mix-blend-mode:overlay;opacity:.34}
+h1,h2.serif,.serif.wtitle{text-shadow:-.018em .006em 0 rgba(47,75,219,.42),.014em -.004em 0 rgba(230,181,44,.30)}
 /* grain motion: livelier noise grain, no dust */
 @keyframes grainLive{0.0%{background-position:0 0;opacity:0.46}12.5%{background-position:-37px 81px;opacity:0.51}25.0%{background-position:53px -24px;opacity:0.44}37.5%{background-position:-91px -57px;opacity:0.52}50.0%{background-position:29px 67px;opacity:0.47}62.5%{background-position:-63px 12px;opacity:0.50}75.0%{background-position:88px -71px;opacity:0.43}87.5%{background-position:-14px -96px;opacity:0.51}}
 body::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.1' intercept='-.55'/%3E%3CfeFuncG type='linear' slope='2.1' intercept='-.55'/%3E%3CfeFuncB type='linear' slope='2.1' intercept='-.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:200px 200px;animation:grainLive .667s steps(1,end) infinite}
