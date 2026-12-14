@@ -61,7 +61,7 @@ input[type=range]{width:100%;accent-color:var(--tl);height:30px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--tl);border-color:var(--tl);color:#0E1220}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .big div{border-top:1px solid rgba(167,169,159,.25);padding-top:8px}
-.big b{display:block;font:500 32px var(--display);letter-spacing:-.01em;color:var(--tl);white-space:nowrap}
+.big b{display:block;font:500 26px var(--display);letter-spacing:-.01em;color:var(--tl);white-space:nowrap}
 .big span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block}
 .btn{font:600 15px var(--body);border:0;border-radius:8px;padding:12px 16px;cursor:pointer;background:var(--tl);color:#0E1220;min-height:44px}
 .btn.alt{background:transparent;color:var(--paper);border:1px solid rgba(167,169,159,.45);font-weight:500}
@@ -141,7 +141,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 
 <div class="card hide" id="c-dec">
   <h3>Reviewer decision · Letter IN-55120</h3>
-  <div class="out">Suggested: return to drafter <span>3 findings</span></div>
+  <div class="out">Suggested: return to drafter <span>2 findings</span></div>
   <p style="margin:0;font-size:14.5px;line-height:1.5;color:#dfe6f0">The letter waits until a reviewer acts. Whatever the reviewer picks is logged, with whether it matched the findings.</p>
   <div class="row"><button class="btn" id="dSend">Return to drafter</button><button class="btn alt" id="dOver">Override: approve to mail</button></div>
   <div class="note" id="dRes" style="display:none"></div>
@@ -305,7 +305,7 @@ const gate=new THREE.Group();gate.position.copy(GATE);scene.add(gate);
 const ring=new THREE.Mesh(new THREE.TorusGeometry(9,0.35,16,90),MB(C.tl.clone(),{transparent:true,opacity:0}));gate.add(ring);
 const ring2=new THREE.Mesh(new THREE.TorusGeometry(10.2,0.08,8,90),MB(C.tl.clone(),{transparent:true,opacity:0}));gate.add(ring2);
 const sweeps=[];for(let i=0;i<16;i++){const s=new THREE.Mesh(new THREE.PlaneGeometry(16,0.12),MB(C.tl.clone(),{transparent:true,opacity:0,side:THREE.DoubleSide}));s.position.set(0,-7+i*0.95,0);gate.add(s);sweeps.push(s)}
-const gateLbl=lbl('LETTER CHECK',16,2.2,null,'#8FC7BC',50);gateLbl.position.set(0,18.5,-6);
+const gateLbl=lbl('LETTER CHECK',9,1.25,null,'#8FC7BC',50);gateLbl.position.set(0,18.5,-6);
 
 /* proof slabs and lanes */
 const OUTC=['R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T'];
