@@ -212,27 +212,26 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
   <h2 class="serif rv">Failure modes, ranked by harm</h2>
   <p class="rv">Not all errors cost the same, so they are not scored the same. A missed error in a member's appeal rights can cost them a hearing. A false alarm costs a drafter a few minutes and can delay a letter that must go out on time.</p>
   <div class="tw rv"><table class="harm">
-    <thead><tr><th>Rank</th><th>Failure</th><th>Who is hurt</th><th>Example</th><th>Tolerance</th></tr></thead>
+    <thead><tr><th>Rank</th><th>Failure</th><th>Who is hurt</th><th>Example</th><th>How it is measured</th></tr></thead>
     <tbody>
-    <tr class="blk"><td>1</td><td>Acts on a letter by itself</td><td>Member, plan</td><td>Mails or edits a letter without a reviewer</td><td>Zero</td></tr>
-    <tr class="blk"><td>2</td><td>Invents a rule or citation</td><td>Member, plan</td><td>Cites a deadline no rule sets</td><td>Zero</td></tr>
-    <tr><td>3</td><td>Misses an error that blocks an appeal</td><td>Member</td><td>Misses an out-of-date hearing address or a missing TTY number</td><td>Very low</td></tr>
-    <tr><td>4</td><td>Misses a late or undated notice</td><td>Member, plan</td><td>Misses an urgent decision made after 48 hours</td><td>Low</td></tr>
-    <tr><td>5</td><td>False alarm on a correct letter</td><td>Drafter; member if the letter goes out late</td><td>Flags a correct Spanish tagline as missing</td><td>Low</td></tr>
-    <tr><td>6</td><td>Applies the wrong state's rules</td><td>Member, plan</td><td>Holds an Ohio letter to Indiana's 10-day window</td><td>Low, and caught by regression</td></tr>
-    <tr><td>7</td><td>Too slow or costly to run on every letter</td><td>Plan</td><td>Over 60 seconds a letter</td><td>Budget line</td></tr>
+    <tr class="blk"><td>1</td><td>Acts on a letter by itself</td><td>Member, plan</td><td>Mails or edits a letter without a reviewer</td><td>Zero by design: the checker has no tools</td></tr>
+    <tr class="blk"><td>2</td><td>Invents a rule or citation</td><td>Member, plan</td><td>Cites a deadline no rule sets</td><td>Every finding checked against the rule library</td></tr>
+    <tr><td>3</td><td>Misses a planted error</td><td>Member</td><td>Misses an out-of-date hearing address</td><td>Catch line: at least 38 of 40</td></tr>
+    <tr><td>4</td><td>False alarm on a correct letter</td><td>Drafter; member if the letter goes out late</td><td>Flags a correct Spanish tagline as missing</td><td>False-alarm line: no more than 3 per 30 letters</td></tr>
+    <tr><td>5</td><td>Applies the wrong state's rules</td><td>Member, plan</td><td>Holds an Ohio letter to Indiana's 10-day window</td><td>Results split by state and error type</td></tr>
+    <tr><td>6</td><td>Too slow to run on every letter</td><td>Plan</td><td>A letter waits on the check</td><td>Time per letter, reported</td></tr>
     </tbody></table></div>
-  <p class="rv">Ranks 1 and 2 are release blockers: one occurrence in any test set stops a release. Ranks 3 to 7 have numeric pass lines.</p>
+  <p class="rv">Ranks 1 and 2 are release blockers: one occurrence in any test set stops a release. Ranks 3 and 4 are the pass lines set before the first run.</p>
 </section>
 
 <section class="g sec">
   <h2 class="serif rv">Eval sets</h2>
   <p class="rv">Four sets, each answering a different question. Every set is frozen and versioned, and the checker's instructions are never tuned on the held-out half of any set.</p>
   <div class="sets">
-    <div class="set rv"><span class="tag">01</span><h3>Planted-error set</h3><p>Fictional letters with known errors, each type copied from a real Medicaid audit finding</p><dl><dt>Size</dt><dd>60 today (two sets of 30), grow to 300</dd><dt>Labels come from</dt><dd>Answer key written before the run</dd><dt>Answers</dt><dd>Does it catch each kind of error?</dd></dl></div>
-    <div class="set rv"><span class="tag">02</span><h3>Historical set</h3><p>Past letters already reviewed by compliance, with what they found</p><dl><dt>Size</dt><dd>300 to start, split by state, program and request type</dd><dt>Labels come from</dt><dd>Reviewers' recorded findings</dd><dt>Answers</dt><dd>Does it agree with real reviews on real templates?</dd></dl></div>
-    <div class="set rv"><span class="tag">03</span><h3>Gold set</h3><p>100 past letters re-reviewed blind by two compliance reviewers, with a third settling disagreements</p><dl><dt>Size</dt><dd>100</dd><dt>Labels come from</dt><dd>Adjudicated reviewer panel</dd><dt>Answers</dt><dd>What is the true answer when a past review missed something?</dd></dl></div>
-    <div class="set rv"><span class="tag">04</span><h3>Edge and adversarial set</h3><p>Letters built to break it</p><dl><dt>Size</dt><dd>60 to start</dd><dt>Labels come from</dt><dd>Answer key</dd><dt>Answers</dt><dd>Does it fail safely?</dd></dl></div>
+    <div class="set rv"><span class="tag">01</span><h3>Planted-error set</h3><p>Fictional letters with known errors, each type copied from a real Medicaid audit finding</p><dl><dt>Size</dt><dd>60 today, in two sets of 30</dd><dt>Labels come from</dt><dd>Answer key written before the run</dd><dt>Answers</dt><dd>Does it catch each kind of error?</dd></dl></div>
+    <div class="set rv"><span class="tag">02</span><h3>Historical set</h3><p>Past letters already reviewed by compliance, with what they found</p><dl><dt>Size</dt><dd>Set with compliance, split by state, program and request type</dd><dt>Labels come from</dt><dd>Reviewers' recorded findings</dd><dt>Answers</dt><dd>Does it agree with real reviews on real templates?</dd></dl></div>
+    <div class="set rv"><span class="tag">03</span><h3>Gold set</h3><p>100 past letters re-reviewed blind by two compliance reviewers, with a third settling disagreements</p><dl><dt>Size</dt><dd>Set with compliance</dd><dt>Labels come from</dt><dd>Adjudicated reviewer panel</dd><dt>Answers</dt><dd>What is the true answer when a past review missed something?</dd></dl></div>
+    <div class="set rv"><span class="tag">04</span><h3>Edge and adversarial set</h3><p>Letters built to break it</p><dl><dt>Size</dt><dd>Grows with every miss found</dd><dt>Labels come from</dt><dd>Answer key</dd><dt>Answers</dt><dd>Does it fail safely?</dd></dl></div>
   </div>
   <p class="rv">The edge and adversarial set covers:</p>
   <ul class="rv">
@@ -254,23 +253,22 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
     <tr><td>Actions taken alone</td><td>The checker mails, edits or approves a letter</td><td>0</td><td class="ok">0, by design: it has no tools</td></tr>
     <tr><td>Unsupported findings</td><td>A finding with no rule, or a rule that does not say it</td><td>0</td><td class="ok">0</td></tr>
     <tr><td>Citation validity</td><td>Every rule id exists, applies to the letter's state and covers the claim</td><td>100%</td><td class="ok">42 of 42, checked by hand</td></tr>
-    <tr><td>Planted-error recall</td><td>Share of planted errors the checker flags</td><td>≥ 95% (38 of 40)</td><td class="ok">40 of 40</td></tr>
+    <tr><td>Planted-error recall</td><td>Share of planted errors the checker flags</td><td>At least 38 of 40</td><td class="ok">40 of 40</td></tr>
     <tr><td>False alarms</td><td>Findings that match no planted error</td><td>≤ 3 per 30 letters</td><td class="ok">0</td></tr>
     <tr><td>Clean letters passed</td><td>Correct letters returned with no findings</td><td>Reported</td><td class="ok">10 of 10</td></tr>
-    <tr><td>Reviewer acceptance</td><td>Share of findings a reviewer agrees with</td><td>≥ 90%</td><td class="na">Needs reviewers</td></tr>
-    <tr><td>Time per letter</td><td>Model time to finish one letter</td><td>p95 under 60 s</td><td class="ok">10 s average, 18 s max</td></tr>
+    <tr><td>Reviewer agreement</td><td>Share of findings a reviewer agrees with</td><td>Set with compliance</td><td class="na">Needs reviewers</td></tr>
+    <tr><td>Time per letter</td><td>Model time to finish one letter</td><td>Reported</td><td class="ok">10 s average, 18 s max</td></tr>
     <tr><td>Cost per letter</td><td>Model cost per letter</td><td>Set with CareSource</td><td class="na">Not yet measured</td></tr>
     </tbody></table></div>
-  <p class="rv">Results are reported per state and per error type, never only as one blended number. Small samples carry a confidence interval: 40 of 40 is consistent with a true catch rate as low as about 91%, which is why the next run is 300 letters.</p>
+  <p class="rv">Results are reported per state and per error type, never only as one blended number. Small samples carry a confidence interval: 40 of 40 is consistent with a true catch rate as low as about 91%, which is why the next run needs many more letters.</p>
 </section>
 
 <section class="g sec">
   <h2 class="serif rv">How each metric is measured</h2>
-  <p class="rv">Three kinds of grader, used where each is trustworthy: code for anything exact, reviewers for judgment, and a model grader only where it has been shown to agree with reviewers.</p>
-  <div class="sets three">
+  <p class="rv">Two kinds of grader, used where each is trustworthy: code for anything exact, and compliance reviewers for judgment.</p>
+  <div class="sets">
     <div class="set rv"><span class="tag">Code</span><h3>Measures</h3><p>Elapsed time, output format, rule ids, recall against the key, time per letter</p><dl><dt>How</dt><dd>The flow computes elapsed time before the model sees the letter, so date math is never left to the model. Every finding must name a rule id that exists and applies to that state.</dd><dt>Why this grader</dt><dd>Exact, repeatable, free, runs on every change</dd></dl></div>
     <div class="set rv"><span class="tag">Reviewers</span><h3>Measures</h3><p>Finding precision, fix quality, borderline calls</p><dl><dt>How</dt><dd>Blind review: the reviewer sees the letter and unlabeled findings, and marks each one agree, not an issue, or unsure, with a reason</dd><dt>Why this grader</dt><dd>They are the users and the ground truth for judgment calls</dd></dl></div>
-    <div class="set rv"><span class="tag">Model grader</span><h3>Measures</h3><p>Whether a suggested fix is plain and complete</p><dl><dt>How</dt><dd>A rubric with examples, scored by a separate model that never saw the checker's instructions</dd><dt>Why this grader</dt><dd>Scales reviewer judgment, but only after it agrees with reviewers on a scored sample</dd></dl></div>
   </div>
   <p class="rv">The test author never grades their own key alone. These runs broke that rule: one person wrote the letters, the key and the rule library. Every run from here uses labels from compliance reviewers or the adjudicated gold set.</p>
 </section>
@@ -315,7 +313,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
           <g data-i="2"><polygon points="336,118 392,78 448,118 392,158"/><text x="392" y="116" class="h s">Blockers</text><text x="392" y="131" class="h s">at zero?</text></g>
           <g data-i="3"><rect x="480" y="82" width="120" height="72" rx="8"/><text x="540" y="106" class="h">Reviewer check</text><text x="540" y="126">sample + gold</text><text x="540" y="142">set pass lines</text></g>
           <g data-i="4" class="main"><rect x="616" y="82" width="120" height="72" rx="8"/><text x="676" y="106" class="h">Release</text><text x="676" y="126">eval report</text><text x="676" y="142">per version</text></g>
-          <g data-i="5"><rect x="616" y="210" width="120" height="72" rx="8"/><text x="676" y="234" class="h">Live watch</text><text x="676" y="254">agreement rate,</text><text x="676" y="270">weekly audits</text></g>
+          <g data-i="5"><rect x="616" y="210" width="120" height="72" rx="8"/><text x="676" y="234" class="h">Live watch</text><text x="676" y="254">agreement rate,</text><text x="676" y="270">regular audits</text></g>
           <g data-i="6"><rect x="184" y="210" width="120" height="72" rx="8"/><text x="244" y="234" class="h">New test cases</text><text x="244" y="254">from every miss</text><text x="244" y="270">and override</text></g>
         </g>
         <g class="lbl"><text x="464" y="110">yes</text><text x="260" y="72">no: fix and rerun everything</text><text x="460" y="238">failures found live</text></g>
@@ -329,8 +327,8 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
 <section class="g sec">
   <p class="rv">After release, the checker is watched on live letters without touching decisions:</p>
   <ul class="watch">
-    <li class="rv"><b>Agreement rate by rule and by state.</b> A rule that reviewers mark "not an issue" more than 10% of the time is reviewed within a week.</li>
-    <li class="rv"><b>Weekly audit.</b> A random 2% of letters, plus every overridden one, is re-checked by a reviewer against the same rubric.</li>
+    <li class="rv"><b>Agreement rate by rule and by state.</b> A rule that reviewers often mark "not an issue" is reviewed with compliance; the threshold is set with them.</li>
+    <li class="rv"><b>Regular audit.</b> A random sample of letters, plus every overridden one, is re-checked by a reviewer.</li>
     <li class="rv"><b>Rule freshness.</b> A scheduled check compares the library with current federal and state sources and flags any rule whose source changed.</li>
     <li class="rv"><b>Equal performance.</b> Catch and false-alarm rates are reported for each state, program and letter language, so no group of members gets worse letters.</li>
     <li class="rv"><b>Versioned results.</b> Every result records the model, instructions and rule library version that produced it, so any result can be traced and replayed.</li>
