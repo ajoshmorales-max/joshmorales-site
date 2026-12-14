@@ -283,9 +283,9 @@ function renderMonitor(){
     <div style="display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--stroke)">${M.times.map(t=>`<div title="${t[0]}: ${t[1]} s" style="flex:1;background:var(--brand);opacity:.85;border-radius:2px 2px 0 0;height:${Math.round(t[1]/tmax*100)}%"></div>`).join("")}</div>
     <div class="secm" style="margin-top:8px">At about 132,700 denial letters a year in Ohio and Indiana, every minute of reviewer time saved per letter is about 2,200 hours a year.</div></div>
    <div class="surface sec"><div class="sech">Rule library watch</div><div class="secm">Sources that changed or need a decision. Rules feed every check, so a stale rule is a silent risk.</div>
-    <div class="ci"><span class="no">!</span>I2 · Indiana contract wording still prints the old hearing address; the hearing office and the 2026 member handbook use the new one. Needs a compliance decision.</div>
+    <div class="ci"><span class="ok">✓</span>I2 · Indiana's contract amendments signed Dec 29, 2025 use the hearing office's new address. The library cites them.</div>
     <div class="ci"><span class="no">!</span>F9, F10 · Federal plain-language and language rules not re-checked word for word (eCFR page did not load).</div>
-    <div class="ci"><span class="no">!</span>Healthy Indiana Plan (adult) contract not yet checked against the Hoosier Healthwise rules.</div>
+    <div class="ci"><span class="ok">✓</span>Healthy Indiana Plan (adult) contract checked: same notice rules as Hoosier Healthwise.</div>
     <div class="ci"><span class="ok">✓</span>Ohio timing rule 5160-26-03.1 updated Jan 1, 2026 (urgent limit 48 hours), already in the library.</div>
     <div class="ci"><span class="ok">✓</span>Indiana SEA 480 limits (48 / 24 business hours) already in the library.</div></div>
   </div>`;
