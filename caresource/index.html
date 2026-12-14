@@ -247,6 +247,17 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 .arr{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;overflow:visible}
 
 /* results visual */
+.vz{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px}
+.vz .sh{width:22px;height:30px;background:rgba(244,238,226,.1);position:relative;overflow:hidden}
+.vz .sh i,.vz .pf i{position:absolute;left:0;top:0;bottom:0;background:var(--mus);transition:width .3s}
+.vz.yb{display:block;height:14px;background:rgba(244,238,226,.1);position:relative}
+.vz.yb i{position:absolute;left:0;top:0;bottom:0;background:var(--mus);transition:width .3s}
+.vz.pp{gap:6px}.vz .pf{position:relative;width:22px;height:34px}
+.vz .pf svg{position:absolute;inset:0;width:100%;height:100%}
+.vz .pf .on{position:absolute;inset:0;overflow:hidden;transition:width .3s}
+.vz .pf .on svg{width:22px}
+.vzl{display:block;margin-top:6px;font-size:12px;color:#AFA899}
+
 .dv{max-width:980px}.dv-r{display:grid;grid-template-columns:160px minmax(0,1fr) 240px;gap:14px;align-items:center;margin:0 0 12px}
 .dv-l{font-weight:600;font-size:15px}.dv-t{height:28px;background:#E4DAC6;position:relative}
 .dv-s{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -443,7 +454,7 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
       <div class="ts-row"><span>With the checker</span><div class="ts-track"><i class="ts-fill c" id="tsbc" style="width:1.7%"></i></div></div>
       <div class="ts-row"><span></span><small style="color:#AFA899">About 10 seconds, plus the reviewer's look at what it found.</small></div>
     </div>
-    <div class="ts-out"><div><b id="tsd">42</b><span>staff hours of checking a working day, across about 510 letters</span></div><div><b id="tsy">11,100</b><span>staff hours a year, across about 132,700 Ohio and Indiana denials</span></div><div><b id="tsf">5.3</b><span>full-time people's worth of checking a year</span></div></div>
+    <div class="ts-out"><div><b id="tsd">42</b><span>staff hours of checking a working day, across about 510 letters</span><div class="vz" id="vzd" aria-hidden="true"></div><small class="vzl">Each block is one 8-hour shift</small></div><div><b id="tsy">11,100</b><span>staff hours a year, across about 132,700 Ohio and Indiana denials</span><div class="vz yb" aria-hidden="true"><i id="vzy"></i></div><small class="vzl" id="vzyl">Out of 22,100 if checking took the full 10 minutes</small></div><div><b id="tsf">5.3</b><span>full-time people's worth of checking a year</span><div class="vz pp" id="vzf" aria-hidden="true"></div><small class="vzl">Each figure is one full-time person</small></div></div>
     <p class="fn">Letters a day: 132,700 standard denials in 2025 (CareSource Ohio and Indiana Medicaid) over 260 working days. Full-time year: 2,080 hours. Source for the 10 minutes: <a href="https://www.cms.gov/files/document/integrated-denial-notice-form-instructions-cms-10003-eff-jan-2025.pdf">CMS-10003 form instructions</a>, OMB 0938-0829. It covers Medicare plan notices, not Ohio or Indiana Medicaid letters.</p>
   </div>
 </section>
@@ -608,5 +619,5 @@ function setT(n){ts.forEach(function(b){var k=b.getAttribute('data-k'),v=0;cs.sl
 function fin(){cs.forEach(function(c){c.classList.add('done')});setT(cs.length)}
 if(still||!('IntersectionObserver' in window)){fin();}else{setT(0);var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var i=0;(function step(){if(i>0)cs[i-1].classList.remove('scan');if(i>=cs.length){setT(cs.length);return}var c=cs[i];c.classList.add('scan','done');i++;setT(i);setTimeout(step,cs.length>24?95:130)})()},{rootMargin:'0px 0px -25% 0px'});io.observe(g)}
 }var d=document.querySelector('.day');if(d){if(still||!('IntersectionObserver' in window))d.classList.add('go');else{var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){d.classList.add('go')},400)}},{rootMargin:'0px 0px -30% 0px'});io2.observe(d)}}})();</script>
-<script>(function(){var r=document.getElementById('tsm');if(!r)return;var N=132700,D=N/260;function f(n){return Math.round(n).toLocaleString('en-US')}function u(){var m=+r.value;document.getElementById('tso').textContent=m+' min';var h=document.getElementById('tsbh');h.style.width=(m*10)+'%';h.textContent=m+' min';document.getElementById('tsbc').style.width=(100*(10/60)/10)+'%';document.getElementById('tsd').textContent=f(D*m/60);var y=N*m/60;document.getElementById('tsy').textContent=f(Math.round(y/100)*100);document.getElementById('tsf').textContent=(y/2080).toFixed(1)}r.addEventListener('input',u);u()})();</script></body>
+<script>(function(){var r=document.getElementById('tsm');if(!r)return;var N=132700,D=N/260;function f(n){return Math.round(n).toLocaleString('en-US')}function u(){var m=+r.value;document.getElementById('tso').textContent=m+' min';var h=document.getElementById('tsbh');h.style.width=(m*10)+'%';h.textContent=m+' min';document.getElementById('tsbc').style.width=(100*(10/60)/10)+'%';document.getElementById('tsd').textContent=f(D*m/60);var y=N*m/60;document.getElementById('tsy').textContent=f(Math.round(y/100)*100);document.getElementById('tsf').textContent=(y/2080).toFixed(1);var sh=D*m/60/8;var d=document.getElementById('vzd'),h='';for(var i=0;i<Math.ceil(D*10/60/8);i++){var w=Math.max(0,Math.min(1,sh-i))*100;h+='<span class="sh"><i style="width:'+w+'%"></i></span>'}d.innerHTML=h;document.getElementById('vzy').style.width=(m*10)+'%';var fte=y/2080,P='<svg viewBox="0 0 22 34"><circle cx="11" cy="7" r="6" fill="F"/><path d="M2 34V22a9 9 0 0 1 18 0v12z" fill="F"/></svg>',q='';for(var j=0;j<Math.ceil(N*10/60/2080);j++){var fw=Math.max(0,Math.min(1,fte-j))*22;q+='<span class="pf">'+P.replace(/F/g,'rgba(244,238,226,.15)')+'<span class="on" style="width:'+fw+'px">'+P.replace(/F/g,'#E6B52C')+'</span></span>'}document.getElementById('vzf').innerHTML=q}r.addEventListener('input',u);u()})();</script></body>
 </html>
