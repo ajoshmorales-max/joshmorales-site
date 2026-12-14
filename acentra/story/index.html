@@ -408,7 +408,7 @@ function frame(now){
 
   /* proof */
   const tally={R:0,T:0,F:0,D:0};
-  proof.forEach((o,i)=>{if(K!==6){o.m.visible=false;return}const t0=i*0.045,q=clamp((p-t0)/0.18,0,1);o.m.visible=q>0;
+  proof.forEach((o,i)=>{if(K!==6){o.m.visible=false;return}const t0=i*0.78/(proof.length-1),q=clamp((p-t0)/0.18,0,1);o.m.visible=q>0;
     const lx=laneX[o.o],slot=proof.slice(0,i).filter(x=>x.o===o.o).length;
     if(q<0.5){const u=q/0.5;o.m.position.set(0,7,lerp(30,-6,u));o.m.material.color.copy(C.paper)}else{const u=ease((q-0.5)/0.5);o.m.position.set(lerp(0,lx,u),lerp(7,0.4+slot*0.3,u),lerp(-6,-16-slot*3,u));o.m.material.color.copy(C.paper).lerp(laneC[o.o],u)}
     if(q>=1)tally[o.o]++});
