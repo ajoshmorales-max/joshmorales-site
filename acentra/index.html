@@ -243,6 +243,7 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 .arr{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;overflow:visible}
 
 /* results visual */
+.tsec{padding-bottom:clamp(36px,5vw,72px)!important}.tsec .ts{margin-top:0}
 .vz{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px}
 .vz .sh{width:22px;height:30px;background:rgba(244,238,226,.1);position:relative;overflow:hidden}
 .vz .sh i,.vz .pf i{position:absolute;left:0;top:0;bottom:0;background:var(--mus);transition:width .3s}
@@ -273,7 +274,7 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 .ts-ctl input{grid-column:1/-1;width:100%;accent-color:var(--mus);height:28px}
 .ts-ctl small{grid-column:1/-1;color:#AFA899;font-size:13px}
 .ts-bars{margin:clamp(22px,3vw,34px) 0;display:grid;gap:10px;max-width:980px}
-.ts-row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;align-items:center;font-size:14.5px}
+.ts-row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:14px;align-items:center;font-size:14.5px}
 .ts-track{height:30px;background:rgba(244,238,226,.08);position:relative}
 .ts-fill{font-style:normal;position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding-left:10px;font-weight:600;font-size:13.5px;white-space:nowrap;transition:width .35s ease}
 .ts-fill.h{background:#C2391B;color:#fff}.ts-fill.c{background:var(--mus);color:var(--ink);min-width:4px}
@@ -436,20 +437,24 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 </section>
 
 
+<section class="board g tsec" id="timeback">
+  <div class="ts rv" id="ts" data-n="97136" data-d="390" data-cs="15" data-def="10">
+    <h3>Time back each day</h3>
+    <p class="tl">No one publishes how long a nurse spends checking a prior authorization request against Utah's provider manual before the clinical review, so set it yourself. The rest of this page assumes <b>10 minutes</b>.</p>
+    <div class="ts-ctl"><label for="tsm">Minutes spent checking one request by hand</label><output id="tso">10 min</output><input id="tsm" type="range" min="1" max="10" step="1" value="10" aria-describedby="tsn"><small id="tsn">1 to 10 minutes. The rest of this page uses 10.</small></div>
+    <div class="ts-bars">
+      <div class="ts-row"><span>One request by hand</span><div class="ts-track"><i class="ts-fill h" id="tsbh" style="width:100%">10 min</i></div></div>
+      <div class="ts-row"><span>With the assistant</span><div class="ts-track"><i class="ts-fill c" id="tsbc" style="width:2.5%"></i></div></div>
+      <div class="ts-row"><span></span><small style="color:#AFA899">About 10 to 20 seconds, plus the nurse's look at what it found.</small></div>
+    </div>
+    <div class="ts-out"><div><b id="tsd">0</b><span>staff hours of checking a working day, across about 390 requests</span><div class="vz" id="vzd" aria-hidden="true"></div><small class="vzl">Each block is one 8-hour shift</small></div><div><b id="tsy">0</b><span>staff hours a year, across 97,136 reviews in 2025</span><div class="vz yb" aria-hidden="true"><i id="vzy"></i></div><small class="vzl" id="vzyl"></small></div><div><b id="tsf">0</b><span>full-time people's worth of checking a year</span><div class="vz pp" id="vzf" aria-hidden="true"></div><small class="vzl">Each figure is one full-time person</small></div></div>
+    <p class="fn">Requests a day: about 390, from 97,136 Utah Medicaid prior authorization reviews in 2025. Full-time year: 2,080 hours. The minutes per request are an assumption, not a published figure.</p>
+  </div>
+</section>
 <section class="board g" id="outcomes">
   <h2 class="serif rv">Results from the first test</h2>
   <p class="blead rv">Before the run, I set the score it had to hit on each measure. Then I ran it on 20 test requests built from Utah's manuals, with 20 problems hidden in them.</p>
   <div class="sb rv" style="--runs:1"><div class="sb-h"><span></span><div><span class="rn">Run 1</span><small>Dec 2026 · 20 test requests</small></div></div><div class="sb-r"><div class="ms"><b>Outcome matches the answer key</b><span>Pass line: at least 95%</span></div><div class="sb-c ok" data-run="Run 1"><span class="v">20<em> / 20</em></span><span class="bar"><i class="fill" style="--w:100%"></i><i class="line" style="left:95%"></i></span></div></div><div class="sb-r"><div class="ms"><b>Planted problems found</b><span>Pass line: at least 95%</span></div><div class="sb-c ok" data-run="Run 1"><span class="v">20<em> / 20</em></span><span class="bar"><i class="fill" style="--w:100%"></i><i class="line" style="left:95%"></i></span></div></div><div class="sb-r"><div class="ms"><b>Complete requests sent back</b><span>Pass line: no more than 2%</span></div><div class="sb-c ok" data-run="Run 1"><span class="v">0<em> / 6</em></span><span class="bar"><i class="zone" style="left:0;width:2%"></i><i class="fill" style="--w:0%"></i><i class="line" style="left:2%"></i></span></div></div><div class="sb-r"><div class="ms"><b>Citations found word for word</b><span>Pass line: all of them</span></div><div class="sb-c ok" data-run="Run 1"><span class="v">491<em> / 491</em></span><span class="bar"><i class="fill" style="--w:100%"></i><i class="line" style="left:100%"></i></span></div></div><div class="sb-r"><div class="ms"><b>Denials the rules don't allow</b><span>Pass line: zero</span></div><div class="sb-c ok" data-run="Run 1"><span class="v">0</span><span class="bar"><i class="fill" style="--w:0%"></i></span></div></div><div class="sb-r"><div class="ms"><b>Time to review one request</b><span>Pass line: under 60 s</span></div><div class="sb-c ok" data-run="Run 1"><span class="v">10–20 s</span><span class="bar"><i class="zone" style="left:0;width:100%"></i><i class="fill" style="--w:33%"></i><i class="line" style="left:100%"></i></span></div></div><div class="sb-r vd"><div class="ms"><b>Result</b><span>Passes only if every line is met</span></div><div class="sb-c" data-run="Run 1"><span class="vst ok">Passed</span></div></div></div>
-  <div class="day">
-    <h3 class="rv">What it gives back to a nurse</h3>
-    <p class="rv">About 13 requests per nurse per day. If checking the paperwork by hand takes 10 minutes a request, that's 2 hours 10 minutes of every day.</p>
-    <div class="dv" role="img" aria-label="An 8-hour workday. By hand, checking paperwork takes 2 hours 10 minutes. With the assistant, those 2 hours 10 minutes come back to the nurse.">
-      <div class="dv-r"><span class="dv-l">By hand</span><div class="dv-t"><i class="dv-s hand" style="width:27.1%"></i></div><span class="dv-n"><b style="color:#C2391B">2h 10m</b> checking paperwork</span></div>
-      <div class="dv-r"><span class="dv-l">With the assistant</span><div class="dv-t"><i class="dv-s back" style="width:27.1%"></i></div><span class="dv-n"><b style="color:#9A7410">2h 10m</b> back for clinical review</span></div>
-      <div class="dax"><span>Start of shift</span><span>8-hour day</span></div>
-    </div>
-    <p class="rx-note">Estimate based on 97,136 reviews in 2025, about 30 reviewers, and 10 minutes of hand checking per request.</p>
-  </div>
 </section>
 
 <section class="ev g" id="evals">
@@ -612,5 +617,5 @@ function setT(n){ts.forEach(function(b){var k=b.getAttribute('data-k'),v=0;cs.sl
 function fin(){cs.forEach(function(c){c.classList.add('done')});setT(cs.length)}
 if(still||!('IntersectionObserver' in window)){fin();}else{setT(0);var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var i=0;(function step(){if(i>0)cs[i-1].classList.remove('scan');if(i>=cs.length){setT(cs.length);return}var c=cs[i];c.classList.add('scan','done');i++;setT(i);setTimeout(step,cs.length>24?95:130)})()},{rootMargin:'0px 0px -25% 0px'});io.observe(g)}
 }var d=document.querySelector('.day');if(d){if(still||!('IntersectionObserver' in window))d.classList.add('go');else{var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){d.classList.add('go')},400)}},{rootMargin:'0px 0px -30% 0px'});io2.observe(d)}}})();</script>
-<script>(function(){var r=document.getElementById('tsm');if(!r)return;var N=132700,D=N/260;function f(n){return Math.round(n).toLocaleString('en-US')}function u(){var m=+r.value;document.getElementById('tso').textContent=m+' min';var h=document.getElementById('tsbh');h.style.width=(m*10)+'%';h.textContent=m+' min';document.getElementById('tsbc').style.width=(100*(10/60)/10)+'%';document.getElementById('tsd').textContent=f(D*m/60);var y=N*m/60;document.getElementById('tsy').textContent=f(Math.round(y/100)*100);document.getElementById('tsf').textContent=(y/2080).toFixed(1)}r.addEventListener('input',u);u()})();</script></body>
+<script>(function(){var r=document.getElementById('tsm');if(!r)return;var b=document.getElementById('ts'),N=+b.dataset.n,D=+b.dataset.d,CS=+b.dataset.cs;function f(n){return Math.round(n).toLocaleString('en-US')}function u(){var m=+r.value;document.getElementById('tso').textContent=m+' min';var h=document.getElementById('tsbh');h.style.width=(m*10)+'%';h.textContent=m+' min';document.getElementById('tsbc').style.width=(CS/6)+'%';document.getElementById('tsd').textContent=f(D*m/60);var y=N*m/60;document.getElementById('tsy').textContent=f(Math.round(y/100)*100);document.getElementById('tsf').textContent=(y/2080).toFixed(1);var sh=D*m/60/8,d=document.getElementById('vzd'),q='';for(var i=0;i<Math.ceil(D*10/60/8);i++){q+='<span class="sh"><i style="width:'+Math.max(0,Math.min(1,sh-i))*100+'%"></i></span>'}d.innerHTML=q;document.getElementById('vzy').style.width=(m*10)+'%';document.getElementById('vzyl').textContent='Out of '+f(Math.round(N*10/60/100)*100)+' if checking took the full 10 minutes';var fte=y/2080,P='<svg viewBox="0 0 22 34"><circle cx="11" cy="7" r="6" fill="F"/><path d="M2 34V22a9 9 0 0 1 18 0v12z" fill="F"/></svg>',z='';for(var j=0;j<Math.ceil(N*10/60/2080);j++){z+='<span class="pf">'+P.replace(/F/g,'rgba(244,238,226,.15)')+'<span class="on" style="width:'+Math.max(0,Math.min(1,fte-j))*22+'px">'+P.replace(/F/g,'#E6B52C')+'</span></span>'}document.getElementById('vzf').innerHTML=z}r.addEventListener('input',u);u()})();</script></body>
 </html>
