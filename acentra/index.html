@@ -241,6 +241,61 @@ h1,h2.serif,.serif.wtitle{text-shadow:-.018em .006em 0 rgba(47,75,219,.42),.014e
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.cd{opacity:1;transform:none;translate:0 0}.scan{display:none}}
 html.hold body *,html.hold body::after{animation-play-state:paused!important}
 .arr{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;overflow:visible}
+
+/* results visual */
+.board .blead{max-width:62ch;font-size:clamp(17px,1.45vw,21px);line-height:1.5;margin:0 0 clamp(26px,3.4vw,44px)}
+.rx-key{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;margin:0 0 16px;color:#4A443B}
+.rx-key span{display:inline-flex;align-items:center;gap:8px}
+.rx-key i{width:14px;height:14px;display:inline-block;border-radius:3px}
+.rx-grid{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.rx-row{display:contents}
+.rx-rh{grid-column:1/-1;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#4A443B;margin:10px 0 -2px}
+.lc{position:relative;background:#FBF7EE;border:1px solid #D9D0BE;padding:12px 12px 14px;min-height:150px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 14px rgba(14,18,32,.10);transition:transform .35s cubic-bezier(.2,1.2,.35,1),box-shadow .3s,background-color .4s}
+.lc .id{font-size:12px;font-weight:600;color:#4A443B;display:flex;justify-content:space-between}
+.lc .svc{font-family:Newsreader,serif;font-size:clamp(16px,1.3vw,19px);line-height:1.15}
+.lc .meta{display:flex;align-items:center;justify-content:space-between;min-height:30px;margin:2px 0 4px}
+.lc .tags{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;gap:4px;position:relative;z-index:1}
+.lc .tags li{font-size:12.5px;line-height:1.25;padding:3px 7px;background:#F7D9CF;color:#7A1E0E;align-self:flex-start;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.lc.ok .tags li{background:#D7E8DF;color:#1E4A38}
+.lc.jd .tags li{background:#DCE2FB;color:#1C2E8A}.lc.dn .tags li{background:#E8DDF3;color:#4A2577}
+.lc .st{margin-left:auto;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border:2.5px solid currentColor;border-radius:4px;transform:rotate(-8deg) scale(1.8);opacity:0;transition:opacity .2s,transform .35s cubic-bezier(.2,1.4,.35,1)}
+.lc.ret .st{color:#C2391B}.lc.ok .st{color:#1F7A52}.lc.jd .st{color:#2F4BDB}.lc.dn .st{color:#6B3FA0}
+.lc .dots{display:flex;gap:5px}
+.lc .dots i{width:11px;height:11px;border-radius:50%;border:2px solid #C2391B;transition:background-color .3s}
+.lc.done{box-shadow:0 10px 22px rgba(14,18,32,.16)}
+.lc.done .st{opacity:1;transform:rotate(-8deg) scale(1)}
+.lc.done .tags li{opacity:1;transform:none}
+.lc.done .dots i{background:#C2391B}
+.lc.scan{transform:translateY(-4px);box-shadow:0 0 0 3px var(--mus),0 12px 24px rgba(14,18,32,.2)}
+.rx-tally{display:grid;grid-template-columns:repeat(var(--tc,4),minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin:clamp(22px,3vw,36px) 0 0;border-top:2px solid var(--ink);padding-top:16px}
+.rx-tally b{display:block;font-family:Newsreader,serif;font-weight:500;font-size:clamp(34px,3.6vw,58px);line-height:1;white-space:nowrap}
+.rx-tally b em{font-style:normal;font-size:.5em;color:#4A443B}
+.rx-tally span{display:block;font-size:14.5px;margin-top:6px;line-height:1.35}
+.rx-why{margin-top:clamp(48px,6vw,84px)}
+.rx-why h3{font-family:Newsreader,serif;font-weight:500;font-size:clamp(28px,3vw,46px);margin:0 0 8px}
+.rx-why>p{max-width:62ch;margin:0 0 clamp(20px,2.6vw,32px);font-size:clamp(16px,1.25vw,18px)}
+.ex3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.exc{background:#FBF7EE;border:1px solid #D9D0BE;padding:clamp(16px,1.6vw,22px);display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 18px rgba(14,18,32,.10)}
+.exc .lb{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.exc .bad{font-family:"Courier New",monospace;font-size:14px;line-height:1.45;background:#F7D9CF;color:#5E1708;padding:10px 12px;border-left:4px solid #C2391B}
+.exc .sm{font-size:12px;font-weight:600;color:#4A443B;margin-bottom:-6px}
+.exc .hurt{font-family:Newsreader,serif;font-size:clamp(18px,1.5vw,22px);line-height:1.3;margin:0}
+.exc .fix{font-size:14.5px;line-height:1.45;background:#D7E8DF;color:#173B2D;padding:10px 12px;margin:0}
+.exc .who{font-size:12.5px;color:#4A443B;margin-top:auto}
+.rx-note{margin:clamp(24px,3vw,36px) 0 0;max-width:68ch;font-size:15.5px;color:#3A352E}
+.day{margin-top:clamp(48px,6vw,84px)}
+.day h3{font-family:Newsreader,serif;font-weight:500;font-size:clamp(28px,3vw,46px);margin:0 0 8px}
+.day>p{max-width:62ch;margin:0 0 22px;font-size:clamp(16px,1.25vw,18px)}
+.dbar{position:relative;height:64px;background:#E4DAC6;display:flex;overflow:hidden}
+.dbar .pw{background:#C2391B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;width:27.1%;transition:width 1.6s cubic-bezier(.6,0,.2,1)}
+.dbar .cl{flex:1;display:flex;align-items:center;padding-left:14px;font-weight:600;font-size:14px;color:var(--ink)}
+.dbar .back{position:absolute;left:0;top:0;bottom:0;width:27.1%;display:flex;align-items:center;justify-content:center;background:var(--mus);color:var(--ink);font-weight:700;font-size:15px;opacity:0;transition:opacity .6s .9s}
+.day.go .dbar .pw{width:0}
+.day.go .dbar .back{opacity:1}
+.dax{display:flex;justify-content:space-between;font-size:12.5px;color:#4A443B;margin-top:6px}
+@media(max-width:900px){.rx-grid{--cols:3!important}.ex3{grid-template-columns:1fr}.rx-tally{--tc:2!important}}
+@media(max-width:600px){.rx-grid{--cols:2!important}.lc{min-height:0}.dbar .pw,.dbar .back,.dbar .cl{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.lc .st,.lc .tags li;transform:rotate(-8deg) scale(1)!important}.lc .tags li{transform:none!important}.lc .dots i{background:#C2391B}.day .dbar .pw{width:0}.day .dbar .back{opacity:1}}
 </style>
 <script>document.documentElement.classList.add("hold");setTimeout(function(){document.documentElement.classList.remove("hold")},3000)</script>
 
@@ -317,11 +372,25 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 
 <section class="board g" id="outcomes">
   <h2 class="serif rv">Results from the first test</h2>
-  <div class="cards">
-    <div class="cd c1" style="--r:-2deg;--d:0s"><span class="serif">20/20</span><p>The assistant suggested the correct outcome on all 20 synthetic test requests. I wrote the answer key and the pass lines before I ran it.</p></div>
-    <div class="cd c2" style="--r:1.5deg;--d:.1s;--t:4deg"><span class="serif">0</span><p>Findings that did not trace back to a Utah rule. I also checked all 491 citations against the source text.</p></div>
-    <div class="cd c3" style="--r:-1deg;--d:.2s"><span class="serif">10–20 s</span><p>Time to review one request and draft the note back to the provider.</p></div>
-    <div class="cd c4" style="--r:2deg;--d:.3s;--t:5deg"><span class="serif">2h 10m</span><p>Estimated time saved per nurse per day, if checking the paperwork by hand takes 10 minutes a request.<small>Based on 97,136 reviews in 2025, about 30 reviewers and about 13 requests per nurse per day.</small></p></div>
+  <p class="blead rv">I built 20 test requests from Utah's manuals, 5 for each of four services. I hid 20 problems in them and wrote the right outcome for each one before the run. The assistant matched every outcome and never sent back a complete request.</p>
+  <div class="rx-key rv"><span><i style="background:#1F7A52"></i>Ready for the nurse</span><span><i style="background:#C2391B"></i>Return to provider</span><span><i style="background:#2F4BDB"></i>Needs clinical judgment</span><span><i style="background:#6B3FA0"></i>Third incomplete try, the only case Utah lets it suggest a denial</span></div>
+  <div class="rx-grid" id="rxg" style="--cols:5" aria-label="20 test requests in four services. Each is stamped with the suggested outcome, and every one matched the answer key."><div class="rx-rh">Home health</div><div class="lc ok" data-m="1" data-r="1"><span class="id"><span>HH-01</span><span></span></span><span class="svc">Nursing and aide visits, renewal</span><span class="meta"><span class="st">Ready</span></span><ul class="tags"><li>Complete</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>HH-02</span><span></span></span><span class="svc">Nursing visits for a foot wound</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Dates don&#x27;t match plan of care</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>HH-03</span><span></span></span><span class="svc">Nursing and aide visits, new</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Plan of care unsigned</li><li>Signature undated</li><li>Aide visits don&#x27;t match order</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>HH-04</span><span></span></span><span class="svc">Nursing visits, renewal</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Residence missing</li><li>No 60-day summary</li></ul></div><div class="lc ok" data-m="1" data-r="1"><span class="id"><span>HH-05</span><span></span></span><span class="svc">Nursing visits after childbirth</span><span class="meta"><span class="st">Ready</span></span><ul class="tags"><li>Complete</li></ul></div><div class="rx-rh">Hospice</div><div class="lc ok" data-m="1" data-r="1"><span class="id"><span>HO-01</span><span></span></span><span class="svc">New hospice admission</span><span class="meta"><span class="st">Ready</span></span><ul class="tags"><li>Complete</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>HO-02</span><span></span></span><span class="svc">Hospice admission</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>No signed terminal illness form</li></ul></div><div class="lc jd" data-m="1" data-r="0"><span class="id"><span>HO-03</span><span></span></span><span class="svc">Hospice admission</span><span class="meta"><span class="st">Judgment</span></span><ul class="tags"><li>Diagnosis doesn&#x27;t meet criteria</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>HO-04</span><span></span></span><span class="svc">Hospice for Alzheimer&#x27;s</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Election form unsigned</li><li>Election form undated</li><li>Doctor visit too early</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>HO-05</span><span></span></span><span class="svc">Hospice for lung disease</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Start date before signature</li><li>No nursing facility record</li></ul></div><div class="rx-rh">Autism therapy</div><div class="lc ok" data-m="1" data-r="1"><span class="id"><span>ABA-01</span><span></span></span><span class="svc">New therapy plan</span><span class="meta"><span class="st">Ready</span></span><ul class="tags"><li>Complete</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>ABA-02</span><span></span></span><span class="svc">Therapy renewal</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Order over a year old</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>ABA-03</span><span></span></span><span class="svc">New therapy plan</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Baseline dates missing</li><li>Hours not split by code</li></ul></div><div class="lc dn" data-m="1" data-r="0"><span class="id"><span>ABA-04</span><span></span></span><span class="svc">Therapy renewal</span><span class="meta"><span class="st">3rd try</span></span><ul class="tags"><li>Progress data still missing</li><li>Third try</li></ul></div><div class="lc ok" data-m="1" data-r="1"><span class="id"><span>ABA-05</span><span></span></span><span class="svc">Therapy renewal</span><span class="meta"><span class="st">Ready</span></span><ul class="tags"><li>Complete</li></ul></div><div class="rx-rh">Dental</div><div class="lc ok" data-m="1" data-r="1"><span class="id"><span>DEN-01</span><span></span></span><span class="svc">Complete upper denture</span><span class="meta"><span class="st">Ready</span></span><ul class="tags"><li>Complete</li></ul></div><div class="lc jd" data-m="1" data-r="0"><span class="id"><span>DEN-02</span><span></span></span><span class="svc">Lower partial denture</span><span class="meta"><span class="st">Judgment</span></span><ul class="tags"><li>Can already chew on one side</li></ul></div><div class="lc jd" data-m="1" data-r="0"><span class="id"><span>DEN-03</span><span></span></span><span class="svc">Complete lower denture</span><span class="meta"><span class="st">Judgment</span></span><ul class="tags"><li>Denture paid under 5 years ago</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>DEN-04</span><span></span></span><span class="svc">Upper partial denture</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Wrong NPI type</li><li>No x-rays</li></ul></div><div class="lc ret" data-m="1" data-r="0"><span class="id"><span>DEN-05</span><span></span></span><span class="svc">Braces for a 13-year-old</span><span class="meta"><span class="st">Return</span></span><ul class="tags"><li>Old scoring index</li><li>Note undated</li></ul></div></div>
+  <div class="rx-tally" style="--tc:4"><div><b data-to="20" data-k="m">20<em> / 20</em></b><span>outcomes matched the answer key</span></div><div><b>20<em> / 20</em></b><span>planted problems found</span></div><div><b>0<em> / 6</em></b><span>complete requests sent back by mistake</span></div><div><b>10–20 s</b><span>to review one request</span></div></div>
+  <div class="rx-why">
+    <h3 class="rv">Why each catch matters</h3>
+    <p class="rv">A missed gap costs a nurse time, or delays a member's care if nobody catches it. Here are three requests from the test and what the assistant told the nurse.</p>
+    <div class="ex3">
+      <div class="exc rv"><span class="lb" style="color:#C2391B">HO-04 · Hospice</span><span class="sm">In the request</span><div class="bad">Election form not signed. Election form not dated. Doctor's visit 21 days before the start date.</div><p class="hurt">Three gaps in one file. Found one at a time, that could mean three rounds back to the provider.</p><p class="fix"><b>Assistant:</b> Return, with all three listed in one note, each tied to the hospice manual's rule (the visit limit is 15 days).</p></div>
+      <div class="exc rv"><span class="lb" style="color:#C2391B">DEN-05 · Dental</span><span class="sm">In the request</span><div class="bad">Braces request scored with the Salzmann Index only.</div><p class="hurt">The 2026 rule replaced Salzmann with IOTN. An old checklist would call this file complete.</p><p class="fix"><b>Assistant:</b> Return. Ask for an IOTN assessment, quoting the current rule.</p></div>
+      <div class="exc rv"><span class="lb" style="color:#6B3FA0">ABA-04 · Autism therapy</span><span class="sm">In the request</span><div class="bad">Third submission. Progress data from the last six months still missing.</div><p class="hurt">This is the one case where Utah's rule allows a denial. Getting it wrong either way hurts the member.</p><p class="fix"><b>Assistant:</b> Flags it as the third incomplete try and cites the rule. The nurse decides.</p></div>
+    </div>
+  </div>
+  <div class="day">
+    <h3 class="rv">What it gives back to a nurse</h3>
+    <p class="rv">About 13 requests per nurse per day. If checking the paperwork by hand takes 10 minutes a request, that's 2 hours 10 minutes of every day.</p>
+    <div class="dbar" role="img" aria-label="An 8-hour workday. The paperwork check takes 2 hours 10 minutes by hand, and that time comes back to the nurse."><div class="pw">Checking paperwork by hand · 2h 10m</div><div class="cl">Clinical review and everything else</div><div class="back">Back to the nurse · 2h 10m</div></div>
+    <div class="dax"><span>Start of shift</span><span>8 hours</span></div>
+    <p class="rx-note">Estimate based on 97,136 reviews in 2025, about 30 reviewers, and 10 minutes of hand checking per request.</p>
   </div>
 </section>
 
@@ -479,5 +548,11 @@ if(!still)requestAnimationFrame(frame);else{paint(1);fillBars(1)}
 <script>/* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".sh,.cover,.tape,.hl,.tg,.scan,.stamp,.cd,.ex,.sweep,.hand,.checks div,.checks i,.trays,.pg",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);})();</script>
 <script>(function(){var h=document.querySelector('.bgh');if(!h)return;if(!('IntersectionObserver' in window)){h.classList.add('in');return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){h.classList.add('in')},250);io.disconnect()}})},{rootMargin:'0px 0px -25% 0px'});io.observe(h)})()</script>
 <script>(function(){var g=document.querySelector('.sgh');if(!g)return;var go=function(){setTimeout(function(){g.classList.add('in')},1500)};if(!document.documentElement.classList.contains('hold'))go();else new MutationObserver(function(m,o){if(!document.documentElement.classList.contains('hold')){o.disconnect();go()}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})})()</script>
+
+<script>(function(){var g=document.getElementById('rxg');if(!g)return;var cs=[].slice.call(g.querySelectorAll('.lc')),ts=[].slice.call(document.querySelectorAll('.rx-tally b[data-to]')),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setT(n){ts.forEach(function(b){var k=b.getAttribute('data-k'),v=0;cs.slice(0,n).forEach(function(c){v+=+(c.getAttribute('data-'+k)||0)});b.firstChild.nodeValue=v})}
+function fin(){cs.forEach(function(c){c.classList.add('done')});setT(cs.length)}
+if(still||!('IntersectionObserver' in window)){fin();}else{setT(0);var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var i=0;(function step(){if(i>0)cs[i-1].classList.remove('scan');if(i>=cs.length){setT(cs.length);return}var c=cs[i];c.classList.add('scan','done');i++;setT(i);setTimeout(step,cs.length>24?95:130)})()},{rootMargin:'0px 0px -25% 0px'});io.observe(g)}
+var d=document.querySelector('.day');if(d){if(still||!('IntersectionObserver' in window))d.classList.add('go');else{var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){d.classList.add('go')},400)}},{rootMargin:'0px 0px -30% 0px'});io2.observe(d)}}})();</script>
 </body>
 </html>
