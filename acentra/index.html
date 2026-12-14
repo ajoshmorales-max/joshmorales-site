@@ -243,6 +243,17 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 .arr{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;overflow:visible}
 
 /* results visual */
+.vz{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px}
+.vz .sh{width:22px;height:30px;background:rgba(244,238,226,.1);position:relative;overflow:hidden}
+.vz .sh i,.vz .pf i{position:absolute;left:0;top:0;bottom:0;background:var(--mus);transition:width .3s}
+.vz.yb{display:block;height:14px;background:rgba(244,238,226,.1);position:relative}
+.vz.yb i{position:absolute;left:0;top:0;bottom:0;background:var(--mus);transition:width .3s}
+.vz.pp{gap:6px}.vz .pf{position:relative;width:22px;height:34px}
+.vz .pf svg{position:absolute;inset:0;width:100%;height:100%}
+.vz .pf .on{position:absolute;inset:0;overflow:hidden;transition:width .3s}
+.vz .pf .on svg{width:22px}
+.vzl{display:block;margin-top:6px;font-size:12px;color:#AFA899}
+
 .dv{max-width:980px}.dv-r{display:grid;grid-template-columns:160px minmax(0,1fr) 240px;gap:14px;align-items:center;margin:0 0 12px}
 .dv-l{font-weight:600;font-size:15px}.dv-t{height:28px;background:#E4DAC6;position:relative}
 .dv-s{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
