@@ -192,6 +192,10 @@ h1,h2.serif,.serif.wtitle{text-shadow:-.018em .006em 0 rgba(47,75,219,.42),.014e
 @keyframes fillc{0%,30%{transform:scale(0)}40%,100%{transform:scale(1)}}
 .first{padding-block:clamp(40px,6vw,90px) 0}
 .ex.solo{position:relative;top:auto;margin-bottom:0}
+.ex.solo .no{align-self:flex-start;font-size:clamp(18px,1.6vw,22px);letter-spacing:.06em;text-transform:uppercase;background:var(--mus);color:var(--ink);padding:8px 18px;border-radius:99px;margin-bottom:10px}
+.ex.solo .go{font-size:clamp(19px,1.8vw,24px);padding:16px 30px;margin-top:22px;box-shadow:0 6px 0 rgba(14,18,32,.35);transition:transform .2s}
+.ex.solo:hover .go{transform:translateY(-3px)}
+.ex.solo .go .arr{width:22px;height:22px}
 .exs.one{padding-bottom:clamp(56px,8vw,120px)}
 .board{border-top:1px solid #CFC6B5}
 /* evals */
@@ -280,7 +284,7 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 </header>
 
 <section class="first g" id="walkthrough">
-  <a class="ex e2 solo rv" style="--i:1;--r:.4deg" href="/caresource/story/"><div class="tx"><span class="no">Start here · 3D walkthrough</span><p class="out">Every letter checked against 18 to 19 rules in about 10 seconds, before it mails.</p><h3>Before the Letter Mails</h3><p class="ds">A 3D walkthrough that follows one denial letter. It shows what the notice has to say, the yearly volume, the two problems the agent found and the review that follows.</p><span class="go">Open the walkthrough <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></div>
+  <a class="ex e2 solo rv" style="--i:1;--r:.4deg" href="/caresource/story/"><div class="tx"><span class="no">Start here</span><p class="out">Every denial letter checked against current federal and state rules in about 10 seconds.</p><h3>Follow one letter from denial to review</h3><p class="ds">A 3D walkthrough that follows one denial letter. It shows what the notice has to say, the yearly volume, the two problems the agent found and the review that follows.</p><span class="go">Open the walkthrough <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></div>
     <div class="art"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#F4EEE2" stroke-width="3"/><path d="M100 100L100 20A80 80 0 0 1 172.5 66.2Z" fill="#E6B52C"/><g stroke="#F4EEE2" stroke-width="3"><line x1="100.0" y1="30.0" x2="100.0" y2="22.0"/><line x1="135.0" y1="39.4" x2="139.0" y2="32.5"/><line x1="160.6" y1="65.0" x2="167.5" y2="61.0"/><line x1="170.0" y1="100.0" x2="178.0" y2="100.0"/><line x1="160.6" y1="135.0" x2="167.5" y2="139.0"/><line x1="135.0" y1="160.6" x2="139.0" y2="167.5"/><line x1="100.0" y1="170.0" x2="100.0" y2="178.0"/><line x1="65.0" y1="160.6" x2="61.0" y2="167.5"/><line x1="39.4" y1="135.0" x2="32.5" y2="139.0"/><line x1="30.0" y1="100.0" x2="22.0" y2="100.0"/><line x1="39.4" y1="65.0" x2="32.5" y2="61.0"/><line x1="65.0" y1="39.4" x2="61.0" y2="32.5"/></g><line class="hand" x1="100" y1="100" x2="100" y2="34" stroke="#F4EEE2" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#F4EEE2"/></svg></div></div></a>
 </section>
 
@@ -320,7 +324,7 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
   <div class="cards">
     <div class="cd c1" style="--r:-2deg;--d:0s"><span class="serif">40/40</span><p>Planted errors caught in 30 fresh test letters. I wrote the answer key and the pass lines before the first run.</p></div>
     <div class="cd c2" style="--r:1.5deg;--d:.1s;--t:4deg"><span class="serif">0</span><p>False alarms on the 10 clean letters. Every finding cites a rule, and I checked each one by hand.</p></div>
-    <div class="cd c3" style="--r:-1deg;--d:.2s"><span class="serif">~10 s</span><p>Model time to check one letter against 18 to 19 rules and write the fixes.</p></div>
+    <div class="cd c3" style="--r:-1deg;--d:.2s"><span class="serif">~10 s</span><p>Time to check one letter against the federal and state rules and write the fixes.</p></div>
     <div class="cd c4" style="--r:2deg;--d:.3s;--t:5deg"><span class="serif">37→40</span><p>The first run missed 3 and failed my own pass line. I traced it to one rule, fixed it, and retested on new letters.<small>Pass lines: at least 38 of 40 caught, no more than 3 false alarms, every finding cites a real rule.</small></p></div>
   </div>
 </section>
