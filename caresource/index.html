@@ -151,7 +151,7 @@ h1,h2.serif,.serif.wtitle{text-shadow:-.018em .006em 0 rgba(47,75,219,.42),.014e
 .note{font-size:14px;color:var(--mute);margin-top:18px}
 .fig{position:relative;height:min(70svh,640px)}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
-.trays{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(12px,1.05vw,14.5px);font-weight:600;text-align:center;opacity:0;transition:opacity .5s}
+.trays{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(12px,1.05vw,14.5px);font-weight:600;text-align:center;opacity:0;transition:opacity .5s}
 .trays.on{opacity:1}
 .trays span{padding-top:8px;border-top:3px solid}
 .trays span:nth-child(1){border-color:var(--org);color:#9DB0FF}.trays span:nth-child(2){border-color:var(--mus);color:var(--mus)}.trays span:nth-child(3){border-color:#4F8F84;color:#8FC7BC}
@@ -272,16 +272,15 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
       <div class="sh sh1" data-t="form" data-r="-2" data-v=".15,-.1,3"><i class="tape boil"></i>
         <i class="hl boil f1" style="top:29.6%;width:74%"></i><b class="tg boil f1" style="top:30%">Codes and jargon</b>
         <i class="hl boil f2" style="top:54.2%;width:66%"></i><b class="tg boil f2" style="top:54.6%">Old hearing address</b>
-        <i class="hl boil f3" style="top:78.2%;width:53%"></i><b class="tg boil f3" style="top:78.6%">No TTY number</b>
-        <i class="scan"></i>
-        <div class="stamp boil">Checked in 10 s<small>3 issues found</small></div>
+                <i class="scan"></i>
+        <div class="stamp boil">Checked in 10 s<small>2 issues found</small></div>
       </div>
     </div>
   </div>
 </header>
 
 <section class="first g" id="walkthrough">
-  <a class="ex e2 solo rv" style="--i:1;--r:.4deg" href="/caresource/story/"><div class="tx"><span class="no">Start here · 3D walkthrough</span><p class="out">Every letter checked against 18 to 19 rules in about 10 seconds, before it mails.</p><h3>Before the Letter Mails</h3><p class="ds">A 3D walkthrough that follows one denial letter. It shows what the letter has to say, the yearly volume, the three problems the agent found and the review that follows.</p><span class="go">Open the walkthrough <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></div>
+  <a class="ex e2 solo rv" style="--i:1;--r:.4deg" href="/caresource/story/"><div class="tx"><span class="no">Start here · 3D walkthrough</span><p class="out">Every letter checked against 18 to 19 rules in about 10 seconds, before it mails.</p><h3>Before the Letter Mails</h3><p class="ds">A 3D walkthrough that follows one denial letter. It shows what the notice has to say, the yearly volume, the two problems the agent found and the review that follows.</p><span class="go">Open the walkthrough <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></div>
     <div class="art"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#F4EEE2" stroke-width="3"/><path d="M100 100L100 20A80 80 0 0 1 172.5 66.2Z" fill="#E6B52C"/><g stroke="#F4EEE2" stroke-width="3"><line x1="100.0" y1="30.0" x2="100.0" y2="22.0"/><line x1="135.0" y1="39.4" x2="139.0" y2="32.5"/><line x1="160.6" y1="65.0" x2="167.5" y2="61.0"/><line x1="170.0" y1="100.0" x2="178.0" y2="100.0"/><line x1="160.6" y1="135.0" x2="167.5" y2="139.0"/><line x1="135.0" y1="160.6" x2="139.0" y2="167.5"/><line x1="100.0" y1="170.0" x2="100.0" y2="178.0"/><line x1="65.0" y1="160.6" x2="61.0" y2="167.5"/><line x1="39.4" y1="135.0" x2="32.5" y2="139.0"/><line x1="30.0" y1="100.0" x2="22.0" y2="100.0"/><line x1="39.4" y1="65.0" x2="32.5" y2="61.0"/><line x1="65.0" y1="39.4" x2="61.0" y2="32.5"/></g><line class="hand" x1="100" y1="100" x2="100" y2="34" stroke="#F4EEE2" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#F4EEE2"/></svg></div></div></a>
 </section>
 
@@ -298,12 +297,12 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
       <div class="steps">
         <div class="step"><b>Letters are drafted</b>About 510 go out on a working day. Most are right. Some are missing a required item or use the wrong state's wording.</div>
         <div class="step"><b>The agent checks each one</b>It compares the letter and its case data with the federal rules and the state's rules. This takes about 10 seconds per letter.</div>
-        <div class="step"><b>A reviewer works a sorted queue</b>Each letter is marked ready to mail, return to drafter, or needs a reviewer's call. Every finding lists the rule it breaks.</div>
+        <div class="step"><b>A reviewer works a sorted queue</b>Each letter is marked ready to mail or return to drafter. Every finding lists the rule it breaks, and the reviewer makes the call.</div>
       </div>
-      <p class="note">This is an illustration of one day's volume. The split between the three groups is not real data.</p>
+      <p class="note">This is an illustration of one day's volume. The split between the two groups is not real data.</p>
     </div>
-    <div class="fig"><canvas id="sort" aria-label="A messy pile of about 510 letters sorts itself into three neat groups: ready to mail, return to drafter, and needs a reviewer's call."></canvas>
-      <div class="trays" id="trays"><span>Ready to mail</span><span>Return to drafter</span><span>Needs a reviewer's call</span></div></div>
+    <div class="fig"><canvas id="sort" aria-label="A messy pile of about 510 letters sorts itself into two groups: ready to mail and return to drafter."></canvas>
+      <div class="trays" id="trays"><span>Ready to mail</span><span>Return to drafter</span></div></div>
   </div>
 </section>
 
@@ -399,12 +398,12 @@ const sheet=kind=>{const w=620,h=800,c=document.createElement('canvas');c.width=
   const line=(y,x0=40,x1=w-40,a=.35)=>{x.strokeStyle=`rgba(28,26,34,${a})`;x.lineWidth=1;x.beginPath();x.moveTo(x0,y);x.lineTo(x1,y);x.stroke()};
   const bars=(y0,y1,step)=>{for(let y=y0;y<y1;y+=step){let px=40;while(px<w-60){const bw=30+rnd()*90;if(px+bw>w-40)break;x.fillStyle=`rgba(28,26,34,${.16+rnd()*.14})`;x.fillRect(px,y,bw,7);px+=bw+10}if(rnd()<.25)y+=step*.6}};
   if(kind==='form'){x.fillStyle='#1B2A55';x.fillRect(0,0,w,14);
-    x.fillStyle=ink;x.font='italic 30px Georgia,serif';x.fillText('Notice of Denial',40,66);
+    x.fillStyle=ink;x.font='italic 30px Georgia,serif';x.fillText('Denial Notice',40,66);
     x.font='13px Helvetica,Arial,sans-serif';x.fillStyle=soft;x.fillText('Riverbend Health Plan · fictional letter',40,90);line(104,40,w-40,.8);
-    [['Member','K. R. · fictional'],['What we decided','12 therapy visits not approved'],['Why','PT eval/tx x12 not MN per IQ; no HEP'],['Date of this notice','11/04/2026']].forEach((f,i)=>{const y=156+i*50;x.fillStyle=soft;x.font='12px Helvetica,Arial,sans-serif';x.fillText(f[0],40,y-18);x.fillStyle=ink;x.font='17px Georgia,serif';x.fillText(f[1],40,y+2);line(y+10)});
-    x.fillStyle=ink;x.font='italic 20px Georgia,serif';x.fillText('Your rights',40,372);
-    ['Appeal within 60 days','Hearing: 402 W. Washington St., Rm E034','Fast appeal decided in 48 hours','Keep services: ask within 10 days'].forEach((t,i)=>{const y=412+i*42;x.strokeStyle=ink;x.lineWidth=1.5;x.strokeRect(40,y-14,16,16);x.beginPath();x.moveTo(43,y-6);x.lineTo(47,y-1);x.lineTo(54,y-12);x.stroke();x.fillStyle=ink;x.font='16px Georgia,serif';x.fillText(t,68,y)});
-    x.fillStyle=soft;x.font='12px Helvetica,Arial,sans-serif';x.fillText('Member Services phone · TTY',40,622);line(660,40,360,.8);x.fillText('Language help',400,622);line(660,400,w-40,.8);
+    [['Service','12 physical therapy visits · right knee'],['Requested','11/03/2026 by Dr. S. Lutz'],['Why did we deny it?','PT eval/tx x12 not MN per IQ; no HEP'],['Ask for a Plan Appeal by','01/03/2027']].forEach((f,i)=>{const y=156+i*50;x.fillStyle=soft;x.font='12px Helvetica,Arial,sans-serif';x.fillText(f[0],40,y-18);x.fillStyle=ink;x.font='17px Georgia,serif';x.fillText(f[1],40,y+2);line(y+10)});
+    x.fillStyle=ink;x.font='italic 20px Georgia,serif';x.fillText('What if I don\'t agree?',40,372);
+    ['Plan Appeal: 60 calendar days','State Fair Hearing: 402 W. Washington St.','Fast appeal: decided in 48 hours','Keep services: ask within 10 days'].forEach((t,i)=>{const y=412+i*42;x.strokeStyle=ink;x.lineWidth=1.5;x.strokeRect(40,y-14,16,16);x.beginPath();x.moveTo(43,y-6);x.lineTo(47,y-1);x.lineTo(54,y-12);x.stroke();x.fillStyle=ink;x.font='16px Georgia,serif';x.fillText(t,68,y)});
+    x.fillStyle=soft;x.font='12px Helvetica,Arial,sans-serif';x.fillText('Questions: 1-800-555-0177 (TTY 711)',40,622);line(660,40,360,.8);x.fillText('Language help',400,622);line(660,400,w-40,.8);
     x.fillStyle=ink;x.font='16px Georgia,serif';x.fillText('Español: see enclosed',404,652);
     bars(700,760,18);x.fillStyle=soft;x.font='11px Helvetica,Arial,sans-serif';x.fillText('Fictional letter. No real member data.',40,784)}
   if(kind==='notes'){x.fillStyle=ink;x.font='italic 26px Georgia,serif';x.fillText('Clinical notes',40,62);line(78,40,w-40,.8);for(let y=110;y<h-30;y+=30)line(y,40,w-40,.18);bars(98,h-60,30)}
@@ -430,8 +429,8 @@ if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(e
 const cv=document.getElementById('sort'),cx=cv.getContext('2d'),queue=document.getElementById('queue'),count=document.getElementById('count'),clab=document.getElementById('clab'),steps=[...document.querySelectorAll('.step')],trays=document.getElementById('trays');
 let W=0,H=0,slips=[],lastSt=-1;const N=510,TAB=['#2F4BDB','#E6B52C','#4F8F84'];
 const build=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
-  const top=8,bot=H-44,tw=W/3,cols=W<520?8:10,rows=Math.ceil(130/cols),pad=tw*(W<520?.05:.07),cw=(tw-pad*2)/cols,ch=Math.min((bot-top)/rows,cw*.8),oy=bot-rows*ch;
-  seed=11;slips=[];for(let k=0;k<N;k++){const t=k%3,idx=Math.floor(k/3),ci=idx%cols,ri=Math.floor(idx/cols);
+  const top=8,bot=H-44,tw=W/2,cols=W<520?10:14,rows=Math.ceil(Math.ceil(N/2)/cols),pad=tw*(W<520?.05:.07),cw=(tw-pad*2)/cols,ch=Math.min((bot-top)/rows,cw*.8),oy=bot-rows*ch;
+  seed=11;slips=[];for(let k=0;k<N;k++){const t=k%2,idx=Math.floor(k/2),ci=idx%cols,ri=Math.floor(idx/cols);
     const a=rnd()*6.283,rad=Math.sqrt(rnd())*Math.min(W*.3,H*.36);
     slips.push({t,tx:t*tw+pad+ci*cw,ty:oy+ri*ch,w:cw*.86,h:ch*.78,px:W/2+Math.cos(a)*rad*1.25-cw*.6,py:(top+bot)/2+Math.sin(a)*rad-ch*.5,pr:(rnd()-.5)*2.4,d:rnd(),f:rnd()})}
   slips.sort((a,b)=>a.f-b.f)};
