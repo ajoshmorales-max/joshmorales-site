@@ -100,7 +100,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
   <div id="top">
     <div id="brand">Before the Letter Mails · denial letter check</div>
     <div id="inst" class="hide" aria-live="off">
-      <div class="strip"><span>Letter check by hand</span><div class="cells a" id="ca" hidden></div><b id="da" style="min-width:auto">0:00</b></div>
+      <div class="strip" style="display:none"><span>Letter check by hand</span><div class="cells a" id="ca" hidden></div><b id="da" style="min-width:auto">0:00</b></div>
       <div class="strip" id="s2"><span>Standard request</span><div class="cells t" id="ct"></div><b id="dt">Day 0</b></div>
       <div class="strip" id="s3"><span>AI check</span><b id="pc" style="min-width:auto">0 s</b></div>
     </div>
@@ -121,11 +121,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 
 <div class="card hide" id="c-ai">
   <h3>AI check · Letter IN-55120 · physical therapy</h3>
-  <div class="out">Return to drafter <span>18 rules · 3 issues</span></div>
+  <div class="out">Return to drafter <span>18 rules · 2 issues</span></div>
   <div class="fi"><span class="pin">1</span><span>Reason is written in codes the member cannot read. <span class="rid" tabindex="0" data-q="Notices to members shall not exceed a fifth-grade reading level. Indiana Hoosier Healthwise contract, p.168">I7</span></span><em>Why: "PT eval/tx x12 not MN per InterQual"</em></div>
   <div class="fi"><span class="pin">2</span><span>Hearing requests go to an old address. <span class="rid" tabindex="0" data-q="Required fair hearing wording, mailed to the Office of Administrative Law Proceedings, 100 N. Senate Avenue, Suite N802. Indiana contract p.117; 2026 member handbook p.94">I2</span></span><em>Hearing: "402 W. Washington St., Room E034"</em></div>
-  <div class="fi"><span class="pin">3</span><span>No TTY number for members who are deaf or hard of hearing. <span class="rid" tabindex="0" data-q="Notices must include the plan's toll-free and TTY numbers. 42 CFR 438.10(d)(3)">F7</span></span><em>Header: "Member Services: call us"</em></div>
-  <div class="note">Fixes for the drafter: (1) explain the reason in plain words, (2) use the current hearing office address, (3) add the toll-free and TTY numbers.</div>
+  <div class="note">Fixes for the drafter: (1) explain the reason in plain words, (2) use the current hearing office address.</div>
 </div>
 
 <div class="card hide" id="c-calc">
@@ -156,10 +155,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 <div id="wall" class="hide">
   <div class="in">
     <h1>Every denial letter checked before it mails.</h1>
-    <div class="figs"><div><b>40/40</b><span>planted errors found, fresh letters</span></div><div><b>0</b><span>false alarms on clean letters</span></div><div><b>~10 s</b><span>per letter</span></div><div><b>~2,200 h</b><span>a year for every minute of hand checking per letter</span></div></div>
+    <div class="figs"><div><b>40/40</b><span>planted errors found, fresh letters</span></div><div><b>0</b><span>false alarms on clean letters</span></div><div><b>~10 s</b><span>per letter</span></div><div><b>25/27</b><span>rules confirmed against current sources</span></div></div>
     <div class="two">
       <div><h2>What it does</h2><ul><li>Reads each denial letter and its case data against 10 federal rules and the state's rules.</li><li>Cites each finding to the rule and the exact line in the letter, or says what is missing.</li><li>Writes the fix for the drafter.</li><li>Leaves date math to code in the flow, not to the model.</li><li>Never mails, edits or approves a letter. A reviewer decides, and every override is logged.</li></ul></div>
-      <div><h2>Proven, and what is estimated</h2><ul><li>Proven: CareSource's 2025 prior authorization reports show about 132,700 denials in Ohio and Indiana Medicaid. One letter per denial is inferred, about 510 a working day.</li><li>Proven: federal rule 42 CFR 438.404 sets what every notice must explain; Ohio sets 7-day and 48-hour decision limits, and Indiana 48 and 24 business hours.</li><li>Proven on fictional letters: 40 of 40 planted errors found on 30 fresh letters, 0 false alarms, after one rule fix (37 of 40 on the first run).</li><li>Estimated: minutes a reviewer spends checking a letter by hand. Each minute is about 2,200 hours a year. Your own timestamps can measure the real number.</li></ul></div>
+      <div><h2>Proven, and what is estimated</h2><ul><li>Proven: CareSource's 2025 prior authorization reports show about 132,700 denials in Ohio and Indiana Medicaid. One letter per denial is inferred, about 510 a working day.</li><li>Proven: federal rule 42 CFR 438.404 sets what every notice must explain; Ohio sets 7-day and 48-hour decision limits, and Indiana 48 and 24 business hours.</li><li>Proven on fictional letters: 40 of 40 planted errors found on 30 fresh letters, 0 false alarms, after one rule fix (37 of 40 on the first run).</li></ul></div>
     </div>
     <div class="two">
       <div><h2>Try it</h2><a class="cta" href="/caresource/demo/" target="_blank" rel="noopener">Open the live demo →</a><br><a class="cta" style="background:none;color:var(--paper);border:1px solid currentColor;margin-top:12px" href="/caresource/">← Back to the main page</a><p style="color:var(--mut);font-size:14px;margin:12px 0 0">Next step: run it on a few hundred past letters and compare its findings with your compliance reviews.</p></div>
@@ -250,12 +249,12 @@ for(let i=0;i<30;i++){const a=(i/29-0.5)*1.5;const x=Math.sin(a)*90,z=-70-Math.c
   const cap=new THREE.Mesh(new THREE.CircleGeometry(1.1,20),MB('#3c5680'));cap.rotation.x=-Math.PI/2;cap.position.set(x,30,z);scene.add(cap);
   const halo=new THREE.Mesh(new THREE.RingGeometry(1.6,3.2,32),MB(C.tl.clone(),{transparent:true,opacity:0,side:THREE.DoubleSide}));halo.rotation.x=-Math.PI/2;halo.position.set(x,0.05,z);scene.add(halo);
   COLS.push({m,cap,halo,x,z,lit:0})}
-const COL0=COLS[14];const RANK=COLS.map((_,i)=>[...Array(30).keys()].sort((a,b)=>Math.abs(a-14.5)-Math.abs(b-14.5)).indexOf(i));
+const COL0=COLS[14];COLS.forEach(c=>{if(c!==COL0){c.m.visible=false;c.cap.visible=false;c.halo.visible=false}});const RANK=COLS.map((_,i)=>[...Array(30).keys()].sort((a,b)=>Math.abs(a-14.5)-Math.abs(b-14.5)).indexOf(i));
 
 /* tracks: from far front to each column */
 const trackMat=new THREE.LineBasicMaterial({color:0x2a4a78,transparent:true,opacity:0.55});
 const START=[];for(let i=0;i<30;i++){const s=new THREE.Vector3((i/29-0.5)*260,0.05,240);START.push(s);
-  const g=new THREE.BufferGeometry().setFromPoints([s,new THREE.Vector3(COLS[i].x,0.05,COLS[i].z+2)]);scene.add(new THREE.Line(g,trackMat))}
+  const g=new THREE.BufferGeometry().setFromPoints([s,new THREE.Vector3(COL0.x,0.05,COL0.z+2)]);scene.add(new THREE.Line(g,trackMat))}
 
 /* the stream: instanced slabs flowing to the columns */
 const NS=2600;const slabGeo=new THREE.BoxGeometry(1.7,0.1,1.15);
@@ -263,7 +262,7 @@ const stream=new THREE.InstancedMesh(slabGeo,MB(0xf7f3ea),NS);scene.add(stream);
 const sd=new Float32Array(NS*3);for(let i=0;i<NS;i++){sd[i*3]=Math.floor(Math.random()*30);sd[i*3+1]=Math.random();sd[i*3+2]=0.018+Math.random()*0.02}
 const dm=new THREE.Object3D();let streamK=1,streamSpeed=1;
 function updStream(dt){const t=dt*streamSpeed;for(let i=0;i<NS;i++){const c=sd[i*3];let u=sd[i*3+1]+sd[i*3+2]*t;if(u>1)u-=1;sd[i*3+1]=u;
-  const s=START[c],e=COLS[c];dm.position.set(lerp(s.x,e.x,u),0.6+Math.sin(u*40+i)*0.08,lerp(s.z,e.z+2,u));dm.rotation.set(0,Math.atan2(e.x-s.x,e.z-s.z),0);dm.scale.setScalar(streamK*(u>0.97?(1-u)*33:1));dm.updateMatrix();stream.setMatrixAt(i,dm.matrix)}
+  const s=START[c],e=COL0;dm.position.set(lerp(s.x,e.x,u),0.6+Math.sin(u*40+i)*0.08,lerp(s.z,e.z+2,u));dm.rotation.set(0,Math.atan2(e.x-s.x,e.z-s.z),0);dm.scale.setScalar(streamK*(u>0.97?(1-u)*33:1));dm.updateMatrix();stream.setMatrixAt(i,dm.matrix)}
   stream.instanceMatrix.needsUpdate=true}
 
 /* hero request: a slab with five document panes */
@@ -273,18 +272,19 @@ function docTex(title,lines,hl){const c=document.createElement('canvas');c.width
   g.font='24px "IBM Plex Sans",Arial';let y=150;lines.forEach(l=>{if(l===hl){g.fillStyle='rgba(245,165,36,.35)';g.fillRect(24,y-28,464,40)}g.fillStyle='#1b2638';g.fillText(l,32,y);y+=44});
   for(let k=0;k<6;k++){g.fillStyle='#dcd6c8';g.fillRect(32,y+k*26,300+Math.random()*150,10)}
   const t=new THREE.CanvasTexture(c);return t}
-const DOCS=[['Header',['Riverbend Health Plan','Indianapolis, Indiana','Member Services: call us','No TTY number listed'],'Member Services: call us'],
- ['What we decided',['12 therapy visits','Right knee','Asked for 11/03/2026','Not approved']],
- ['Why',['PT eval/tx x12 not MN','per InterQual; no HEP','ICD-10 M25.561','(as written)'],'PT eval/tx x12 not MN'],
- ['Your rights',['Appeal within 60 days','Fast appeal: 48 hours','Keep services: 10 days','Hearing: 120 days']],
- ['State fair hearing',['Office of Administrative','Law Proceedings','402 W. Washington St.','Room E034'],'402 W. Washington St.']];
+const DOCS=[['Letterhead',['Riverbend Health Plan','Indianapolis, Indiana','Denial Notice','Dated 11/04/2026']],
+ ['Enrollee',['Enrollee IN-55120','Service: 12 PT visits','Provider: Dr. S. Lutz','Appeal by 01/03/2027']],
+ ['Why am I getting this?',['Asked for 11/03/2026','12 physical therapy visits','Right knee','Request denied']],
+ ['Why did we deny it?',['PT eval/tx x12 not MN','per InterQual; no HEP','ICD-10 M25.561','(as written)'],'PT eval/tx x12 not MN'],
+ ['What if I don\'t agree?',['Plan Appeal: 60 days','Fast track: 48 hours','Keep services: 10 days','Call 1-800-555-0177']],
+ ['State Fair Hearing',['Office of Administrative','Law Proceedings','402 W. Washington St.','Room E034'],'402 W. Washington St.']];
 const hero=new THREE.Group();scene.add(hero);
 const heroSlab=new THREE.Mesh(new THREE.BoxGeometry(4.2,0.22,2.9),MB('#f7f3ea'));hero.add(heroSlab);
 const heroGlow=new THREE.Mesh(new THREE.PlaneGeometry(6.4,5),MB(C.amb.clone(),{transparent:true,opacity:0}));heroGlow.rotation.x=-Math.PI/2;heroGlow.position.y=-0.12;hero.add(heroGlow);
 const panes=DOCS.map((d,i)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(3.1,4),new THREE.MeshBasicMaterial({map:docTex(d[0],d[1],d[2]),transparent:true,opacity:0,side:THREE.DoubleSide}));hero.add(p);return p});
 const pinS=[];function pinTex(n,lab){const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');g.fillStyle='#f5a524';g.beginPath();g.arc(48,48,40,0,7);g.fill();g.fillStyle='#2a1800';g.font='700 44px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(n,48,50);g.fillStyle='#2fd6b5';g.font='600 34px "IBM Plex Mono",monospace';g.textAlign='left';g.fillText(lab,104,50);return new THREE.CanvasTexture(c)}
-[['1','I7',2],['2','I2',4],['3','F7',0]].forEach(([n,l,d],k)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:pinTex(n,l),transparent:true,opacity:0,depthTest:false}));s.scale.set(2.4,0.9,1);hero.add(s);pinS.push({s,d,k})});
-function layPanes(open,sel){panes.forEach((p,i)=>{const a=(i-2)*0.42;const fan=new THREE.Vector3(Math.sin(a)*7.2,3.4+Math.cos(a)*0.6,-Math.cos(a)*1.2+0.6);
+[['1','I7',3],['2','I2',5]].forEach(([n,l,d],k)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:pinTex(n,l),transparent:true,opacity:0,depthTest:false}));s.scale.set(2.4,0.9,1);hero.add(s);pinS.push({s,d,k})});
+function layPanes(open,sel){panes.forEach((p,i)=>{const a=(i-2.5)*0.36;const fan=new THREE.Vector3(Math.sin(a)*7.2,3.4+Math.cos(a)*0.6,-Math.cos(a)*1.2+0.6);
   p.position.lerpVectors(new THREE.Vector3(0,0.2+i*0.03,0),fan,open);p.rotation.set(lerp(-Math.PI/2,-0.12,open),lerp(0,-a*0.6,open),0);
   p.material.opacity=Math.min(1,open*1.4)*(sel==null||sel===i?1:0.55);p.scale.setScalar(sel===i?lerp(1,1.12,open):1)})}
 
@@ -296,7 +296,7 @@ function lbl(text,w,h,bg,fg,size){const c=document.createElement('canvas');c.wid
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:0,depthTest:false}));s.scale.set(w,h,1);scene.add(s);return s}
 const provLbl=lbl('DRAFTER · FIX AND RECHECK',30,3.2,null,'#f5a524',52);provLbl.position.set(LC.x+LR[0]*0.2,9,LC.z+LR[1]+4);
 const retLbl=lbl('RETURNED',12,2.6,'#f5a524','#2a1800',96);
-const colLbl=lbl('1 COLUMN = 1 FULL-TIME YEAR',30,2.6,null,'#9fb0c8',56);colLbl.position.set(0,36,-62);
+const colLbl=lbl('REVIEW QUEUE',20,2.6,null,'#9fb0c8',64);colLbl.position.set(0,36,-62);
 
 /* swarm of 13,497 on the loop */
 const NW=13497;const swarm=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,0.12,1.5),MB(0xf5a524,{fog:false}),NW);swarm.visible=false;scene.add(swarm);
@@ -321,13 +321,12 @@ const lanes=Object.keys(laneX).map(k=>{const l=new THREE.Mesh(new THREE.PlaneGeo
 /* ---------- scenes ---------- */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const S=[
- {k:0,h:'Medicaid denial letters.',s:'When a request is denied, the member gets a letter that the law says must explain the decision and their rights. '+(TOUCH?'Tap':'Click')+' anywhere to follow one letter.',pos:V(0,42,105),look:V(0,8,-40)},
- {k:1,h:'One letter. Five parts.',s:'Before it mails, someone has to check each part against the federal rules and the state\'s rules: the reason, the deadlines, the hearing address, the phone and TTY numbers, the language help. By hand that takes a few minutes (estimate). In this letter, the reason is written in codes.',pos:V(0,9,22),look:V(0,4.6,6),dur:6,inst:1},
- {k:9,h:'Now do that about 510 times a day.',s:'About 132,700 denials in Ohio and Indiana in 2025, each with a letter that has to be right and on time.',pos:V(30,26,70),look:V(0,10,-50),card:'c-load',up:1},
- {k:4,h:'Now an AI check reads it first.',s:'When the letter is saved, the agent checks it against 18 rules in about 10 seconds. It finds three issues, each with its rule, the exact line and the fix. The reviewer opens a letter that is already checked.',pos:V(9,12,26),look:V(0,6,-2),dur:5,inst:3,card:'c-ai',up:1},
- {k:5,h:'Put in your own minutes.',s:'Drag the slider. Each column that lights up is one full-time year of checking that the agent does first.',pos:V(-18,40,70),look:V(-14,14,-44),card:'c-calc',up:1},
+ {k:0,h:'A denial starts a clock.',s:'When a prior authorization is denied, the member gets a notice. The date on it starts their 60 days to ask for an appeal. '+(TOUCH?'Tap':'Click')+' anywhere to follow one notice from draft to mailbox.',pos:V(0,42,105),look:V(0,8,-40)},
+ {k:1,h:'The notice, as drafted.',s:'It follows the federal model notice: what was asked for, why it was denied, how to appeal and the state fair hearing. Before it mails, it has to meet 10 federal rules and 8 Indiana rules. In this draft, the reason is written in codes and the hearing address is out of date.',pos:V(0,9,22),look:V(0,4.6,6),dur:6},
+ {k:9,h:'About 510 notices a working day.',s:'About 132,700 denials in Ohio and Indiana in 2025, each with a notice that has to be right and on time.',pos:V(30,26,70),look:V(0,10,-50),card:'c-load',up:1},
+ {k:4,h:'Checked before it leaves.',s:'When the draft is saved, the agent checks it against the 18 rules for an Indiana notice in about 10 seconds. It finds both issues, each with its rule, the exact line and the fix.',pos:V(9,12,26),look:V(0,6,-2),dur:5,inst:3,card:'c-ai',up:1},
  {k:6,h:'Tested on 30 fresh letters.',s:'15 Ohio and 15 Indiana letters, 40 planted errors copied from real audit findings, and 10 clean letters. The pass lines were set before the first run.',pos:V(0,30,40),look:V(0,2,-18),dur:7,card:'c-proof',up:1},
- {k:7,h:'It flags. The reviewer decides.',s:'Nothing mails until a reviewer acts. Try it.',pos:V(COL0.x+10,14,COL0.z+26),look:V(COL0.x,9,COL0.z),card:'c-dec',up:1,wait:1},
+ {k:7,h:'A reviewer makes the call.',s:'The notice does not mail until a reviewer acts. Try it.',pos:V(COL0.x+10,14,COL0.z+26),look:V(COL0.x,9,COL0.z),card:'c-dec',up:1,wait:1},
  {k:8,h:'',s:'',pos:V(0,90,180),look:V(0,0,-30),wall:1}
 ];
 let cur=0,st=performance.now(),decided=false;
@@ -355,15 +354,15 @@ $('copy').addEventListener('click',e=>{if(!e.target.closest('#dots'))next()});
 $('again').addEventListener('click',()=>{cam.position.set(0,140,320);go(0)});
 
 /* calculator */
-let litN=3.2;
+let litN=0;
 function calc(){const m=+$('mins').value,h=Math.round(132700*m/60),f=h/2080;$('mo').textContent=m+(m===1?' minute':' minutes');$('o0').textContent=(Math.round(h/100)*100).toLocaleString()+' hours';$('o1').textContent=(Math.round(h/100)*100).toLocaleString();$('o2').textContent=f.toFixed(1);litN=f;}
 
-$('mins').addEventListener('input',calc);calc();
+$('mins').addEventListener('input',calc);
 
 /* decision */
 let decT=0,decKind='';
 function decide(kind){decided=true;decKind=kind;decT=performance.now();const r=$('dRes');r.style.display='block';
-  r.textContent=kind==='send'?'Logged: returned to the drafter, matched the findings. The three fixes went with it. '+(TOUCH?'Tap':'Click')+' to continue.':'Logged: approved to mail, overrode the findings. The reviewer\'s call stands, and the override is reviewed. '+(TOUCH?'Tap':'Click')+' to continue.';$('hint').textContent=TOUCH?'Tap to continue →':'Click or press →'}
+  r.textContent=kind==='send'?'Logged: returned to the drafter, matched the findings. Both fixes went with it. '+(TOUCH?'Tap':'Click')+' to continue.':'Logged: approved to mail, overrode the findings. The reviewer\'s call stands, and the override is reviewed. '+(TOUCH?'Tap':'Click')+' to continue.';$('hint').textContent=TOUCH?'Tap to continue →':'Click or press →'}
 $('dSend').addEventListener('click',()=>decide('send'));$('dOver').addEventListener('click',()=>decide('over'));
 
 /* ---------- frame ---------- */
