@@ -151,10 +151,10 @@ const I={up:ic('<path d="M8 11V3M4.5 6.5 8 3l3.5 3.5M3 13h10"/>'),plus:ic('<path
 const APPS=[["sp","SharePoint","S","var(--sp)"],["pa","Power Automate","PA","var(--pa)"],["cs","Copilot Studio","CS","var(--cs)"],["ol","Outlook","O","var(--ol)"],["app","Review app","R","var(--app)"]];
 const STEPS=[["sp","Letter saved"],["pa","Flow runs"],["cs","Agent checks"],["ol","Reviewer emailed"],["app","Reviewer decides"]];
 const status=r=>r.verdict==="running"?`<span class="pill p-run">Checking…</span>`:r.verdict==="failed"?`<span class="pill p-ret">Check failed</span>`:r.verdict==="return"?`<span class="pill p-ret">Return to drafter</span>`:`<span class="pill p-ok">Ready to mail</span>`;
-const fname=r=>`Letter_${r.id}_${r.member.replace(/[^A-Za-z]+/g,"_")}.docx`;
+const fname=r=>`NOABD_${r.id}.docx`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function chrome(){
-  $("#pick").innerHTML=R.map(r=>`<option value="${r.id}"${r.id===cur?" selected":""}>Letter ${r.id} · ${esc(r.member)} · ${r.state}</option>`).join("");
+  $("#pick").innerHTML=R.map(r=>`<option value="${r.id}"${r.id===cur?" selected":""}>Case ${r.id} · ${r.state} · ${r.type.replace(" (expedited)","")}</option>`).join("");
   const r=byId[cur]; $("#pickInfo").textContent=`${r.live?"Live run · ":""}${r.type} · ${r.verdict==="running"?"checking":r.verdict==="failed"?"check failed":r.verdict==="return"?r.findings.length+" finding"+(r.findings.length>1?"s":""):"no findings"}`;
   $("#steps").innerHTML=STEPS.map((s,i)=>`<button data-v="${s[0]}" class="${view===s[0]?"on":""}"><span class="n">${i+1}</span>${s[1]}</button>`).join("");
   $("#rail").innerHTML=APPS.map(a=>`<button data-v="${a[0]}" title="${a[1]}" class="${view===a[0]?"on":""}"><span class="ap" style="background:${a[3]}">${a[2]}</span></button>`).join("")+`<a href="/caresource/" title="Back to the CareSource page" style="margin-top:auto;margin-bottom:12px;font-size:11px;color:var(--fg3);text-align:center;text-decoration:none">← Back</a>`;
@@ -244,7 +244,7 @@ function vOL(){
   const subj=x=>x.verdict==="return"?`Letter ${x.id} is ready for review · ${x.findings.length} finding${x.findings.length>1?"s":""}`:`Letter ${x.id} checked · no findings`;
   let h=`<div class="cmd"><button class="cb">${I.mail}New mail</button><button class="cb">Delete</button><button class="cb">Archive</button><button class="cb">Move to</button><button class="cb">Read / Unread</button></div>`;
   h+=`<div class="mail"><div class="fold"><div class="fh">Favorites</div><div class="fi">Inbox</div><div class="fi">Sent Items</div><div class="fi">Drafts</div><div class="fh" style="margin-top:8px">Letter review team</div><div class="fi on">Inbox <b>${done.length}</b></div><div class="fi">Returned letters</div><div class="fi">Archive</div></div>
-   <div class="ml"><div class="mtab"><span class="on">Focused</span><span>Other</span></div>${sorted.map(x=>`<div class="mi${x.id===cur?" on":""}" data-id="${x.id}"><span class="pic">CD</span><div style="min-width:0"><div class="fr">Check denial letter (flow)</div><div class="sj">${subj(x)}</div><div class="pv">${esc(x.member)} · ${x.state} · ${x.type}</div></div></div>`).join("")}</div>
+   <div class="ml"><div class="mtab"><span class="on">Focused</span><span>Other</span></div>${sorted.map(x=>`<div class="mi${x.id===cur?" on":""}" data-id="${x.id}"><span class="pic">CD</span><div style="min-width:0"><div class="fr">Check denial letter (flow)</div><div class="sj">${subj(x)}</div><div class="pv">Case ${x.id} · ${x.state} · ${x.type}</div></div></div>`).join("")}</div>
    <div class="mr"><h3>${subj(r)}</h3><div class="from"><span class="pic">CD</span><div><b>Check denial letter (flow)</b><div class="muted">To: Letter review team · ${r.saved}</div></div><div class="rb" style="margin:0 0 0 auto"><button class="btn">Reply</button><button class="btn">Forward</button></div></div>
    <p style="margin-bottom:12px">${r.verdict==="return"?`The checker found ${r.findings.length} problem${r.findings.length>1?"s":""} in ${fname(r)}. Nothing has been mailed. Please review and decide.`:`The checker found no problems in ${fname(r)}. Please confirm before it is released to the mail vendor.`}</p>
    ${r.findings.length?`<table style="margin-bottom:16px"><thead><tr><th>#</th><th>Finding</th><th>Rules</th></tr></thead><tbody>${r.findings.map((f,i)=>`<tr><td>${i+1}</td><td style="white-space:normal">${esc(f.t)}</td><td>${f.ids.join(", ")}</td></tr>`).join("")}</tbody></table>`:""}
@@ -257,7 +257,7 @@ let composing=false, liveN=0;
 const nowStr=()=>{const d=new Date();return d.toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}).replace(" at ",", ")};
 function formHTML(){const b=byId[cur]&&!byId[cur].live?byId[cur]:R.find(x=>!x.live);
   return `<div class="card frm"><h2>Upload a letter</h2><div class="muted">Start from any test letter, change anything you like (for example, delete the TTY number or make the decision late), then save. Saving runs the real agent on it.</div>
-  <label>Start from</label><select id="fFrom">${R.filter(x=>!x.live).map(x=>`<option value="${x.id}"${x.id===b.id?" selected":""}>Letter ${x.id} · ${esc(x.member)} · ${x.state}</option>`).join("")}</select>
+  <label>Start from</label><select id="fFrom">${R.filter(x=>!x.live).map(x=>`<option value="${x.id}"${x.id===b.id?" selected":""}>Case ${x.id} · ${x.state} · ${x.type.replace(" (expedited)","")}</option>`).join("")}</select>
   <div class="two"><div><label>State</label><select id="fState"><option${b.state==="Ohio"?" selected":""}>Ohio</option><option${b.state==="Indiana"?" selected":""}>Indiana</option></select></div>
   <div><label>Request type</label><select id="fType"><option${!/Urgent/.test(b.type)?" selected":""}>Standard</option><option${/Urgent/.test(b.type)?" selected":""}>Urgent (expedited)</option></select></div>
   <div><label>Request received</label><input id="fRecv" value="${esc(b.received)}"></div><div><label>Decision made</label><input id="fDec" value="${esc(b.decided)}"></div>
