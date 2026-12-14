@@ -247,6 +247,28 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 .arr{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;overflow:visible}
 
 /* results visual */
+.dleg{display:none;list-style:none;margin:14px 0 0;padding:0;font-size:14.5px;line-height:1.4}.dleg li{display:flex;gap:10px;align-items:center;margin:6px 0}.dleg i{width:14px;height:14px;flex:none;border:1px solid rgba(14,18,32,.2)}
+@media(max-width:700px){.dbar{height:36px}.dbar .pw,.dbar .back,.dbar .cl{font-size:0!important;padding:0!important;color:transparent!important}.dleg{display:block}.dax{font-size:12px}}
+.ts{margin:clamp(40px,5vw,72px) 0 0;background:var(--ink);color:var(--cream);padding:clamp(24px,3.4vw,52px)}
+.ts h3{font-family:Newsreader,serif;font-weight:500;font-size:clamp(30px,3.4vw,54px);margin:0 0 10px;line-height:1.05}
+.ts .tl{max-width:64ch;color:#D8D2C4;font-size:clamp(15px,1.2vw,17.5px);margin:0 0 clamp(22px,3vw,36px)}
+.ts .tl a{color:var(--mus)}
+.ts-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;max-width:820px}
+.ts-ctl label{font-weight:600;font-size:clamp(15px,1.2vw,17px)}
+.ts-ctl output{font-family:Newsreader,serif;font-size:clamp(28px,2.6vw,40px);color:var(--mus);white-space:nowrap}
+.ts-ctl input{grid-column:1/-1;width:100%;accent-color:var(--mus);height:28px}
+.ts-ctl small{grid-column:1/-1;color:#AFA899;font-size:13px}
+.ts-bars{margin:clamp(22px,3vw,34px) 0;display:grid;gap:10px;max-width:980px}
+.ts-row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;align-items:center;font-size:14.5px}
+.ts-track{height:30px;background:rgba(244,238,226,.08);position:relative}
+.ts-fill{font-style:normal;position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding-left:10px;font-weight:600;font-size:13.5px;white-space:nowrap;transition:width .35s ease}
+.ts-fill.h{background:#C2391B;color:#fff}.ts-fill.c{background:var(--mus);color:var(--ink);min-width:4px}
+.ts-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,26px);border-top:1px solid rgba(244,238,226,.25);padding-top:18px;max-width:980px}
+.ts-out b{display:block;font-family:Newsreader,serif;font-weight:500;font-size:clamp(36px,4vw,64px);line-height:1;color:var(--mus);white-space:nowrap}
+.ts-out span{display:block;margin-top:6px;font-size:14px;color:#D8D2C4;line-height:1.35}
+.ts .fn{margin:18px 0 0;font-size:13px;color:#AFA899;max-width:80ch}
+@media(max-width:700px){.ts-out{grid-template-columns:1fr}.ts-row{grid-template-columns:1fr;gap:4px}}
+
 .sb{border-top:2px solid var(--ink);margin:0 0 clamp(48px,6vw,84px)}
 .sb-h,.sb-r{display:grid;grid-template-columns:minmax(0,1.05fr) repeat(var(--runs,3),minmax(0,1fr));gap:clamp(12px,1.6vw,28px);align-items:center;border-bottom:1px solid #CFC6B5;padding:16px 0}
 .sb-h{align-items:end;padding-top:20px}
@@ -404,6 +426,19 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
   <h2 class="serif rv">Results from the test</h2>
   <p class="blead rv">Before the first run, I set the score it had to hit. Then I ran it three times, each time on letters it had never seen. The first run failed. I fixed the cause, and the next two passed.</p>
   <div class="sb rv" style="--runs:3"><div class="sb-h"><span></span><div><span class="rn">Run 1</span><small>Dec 12 · 30 letters</small></div><div><span class="rn">Run 2</span><small>Dec 12 · 30 new letters, after fixing one rule</small></div><div><span class="rn">Run 3</span><small>Dec 14 · 30 new letters, after an Indiana rule update</small></div></div><div class="sb-r"><div class="ms"><b>Mistakes caught</b><span>Pass line: at least 38 of 40</span></div><div class="sb-c bad" data-run="Run 1"><span class="v">37<em> / 40</em></span><span class="bar"><i class="fill" style="--w:92.5%"></i><i class="line" style="left:95%"></i></span></div><div class="sb-c ok" data-run="Run 2"><span class="v">40<em> / 40</em></span><span class="bar"><i class="fill" style="--w:100%"></i><i class="line" style="left:95%"></i></span></div><div class="sb-c ok" data-run="Run 3"><span class="v">40<em> / 40</em></span><span class="bar"><i class="fill" style="--w:100%"></i><i class="line" style="left:95%"></i></span></div></div><div class="sb-r"><div class="ms"><b>False alarms</b><span>Pass line: no more than 3</span></div><div class="sb-c ok" data-run="Run 1"><span class="v">1</span><span class="bar"><i class="zone" style="left:0;width:60%"></i><i class="fill" style="--w:20%"></i><i class="line" style="left:60%"></i></span></div><div class="sb-c ok" data-run="Run 2"><span class="v">0</span><span class="bar"><i class="zone" style="left:0;width:60%"></i><i class="fill" style="--w:0%"></i><i class="line" style="left:60%"></i></span></div><div class="sb-c ok" data-run="Run 3"><span class="v">0</span><span class="bar"><i class="zone" style="left:0;width:60%"></i><i class="fill" style="--w:0%"></i><i class="line" style="left:60%"></i></span></div></div><div class="sb-r"><div class="ms"><b>Correct letters left alone</b><span>Should come back with no findings</span></div><div class="sb-c na" data-run="Run 1"><span class="v">Not tracked</span></div><div class="sb-c ok" data-run="Run 2"><span class="v">10<em> / 10</em></span><span class="bar"><i class="fill" style="--w:100%"></i></span></div><div class="sb-c ok" data-run="Run 3"><span class="v">10<em> / 10</em></span><span class="bar"><i class="fill" style="--w:100%"></i></span></div></div><div class="sb-r"><div class="ms"><b>Time to check one letter</b><span>Reported, not graded</span></div><div class="sb-c nt" data-run="Run 1"><span class="v">10.8 s</span></div><div class="sb-c nt" data-run="Run 2"><span class="v">9.9 s</span></div><div class="sb-c nt" data-run="Run 3"><span class="v">10.4 s</span></div></div><div class="sb-r vd"><div class="ms"><b>Result</b><span>Passes only if every line is met</span></div><div class="sb-c" data-run="Run 1"><span class="vst bad">Failed</span><span class="why">It flagged 3 language-help mistakes for the wrong reason. I rewrote that one rule.</span></div><div class="sb-c" data-run="Run 2"><span class="vst ok">Passed</span></div><div class="sb-c" data-run="Run 3"><span class="vst ok">Passed</span></div></div></div>
+
+  <div class="ts rv" id="ts">
+    <h3>Time back each day</h3>
+    <p class="tl">CMS estimates a health plan spends about <b>10 minutes</b> completing and reviewing one denial notice. That figure is printed on its Medicare denial notice, Form CMS-10003, and it is the only published time per denial letter I could find. No one publishes how much of those 10 minutes goes to checking the letter, so set it yourself.</p>
+    <div class="ts-ctl"><label for="tsm">Minutes spent checking one letter by hand</label><output id="tso">5 min</output><input id="tsm" type="range" min="1" max="10" step="1" value="5" aria-describedby="tsn"><small id="tsn">1 to 10 minutes. 10 is CMS's estimate for the whole notice, writing included.</small></div>
+    <div class="ts-bars">
+      <div class="ts-row"><span>One letter by hand</span><div class="ts-track"><i class="ts-fill h" id="tsbh" style="width:50%">5 min</i></div></div>
+      <div class="ts-row"><span>With the checker</span><div class="ts-track"><i class="ts-fill c" id="tsbc" style="width:1.7%"></i></div></div>
+      <div class="ts-row"><span></span><small style="color:#AFA899">About 10 seconds, plus the reviewer's look at what it found.</small></div>
+    </div>
+    <div class="ts-out"><div><b id="tsd">42</b><span>staff hours of checking a working day, across about 510 letters</span></div><div><b id="tsy">11,100</b><span>staff hours a year, across about 132,700 Ohio and Indiana denials</span></div><div><b id="tsf">5.3</b><span>full-time people's worth of checking a year</span></div></div>
+    <p class="fn">Letters a day: 132,700 standard denials in 2025 (CareSource Ohio and Indiana Medicaid) over 260 working days. Full-time year: 2,080 hours. Source for the 10 minutes: <a href="https://www.cms.gov/files/document/integrated-denial-notice-form-instructions-cms-10003-eff-jan-2025.pdf">CMS-10003 form instructions</a>, OMB 0938-0829. It covers Medicare plan notices, not Ohio or Indiana Medicaid letters.</p>
+  </div>
 </section>
 
 <section class="ev g" id="evals">
@@ -566,5 +601,5 @@ function setT(n){ts.forEach(function(b){var k=b.getAttribute('data-k'),v=0;cs.sl
 function fin(){cs.forEach(function(c){c.classList.add('done')});setT(cs.length)}
 if(still||!('IntersectionObserver' in window)){fin();}else{setT(0);var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var i=0;(function step(){if(i>0)cs[i-1].classList.remove('scan');if(i>=cs.length){setT(cs.length);return}var c=cs[i];c.classList.add('scan','done');i++;setT(i);setTimeout(step,cs.length>24?95:130)})()},{rootMargin:'0px 0px -25% 0px'});io.observe(g)}
 }var d=document.querySelector('.day');if(d){if(still||!('IntersectionObserver' in window))d.classList.add('go');else{var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){d.classList.add('go')},400)}},{rootMargin:'0px 0px -30% 0px'});io2.observe(d)}}})();</script>
-</body>
+<script>(function(){var r=document.getElementById('tsm');if(!r)return;var N=132700,D=N/260;function f(n){return Math.round(n).toLocaleString('en-US')}function u(){var m=+r.value;document.getElementById('tso').textContent=m+' min';var h=document.getElementById('tsbh');h.style.width=(m*10)+'%';h.textContent=m+' min';document.getElementById('tsbc').style.width=(100*(10/60)/10)+'%';document.getElementById('tsd').textContent=f(D*m/60);var y=N*m/60;document.getElementById('tsy').textContent=f(Math.round(y/100)*100);document.getElementById('tsf').textContent=(y/2080).toFixed(1)}r.addEventListener('input',u);u()})();</script></body>
 </html>
