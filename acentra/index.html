@@ -192,6 +192,10 @@ h1,h2.serif,.serif.wtitle{text-shadow:-.018em .006em 0 rgba(47,75,219,.42),.014e
 @keyframes fillc{0%,30%{transform:scale(0)}40%,100%{transform:scale(1)}}
 .first{padding-block:clamp(40px,6vw,90px) 0}
 .ex.solo{position:relative;top:auto;margin-bottom:0}
+.ex.solo .no{align-self:flex-start;font-size:clamp(18px,1.6vw,22px);letter-spacing:.06em;text-transform:uppercase;background:var(--mus);color:var(--ink);padding:8px 18px;border-radius:99px;margin-bottom:10px}
+.ex.solo .go{font-size:clamp(19px,1.8vw,24px);padding:16px 30px;margin-top:22px;box-shadow:0 6px 0 rgba(14,18,32,.35);transition:transform .2s}
+.ex.solo:hover .go{transform:translateY(-3px)}
+.ex.solo .go .arr{width:22px;height:22px}
 .exs.one{padding-bottom:clamp(56px,8vw,120px)}
 .board{border-top:1px solid #CFC6B5}
 /* evals */
@@ -403,7 +407,7 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 </header>
 
 <section class="first g" id="walkthrough">
-  <a class="ex e2 solo rv" style="--i:1;--r:.4deg" href="/acentra/story/"><div class="tx"><span class="no">Start here · 3D walkthrough</span><p class="out">An estimated 2 hours 10 minutes saved per nurse per day.</p><h3>Before the Nurse Opens It</h3><p class="ds">A 3D walkthrough that follows one hospice request. It shows the check done by hand, the yearly workload, the three gaps the assistant found and the time saved for a team of 30.</p><span class="go">Open the walkthrough <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></div>
+  <a class="ex e2 solo rv" style="--i:1;--r:.4deg" href="/acentra/story/"><div class="tx"><span class="no">Start here</span><p class="out">An estimated 2 hours 10 minutes saved per nurse per day.</p><h3>Follow one request from arrival to review</h3><p class="ds">A 3D walkthrough that follows one hospice request. It shows the check done by hand, the yearly workload, the three gaps the assistant found and the time saved for a team of 30.</p><span class="go">Open the walkthrough <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></div>
     <div class="art"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#F4EEE2" stroke-width="3"/><path d="M100 100L100 20A80 80 0 0 1 172.5 66.2Z" fill="#E6B52C"/><g stroke="#F4EEE2" stroke-width="3"><line x1="100.0" y1="30.0" x2="100.0" y2="22.0"/><line x1="135.0" y1="39.4" x2="139.0" y2="32.5"/><line x1="160.6" y1="65.0" x2="167.5" y2="61.0"/><line x1="170.0" y1="100.0" x2="178.0" y2="100.0"/><line x1="160.6" y1="135.0" x2="167.5" y2="139.0"/><line x1="135.0" y1="160.6" x2="139.0" y2="167.5"/><line x1="100.0" y1="170.0" x2="100.0" y2="178.0"/><line x1="65.0" y1="160.6" x2="61.0" y2="167.5"/><line x1="39.4" y1="135.0" x2="32.5" y2="139.0"/><line x1="30.0" y1="100.0" x2="22.0" y2="100.0"/><line x1="39.4" y1="65.0" x2="32.5" y2="61.0"/><line x1="65.0" y1="39.4" x2="61.0" y2="32.5"/></g><line class="hand" x1="100" y1="100" x2="100" y2="34" stroke="#F4EEE2" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#F4EEE2"/></svg></div></div></a>
 </section>
 
@@ -431,7 +435,7 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 
 <section class="exs g one" id="work">
   <h2 class="serif rv">The demo</h2>
-  <p class="rv">I built it with Utah Medicaid's published rules and synthetic records. No real member data was used.</p>
+  <p class="rv">Built with Utah Medicaid's published rules and 20 made-up test requests. No real member data was used.</p>
   <a class="ex e1 solo" style="--i:0;--r:-.5deg" href="/acentra/demo/"><div class="tx"><span class="no">Working mock</span><p class="out">Each request opens with the review already done and the sources attached.</p><h3>The assistant inside a review screen</h3><p class="ds">This is a mock of a PA review system with the assistant built in. Hover over any finding to see the rule and the line in the document it came from. The nurse still makes the decision.</p><span class="go">Open the demo <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></div>
     <div class="art"><div class="mock"><div class="bar"></div><div class="row"><span>PA26120204 · hospice</span><span class="chip c-ret">Return</span></div><div class="row"><span>PA26120211 · dental</span><span class="chip c-j">Judgment</span></div><div class="row"><span>PA26120198 · home health</span><span class="chip c-ok">Ready</span></div><div class="row"><span>PA26120215 · autism therapy</span><span class="chip c-ret">Return</span></div><div class="sweep"></div></div></div></a>
 </section>
