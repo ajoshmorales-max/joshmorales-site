@@ -14,10 +14,14 @@ html,body{height:100%}
 body{font:14px/20px var(--font);color:var(--fg1);background:var(--n2);display:flex;flex-direction:column}
 button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.top{height:48px;background:#1B1A19;color:#fff;display:flex;align-items:center;gap:12px;padding:0 0 0 0;flex:none}
+.top{height:48px;background:var(--bar,#1B1A19);transition:background .2s;color:#fff;display:flex;align-items:center;gap:12px;padding:0 0 0 0;flex:none}
 .waf{width:48px;height:48px;display:grid;place-items:center}.waf i{display:grid;grid-template-columns:repeat(3,4px);gap:3px}.waf b{width:4px;height:4px;border-radius:50%;background:#fff}
 .top .t{font-weight:600}.top .s{opacity:.7;font-size:12px}
-.sim{margin-left:auto;margin-right:16px;font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:2px 10px;opacity:.9}
+.srch{flex:1;max-width:520px;margin:0 auto;height:32px;border-radius:6px;background:rgba(255,255,255,.92);color:#616161;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px}
+.srch svg{color:#616161}
+.tic{display:flex;align-items:center;gap:2px;margin-right:6px}.tic span{width:40px;height:48px;display:grid;place-items:center;opacity:.9}.tic svg{width:18px;height:18px}
+.av{width:32px;height:32px;border-radius:50%;background:#C239B3;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;margin-right:12px}
+.sim{margin-right:10px;font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:2px 10px;opacity:.9}
 .tour{background:#FFFBEA;border-bottom:1px solid #F2E2A6;padding:8px 16px;display:flex;align-items:center;gap:10px;flex:none;font-size:13px;flex-wrap:wrap}
 .tour b{font-weight:600}
 .tour select{font:inherit;border:1px solid var(--stroke2);border-radius:4px;padding:2px 6px;background:#fff}
@@ -34,6 +38,35 @@ svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .rail .ap{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
 .view{flex:1;min-width:0;overflow:auto}
 .ph{display:flex;align-items:center;gap:10px;padding:14px 24px 10px;background:#fff;border-bottom:1px solid var(--stroke)}
+.site{background:#fff;border-bottom:1px solid var(--stroke);padding:14px 24px 0}
+.site .row{display:flex;align-items:center;gap:12px}
+.site .logo{width:40px;height:40px;border-radius:6px;background:var(--sp);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+.site .nm{font-size:20px;font-weight:600}
+.site .rt{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--fg2)}
+.site nav{display:flex;gap:2px;margin-top:8px}.site nav a{padding:8px 10px 10px;color:var(--fg2);font-size:14px;position:relative;text-decoration:none}
+.site nav a.on{color:var(--fg1);font-weight:600}.site nav a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--sp)}
+.libh{display:flex;align-items:center;gap:8px;padding:14px 24px 6px;font-size:20px;font-weight:600}
+.libh .bc{font-size:20px;font-weight:400;color:var(--fg3)}
+.cmd .sp2{margin-left:auto;display:flex;gap:2px;align-items:center}
+.vw{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:4px;font-size:14px}
+.dp{padding:0}
+.dp .dh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--n3);font-weight:600}
+.dp .thumb{margin:14px 16px;border:1px solid var(--stroke);background:#fff;height:210px;overflow:hidden;position:relative;box-shadow:var(--sh2)}
+.dp .thumb .pg{position:absolute;left:0;top:0;width:250%;transform:scale(.4);transform-origin:0 0;padding:26px 30px;font:12px/17px "Times New Roman",serif;color:#222;white-space:pre-wrap}
+.dp .sec{padding:4px 16px 12px}.dp .sec h3{font-size:14px;font-weight:600;margin:8px 0}
+.dp .prop{display:grid;grid-template-columns:1fr;gap:1px;margin-bottom:10px}.dp .prop dt{font-size:12px;color:var(--fg3)}.dp .prop dd{font-size:14px;margin-bottom:8px}
+.dp .actv{font-size:13px;border-left:2px solid var(--stroke);padding:2px 0 8px 10px;margin-left:4px}
+.tabs.top2{border-bottom:none;margin:0;padding:0 16px;background:#fff;border-bottom:1px solid var(--stroke)}
+.tab.off{color:var(--fg3)}
+.fold{border-right:1px solid var(--stroke);padding:10px 8px;font-size:14px;background:#FAFAFA;overflow:auto}
+.fold .fh{font-weight:600;padding:8px 10px 4px;font-size:13px;color:var(--fg2)}
+.fold .fi{display:flex;justify-content:space-between;padding:6px 10px 6px 22px;border-radius:4px}.fold .fi.on{background:#E0ECF9;font-weight:600}
+.fold .fi b{font-weight:600;color:var(--ol)}
+.mtab{display:flex;gap:16px;padding:10px 14px 0;border-bottom:1px solid var(--stroke);font-size:14px}.mtab span{padding-bottom:8px}.mtab .on{font-weight:600;border-bottom:2px solid var(--ol)}
+.mi{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}
+.pic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600;background:#0F6CBD}
+.rb{display:flex;gap:6px;margin-bottom:14px}.rb .btn{font-weight:400;padding:4px 10px}
+.from{display:flex;gap:10px;align-items:center;margin-bottom:16px}
 .ph .ap{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
 .ph h1{font-size:18px;font-weight:600}.ph .crumb{color:var(--fg3);font-size:12px}
 .cmd{display:flex;gap:2px;padding:6px 16px;background:#fff;border-bottom:1px solid var(--stroke);flex-wrap:wrap}
@@ -49,7 +82,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--n2)}tbody tr.sel{backgro
 .file{display:flex;align-items:center;gap:8px}.file .doc{width:16px;height:20px;border-radius:2px;background:#185ABD;position:relative}
 .file .doc::after{content:"W";position:absolute;inset:0;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
 .card{background:#fff;border-radius:8px;box-shadow:var(--sh2);padding:16px 18px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;align-items:start}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
 .muted{color:var(--fg3);font-size:12px}
 h2{font-size:16px;font-weight:600;margin-bottom:8px}
 .act{background:#fff;border:1px solid var(--stroke);border-radius:8px;box-shadow:var(--sh2);width:min(560px,100%);margin:0 auto;cursor:pointer}
@@ -73,7 +106,7 @@ h2{font-size:16px;font-weight:600;margin-bottom:8px}
 .bub.a{background:var(--n2);max-width:100%}
 .fnd{border-top:1px solid var(--stroke);padding:8px 0}.fnd:first-of-type{border-top:none}
 .rid{font:600 11px Consolas,Menlo,monospace;background:#E0F2EE;color:var(--cs);padding:0 5px;border-radius:3px;margin-left:4px}
-.mail{display:grid;grid-template-columns:360px minmax(0,1fr);gap:0;height:calc(100vh - 220px);min-height:520px;background:#fff;border-top:1px solid var(--stroke)}
+.mail{display:grid;grid-template-columns:200px 340px minmax(0,1fr);gap:0;height:calc(100vh - 220px);min-height:520px;background:#fff;border-top:1px solid var(--stroke)}
 .ml{border-right:1px solid var(--stroke);overflow:auto}
 .mi{padding:10px 14px;border-bottom:1px solid var(--n3);cursor:pointer;border-left:3px solid transparent}
 .mi:hover{background:var(--n2)}.mi.on{background:#EBF3FC;border-left-color:var(--ol)}
@@ -81,6 +114,7 @@ h2{font-size:16px;font-weight:600;margin-bottom:8px}
 .mr{padding:20px 28px;overflow:auto}.mr h3{font-size:18px;font-weight:600;margin-bottom:10px}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--stroke2);border-radius:4px;padding:6px 14px;background:#fff;font-weight:600}
 .btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+a.btn{text-decoration:none}
 .note{font-size:12px;color:var(--fg3);margin-top:14px}
 .act .wait{width:18px;height:18px;border-radius:50%;border:2px solid var(--stroke2)}
 .act .spin{width:18px;height:18px;border-radius:50%;border:2px solid #CFE4FA;border-top-color:var(--brand);animation:sp .8s linear infinite}
@@ -90,11 +124,14 @@ h2{font-size:16px;font-weight:600;margin-bottom:8px}
 .frm input,.frm select,.frm textarea{width:100%;font:inherit;font-size:13px;border:1px solid var(--stroke2);border-radius:4px;padding:6px 8px;background:#fff}
 .frm textarea{height:280px;font-size:12.5px;line-height:18px}.frm .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .err{background:var(--red-bg);color:var(--red);border-radius:6px;padding:10px 12px;font-size:13px;margin-top:10px}
-@media(max-width:1000px){.grid2{grid-template-columns:1fr}.mail{grid-template-columns:1fr}.ml{max-height:260px}}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}.mail{grid-template-columns:1fr}.ml{max-height:260px}.fold{display:none}.srch{display:none}.tic{display:none}}
 </style></head><body>
 <div class="top"><div class="waf"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></div>
- <div><div class="t" id="topT">Microsoft 365</div><div class="s">Riverbend Health Plan · utilization management</div></div>
- <span class="sim">Simulation · fictional plan and letters</span></div>
+ <div><div class="t" id="topT">Microsoft 365</div><div class="s">Riverbend Health Plan</div></div>
+ <div class="srch"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span id="srchT">Search</span></div>
+ <span class="sim">Simulation · fictional plan and letters</span>
+ <div class="tic"><span title="Settings"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg></span><span title="Help"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1M8 11.3v.2"/></svg></span></div>
+ <div class="av" title="Reviewer (demo)">RV</div></div>
 <div class="tour">
  <b>Follow one letter:</b><select id="pick" aria-label="Letter"></select>
  <span class="muted" id="pickInfo"></span>
@@ -123,6 +160,8 @@ function chrome(){
   $("#rail").innerHTML=APPS.map(a=>`<button data-v="${a[0]}" title="${a[1]}" class="${view===a[0]?"on":""}"><span class="ap" style="background:${a[3]}">${a[2]}</span></button>`).join("")+`<a href="/caresource/" title="Back to the CareSource page" style="margin-top:auto;margin-bottom:12px;font-size:11px;color:var(--fg3);text-align:center;text-decoration:none">← Back</a>`;
   document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>go(b.dataset.v));
   $("#topT").textContent=APPS.find(a=>a[0]===view)[1];
+  const BAR={sp:"#036C70",pa:"#0F6CBD",cs:"#0B4F48",ol:"#0F6CBD"}, PH={sp:"Search this library",pa:"Search for helpful resources",cs:"Search",ol:"Search"};
+  document.documentElement.style.setProperty("--bar",BAR[view]||"#1B1A19"); $("#srchT").textContent=PH[view]||"Search";
 }
 function go(v){ if(v==="app"){window.open("/caresource/demo/","_blank","noopener");return} view=v; render(); }
 function header(code,col,title,crumb){return `<div class="ph"><span class="ap" style="background:${col}">${code}</span><div><div class="crumb">${crumb}</div><h1>${title}</h1></div></div>`}
@@ -131,18 +170,20 @@ function header(code,col,title,crumb){return `<div class="ph"><span class="ap" s
 function $(s){return document.querySelector(s)}
 function vSP(){
   const r=byId[cur];
-  let h=header("S","var(--sp)","Denial letters","Letter Review site · Documents");
-  h+=`<div class="cmd"><button class="cb">${I.plus}New</button><button class="cb" id="upl" style="font-weight:600">${I.up}Upload a letter (runs live)</button><button class="cb">${I.grid}Edit in grid view</button><button class="cb">${I.share}Share</button><button class="cb">${I.xl}Export to Excel</button><button class="cb" id="toFlow">${I.flow}Automate</button></div>`;
-  h+=`<div class="body grid2"><div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Name</th><th>Modified</th><th>Modified by</th><th>State</th><th>Request type</th><th>Check status</th></tr></thead><tbody>${
-    R.map(x=>`<tr data-id="${x.id}" class="${x.id===cur?"sel":""}"><td><span class="file"><span class="doc"></span>${fname(x)}</span></td><td>${x.saved}</td><td>Care management system</td><td>${x.state}</td><td>${x.type.replace(" (expedited)","")}</td><td>${status(x)}</td></tr>`).join("")}</tbody></table></div>
-   ${composing?formHTML():`<div class="card"><h2>${fname(r)}</h2><div class="muted" style="margin-bottom:10px">Saved ${r.saved} by the care management system</div>
-    <dl class="kv"><dt>Member</dt><dd>${esc(r.member)}</dd><dt>State</dt><dd>${r.state}</dd><dt>Request type</dt><dd>${r.type}</dd><dt>Received</dt><dd>${r.received}</dd><dt>Decided</dt><dd>${r.decided}</dd><dt>Preferred language</dt><dd>${r.lang}</dd><dt>Check status</dt><dd>${status(r)}</dd></dl>
-    <div class="instr" style="margin-top:12px;max-height:260px">${esc(r.letter)}</div>
-    <p class="note">Saving this file started the flow "Check denial letter before mailing."</p>
-    <button class="btn pri" style="margin-top:10px" id="nextPA">${I.flow}See the flow run</button></div>`}</div>`;
+  let h=`<div class="site"><div class="row"><span class="logo">LR</span><span class="nm">Letter Review</span><div class="rt"><span>☆ Following</span><span>Share site</span></div></div>
+   <nav><a>Home</a><a class="on">Documents</a><a>Letter findings</a><a>Pages</a><a>Site contents</a></nav></div>`;
+  h+=`<div class="cmd"><button class="cb">${I.plus}New</button><button class="cb" id="upl">${I.up}Upload</button><button class="cb">${I.grid}Edit in grid view</button><button class="cb">${I.share}Share</button><button class="cb">${I.xl}Export to Excel</button><button class="cb" id="toFlow">${I.flow}Automate</button>
+   <div class="sp2"><span class="vw">All Documents ▾</span><span class="vw" title="Filter">${ic('<path d="M2.5 3.5h11l-4.2 5v4l-2.6 1v-5z"/>')}</span><span class="vw" title="Open the details pane">${ic('<circle cx="8" cy="8" r="6"/><path d="M8 7.2V11M8 5v.2"/>')}</span></div></div>`;
+  h+=`<div class="libh"><span class="bc">Documents ›</span> Denial letters</div>`;
+  h+=`<div class="body grid2" style="padding-top:6px"><div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Name</th><th>Modified</th><th>Modified by</th><th>State</th><th>Request type</th><th>Check status</th></tr></thead><tbody>${
+    R.map(x=>`<tr data-id="${x.id}" class="${x.id===cur?"sel":""}"><td><span class="file"><span class="doc"></span>${fname(x)}</span></td><td>${x.saved.split(",")[0]}</td><td>Care Mgmt Service</td><td>${x.state}</td><td>${x.type.replace(" (expedited)","")}</td><td>${status(x)}</td></tr>`).join("")}</tbody></table></div>
+   ${composing?formHTML():`<div class="card dp"><div class="dh"><span class="file"><span class="doc"></span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${fname(r)}</span></div>
+    <div class="thumb" aria-hidden="true"><div class="pg">${esc(r.letter)}</div></div>
+    <div class="sec"><h3>Properties</h3><dl class="prop"><dt>Member</dt><dd>${esc(r.member)}</dd><dt>State</dt><dd>${r.state}</dd><dt>Request type</dt><dd>${r.type}</dd><dt>Received</dt><dd>${r.received}</dd><dt>Decided</dt><dd>${r.decided}</dd><dt>Preferred language</dt><dd>${r.lang}</dd><dt>Check status</dt><dd>${status(r)}</dd></dl>
+    <h3>Activity</h3>${r.verdict!=="running"&&r.verdict!=="failed"?`<div class="actv"><b>Check denial letter before mailing</b> (flow) changed Check status<div class="muted">${r.saved}</div></div>`:""}<div class="actv"><b>Care Mgmt Service</b> uploaded this file<div class="muted">${r.saved}</div></div></div></div>`}</div>`;
   $("#view").innerHTML=h;
   document.querySelectorAll("tbody tr").forEach(t=>t.onclick=()=>{cur=t.dataset.id;composing=false;render()});
-  $("#toFlow").onclick=()=>go("pa"); const np=$("#nextPA"); if(np)np.onclick=()=>go("pa");
+  $("#toFlow").onclick=()=>go("pa");
   $("#upl").onclick=()=>{composing=true;render()}; if(composing)wireForm();
 }
 function vPA(){
@@ -158,13 +199,13 @@ function vPA(){
    ["O","var(--ol)","Send an email (V2)","",`<dl class="kv"><dt>To</dt><dd>Letter review team</dd><dt>Subject</dt><dd>${ret?`Letter ${r.id} is ready for review · ${nf} finding${nf>1?"s":""}`:`Letter ${r.id} checked · no findings`}</dd></dl><button class="btn" style="margin-top:8px" id="toOL">${I.mail}Open the email</button>`]];
   let h=header("PA","var(--pa)","Check denial letter before mailing","My flows · Automated cloud flow");
   h+=`<div class="cmd"><button class="cb">${I.save}Save</button><button class="cb">${I.test}Test</button><button class="cb">${I.ref}Resubmit</button></div>`;
-  h+=`<div class="body grid2"><div><div class="card" style="margin-bottom:14px">${r.verdict==="running"?'<span class="pill p-run">Running</span>':r.verdict==="failed"?'<span class="pill p-ret">Failed</span>':'<span class="pill p-ok">Succeeded</span>'} <span class="muted" style="margin-left:8px">Run for ${fname(r)} · started ${r.saved}</span></div>
+  h+=`<div class="body grid2"><div><div class="card" style="margin-bottom:14px;${r.verdict==="failed"?"background:var(--red-bg)":r.verdict==="running"?"":"background:var(--green-bg)"}">${r.verdict==="running"?'<b>Your flow is running.</b>':r.verdict==="failed"?'<b style="color:var(--red)">Your flow run failed.</b>':'<b style="color:var(--green)">Your flow ran successfully.</b>'} <span class="muted" style="margin-left:8px">Started ${r.saved} · ${fname(r)}</span></div>
    ${A.map((a,i)=>{const st=!r.live?"ok":r.verdict==="failed"&&i===3?"bad":i<r.step?"ok":i===r.step&&r.verdict!=="failed"?"spin":"wait";
      const mark=st==="ok"?`<span class="ok">${I.ok}</span>`:st==="bad"?`<span class="bad">!</span>`:`<span class="${st}"></span>`;
      return `${i?'<div class="arrow"></div>':""}<div class="act${openAct===i?" open":""}${st==="wait"?" pend":""}" data-a="${i}"><div class="hd"><span class="ic" style="background:${a[1]}">${a[0]}</span><span class="nm">${a[2]}</span><span class="tm">${st==="ok"||!r.live?a[3]:""}</span>${mark}</div><div class="dt">${st==="ok"||!r.live?a[4]:st==="bad"?`<div class="err">${esc(r.err)}</div>`:"Waiting…"}</div></div>`}).join("")}
    ${r.verdict==="failed"&&r.from?`<div class="card" style="margin-top:14px"><b>The live agent did not answer.</b> <span class="muted">${esc(r.err)}</span><br><button class="btn" style="margin-top:8px" id="showRec">Show the recorded test result for Letter ${r.from}</button></div>`:""}
    <p class="note" style="text-align:center">Only the agent step shows a measured time, from the test run. Click any step to see its inputs and outputs.</p></div>
-   <div class="card"><h2>Run history</h2><table><thead><tr><th>Letter</th><th>Start</th><th>Status</th></tr></thead><tbody>${R.map(x=>`<tr data-id="${x.id}" class="${x.id===cur?"sel":""}"><td>${x.id}</td><td>${x.saved}</td><td>${x.verdict==="running"?'<span class="pill p-run">Running</span>':x.verdict==="failed"?'<span class="pill p-ret">Failed</span>':'<span class="pill p-ok">Succeeded</span>'}</td></tr>`).join("")}</tbody></table></div></div>`;
+   <div class="card"><h2>28-day run history</h2><table><thead><tr><th>Letter</th><th>Start</th><th>Status</th></tr></thead><tbody>${R.map(x=>`<tr data-id="${x.id}" class="${x.id===cur?"sel":""}"><td>${x.id}</td><td>${x.saved}</td><td>${x.verdict==="running"?'<span class="pill p-run">Running</span>':x.verdict==="failed"?'<span class="pill p-ret">Failed</span>':'<span class="pill p-ok">Succeeded</span>'}</td></tr>`).join("")}</tbody></table></div></div>`;
   $("#view").innerHTML=h;
   document.querySelectorAll(".act").forEach(a=>a.onclick=e=>{if(e.target.closest("button"))return;openAct=+a.dataset.a;render()});
   document.querySelectorAll("tbody tr").forEach(t=>t.onclick=()=>{cur=t.dataset.id;render()});
@@ -181,10 +222,10 @@ function answer(r){
 }
 function vCS(){
   const r=byId[cur];
-  let h=header("CS","var(--cs)","Denial Letter Checker","Agents · Riverbend Letter Review");
-  h+=`<div class="cmd"><button class="cb">${I.save}Save</button><button class="cb">${I.test}Test</button><button class="cb">${I.share}Publish</button></div>`;
-  const T=["Overview","Knowledge","Tools"];
-  let left=`<div class="tabs">${T.map(t=>`<button class="tab${t===csTab?" on":""}" data-t="${t}">${t}</button>`).join("")}</div>`;
+  let h=`<div class="ph"><span class="ap" style="background:var(--cs)">CS</span><div><div class="crumb">Agents ›</div><h1>Denial Letter Checker</h1></div><div style="margin-left:auto;display:flex;gap:8px"><button class="btn">${I.test}Test</button><button class="btn pri" style="background:var(--cs);border-color:var(--cs)">Publish</button></div></div>`;
+  const T=["Overview","Knowledge","Tools"], OFF=["Agents","Topics","Activity","Analytics","Channels"];
+  h+=`<div class="tabs top2">${T.map(t=>`<button class="tab${t===csTab?" on":""}" data-t="${t}">${t}</button>`).join("")}${OFF.map(t=>`<span class="tab off" title="Not part of this demo">${t}</span>`).join("")}</div>`;
+  let left="";
   if(csTab==="Overview") left+=`<h2>Description</h2><p style="margin-bottom:14px">Checks each Medicaid denial notice against federal, Ohio and Indiana rules before it is mailed, and returns each problem with its rule, the line in the letter and a fix. It never changes or sends a letter.</p>
     <h2>Instructions</h2><div class="instr">${esc(D.instr)}</div>
     <p class="note">Model: tested on Claude Sonnet 5.5. In Copilot Studio the model is CareSource's choice, and the same 30-letter test reruns there before any live use.</p>`;
@@ -201,9 +242,10 @@ function vOL(){
   const done=R.filter(x=>x.verdict==="return"||x.verdict==="pass"); if(!done.some(x=>x.id===cur)) cur=done[0].id;
   const r=byId[cur], sorted=[...done].sort((a,b)=>a.id===cur?-1:b.id===cur?1:0);
   const subj=x=>x.verdict==="return"?`Letter ${x.id} is ready for review · ${x.findings.length} finding${x.findings.length>1?"s":""}`:`Letter ${x.id} checked · no findings`;
-  let h=header("O","var(--ol)","Inbox","Letter review team mailbox");
-  h+=`<div class="mail"><div class="ml">${sorted.map(x=>`<div class="mi${x.id===cur?" on":""}" data-id="${x.id}"><div class="fr">Check denial letter (flow)</div><div class="sj">${subj(x)}</div><div class="pv">${esc(x.member)} · ${x.state} · ${x.type}</div></div>`).join("")}</div>
-   <div class="mr"><h3>${subj(r)}</h3><div class="muted" style="margin-bottom:16px">From: Check denial letter (flow) · To: Letter review team · ${r.saved}</div>
+  let h=`<div class="cmd"><button class="cb">${I.mail}New mail</button><button class="cb">Delete</button><button class="cb">Archive</button><button class="cb">Move to</button><button class="cb">Read / Unread</button></div>`;
+  h+=`<div class="mail"><div class="fold"><div class="fh">Favorites</div><div class="fi">Inbox</div><div class="fi">Sent Items</div><div class="fi">Drafts</div><div class="fh" style="margin-top:8px">Letter review team</div><div class="fi on">Inbox <b>${done.length}</b></div><div class="fi">Returned letters</div><div class="fi">Archive</div></div>
+   <div class="ml"><div class="mtab"><span class="on">Focused</span><span>Other</span></div>${sorted.map(x=>`<div class="mi${x.id===cur?" on":""}" data-id="${x.id}"><span class="pic">CD</span><div style="min-width:0"><div class="fr">Check denial letter (flow)</div><div class="sj">${subj(x)}</div><div class="pv">${esc(x.member)} · ${x.state} · ${x.type}</div></div></div>`).join("")}</div>
+   <div class="mr"><h3>${subj(r)}</h3><div class="from"><span class="pic">CD</span><div><b>Check denial letter (flow)</b><div class="muted">To: Letter review team · ${r.saved}</div></div><div class="rb" style="margin:0 0 0 auto"><button class="btn">Reply</button><button class="btn">Forward</button></div></div>
    <p style="margin-bottom:12px">${r.verdict==="return"?`The checker found ${r.findings.length} problem${r.findings.length>1?"s":""} in ${fname(r)}. Nothing has been mailed. Please review and decide.`:`The checker found no problems in ${fname(r)}. Please confirm before it is released to the mail vendor.`}</p>
    ${r.findings.length?`<table style="margin-bottom:16px"><thead><tr><th>#</th><th>Finding</th><th>Rules</th></tr></thead><tbody>${r.findings.map((f,i)=>`<tr><td>${i+1}</td><td style="white-space:normal">${esc(f.t)}</td><td>${f.ids.join(", ")}</td></tr>`).join("")}</tbody></table>`:""}
    <a class="btn pri" href="/caresource/demo/" target="_blank" rel="noopener">${I.ext}Open in the review app</a>
