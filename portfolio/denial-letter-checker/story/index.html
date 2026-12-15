@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before the Letter Mails</title>
+<meta name="claude:search" content="An interactive 3D story about checking Medicaid denial letters before they mail: one fictional letter, the yearly volume, an AI check that finds three issues with their rules, a minutes-per-letter slider, the test results and the reviewer decision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One notice, from draft to mailbox. Type and colour follow joshmorales.ai: Newsreader + Inter; ink, paper, mustard for returns, teal for the check. */
+:root{--night:#0E1220;--ink:#0E1220;--paper:#EFE8DA;--amb:#E6B52C;--tl:#8FC7BC;--vio:#9DB0FF;--red:#D98C6E;--mut:#A7A99F;
+  --display:"Newsreader",Georgia,serif;--body:"Inter","Segoe UI",system-ui,sans-serif;--mono:"Inter","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--paper);font-family:var(--body);overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3vw,40px);z-index:1}
+#ui::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(14,18,32,.8));z-index:-1}
+#top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#brand{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+#inst{display:flex;flex-direction:column;gap:8px;align-items:flex-end;transition:opacity .5s}
+.strip{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.cells{display:grid;grid-auto-flow:column;gap:2px}
+.cells i{width:7px;height:14px;background:rgba(247,243,234,.18);border-radius:1px}
+.cells.a i.on{background:var(--amb)}.cells.t i.on{background:var(--tl)}
+.strip b{font-weight:500;min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
+#copy{max-width:min(760px,92vw);text-shadow:0 2px 18px rgba(0,0,0,.7);pointer-events:auto;cursor:pointer}
+#head{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,60px);line-height:1.05;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+#sub{font-size:clamp(15px,1.5vw,19px);line-height:1.55;margin:0;max-width:60ch;color:#e6ebf3}
+#sub q{quotes:"\201C" "\201D";border-bottom:1px solid rgba(247,243,234,.5)}
+#foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
+#dots{display:flex;gap:6px}
+#dots button{width:22px;height:6px;border:0;border-radius:3px;background:rgba(247,243,234,.28);cursor:pointer;padding:0}
+#dots button.on{background:var(--paper)}
+#hint{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.fade{transition:opacity .45s,transform .45s}
+.hide{opacity:0!important;pointer-events:none!important}
+.card{position:fixed;right:clamp(16px,4vw,56px);top:50%;transform:translateY(-50%);width:min(440px,90vw);background:rgba(20,24,36,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(167,169,159,.25);color:var(--paper);border-radius:10px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.5);pointer-events:auto;transition:opacity .5s,transform .5s;z-index:2}
+.card.hide{transform:translateY(-46%)}
+.card h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;font-weight:500;color:var(--mut)}
+.card blockquote{margin:0 0 10px;padding-left:12px;border-left:3px solid var(--amb);font-size:15.5px;line-height:1.45}
+.card small{display:block;font-size:12.5px;color:var(--mut);line-height:1.45}
+.card a{color:#8FC7BC}
+.out{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(230,181,44,.14);border:1px solid rgba(230,181,44,.5);color:#EBCF7E;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-weight:600}
+.out span{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--mut)}
+.fi{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid rgba(167,169,159,.18);font-size:14.5px;line-height:1.4}
+.pin{width:20px;height:20px;border-radius:50%;background:var(--amb);color:#2a1800;font:700 11px var(--body);display:grid;place-items:center;margin-top:1px}
+.rid{font-family:var(--mono);font-size:11px;background:rgba(143,199,188,.15);color:var(--tl);padding:1px 6px;border-radius:4px;cursor:help;position:relative;white-space:nowrap}
+.rid:hover::after,.rid:focus::after{content:attr(data-q);position:absolute;right:0;bottom:22px;width:260px;white-space:normal;background:#f7f3ea;color:#0a1426;font:13px/1.4 var(--body);padding:8px 10px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:5}
+.fi em{grid-column:2;font-style:normal;font-size:12.5px;color:var(--mut)}
+.note{margin-top:10px;background:rgba(247,243,234,.06);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;color:#dfe6f0}
+.ctl{display:grid;gap:8px;margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut)}
+.ctl label b{color:var(--paper);font-weight:600}
+.est{font:600 11px var(--body);color:#EBCF7E;border:1px solid rgba(230,181,44,.5);border-radius:99px;padding:1px 8px;margin-left:6px}
+input[type=range]{width:100%;accent-color:var(--tl);height:30px;cursor:pointer}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:500 13px var(--body);color:var(--mut);background:transparent;border:1px solid rgba(167,169,159,.35);border-radius:8px;padding:8px 10px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--tl);border-color:var(--tl);color:#0E1220}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.big div{border-top:1px solid rgba(167,169,159,.25);padding-top:8px}
+.big b{display:block;font:500 26px var(--display);letter-spacing:-.01em;color:var(--tl);white-space:nowrap}
+.big span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block}
+.btn{font:600 15px var(--body);border:0;border-radius:8px;padding:12px 16px;cursor:pointer;background:var(--tl);color:#0E1220;min-height:44px}
+.btn.alt{background:transparent;color:var(--paper);border:1px solid rgba(167,169,159,.45);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+#tally div{border-radius:8px;padding:10px;background:rgba(247,243,234,.06)}
+#tally b{display:block;font:500 30px var(--display)}
+#tally span{font-size:12px;color:var(--mut)}
+#wall{position:fixed;inset:0;overflow:auto;background:linear-gradient(rgba(14,18,32,.78),rgba(14,18,32,.95));pointer-events:auto;padding:clamp(20px,5vw,64px);transition:opacity .6s;z-index:3}
+#wall .in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+#wall h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+#wall h2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--tl);margin:0 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+#wall ul{margin:0;padding-left:18px;font-size:15px;line-height:1.65;color:#dfe6f0}
+#wall a{color:#8FC7BC}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.figs div{border-top:2px solid var(--tl);padding-top:10px}
+.figs b{display:block;font:500 44px var(--display);letter-spacing:-.01em}
+.figs span{font-size:14px;color:var(--mut)}
+.cta{display:inline-flex;gap:10px;align-items:center;background:var(--paper);color:var(--ink);font:500 20px var(--display);padding:16px 22px;border-radius:10px;text-decoration:none;width:max-content}
+#by{font-family:var(--mono);font-size:12px;color:var(--mut)}
+button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+@media (max-width:760px){.card{top:auto;bottom:10px;right:50%;transform:translateX(50%);max-height:46vh;overflow:auto;padding:16px 18px}.card.hide{transform:translateX(50%) translateY(12px)}#copy.up{margin-bottom:calc(46vh + 4px);background:rgba(14,18,32,.72);padding:12px 14px;border-radius:10px;margin-left:-6px;margin-right:-6px}#top:has(#inst:not(.hide)) #brand{display:none}#brand{max-width:70vw;font-size:11px}#inst{align-items:stretch;width:100%}.strip{justify-content:space-between}.strip span{white-space:nowrap}.strip .cells{flex:1;min-width:0;overflow:hidden}#head{font-size:clamp(25px,7.4vw,34px);margin-bottom:8px}#sub{font-size:14.5px;line-height:1.5}#foot{margin-top:12px}#copy.up #foot{margin-top:8px}.cells i{width:4px}.big b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.fade,.card,#wall{transition:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="ui">
+  <div id="top">
+    <div id="brand">Before the Letter Mails · denial letter check</div>
+    <div id="inst" class="hide" aria-live="off">
+      <div class="strip" style="display:none"><span>Letter check by hand</span><div class="cells a" id="ca" hidden></div><b id="da" style="min-width:auto">0:00</b></div>
+      <div class="strip" id="s2"><span>Standard request</span><div class="cells t" id="ct"></div><b id="dt">Day 0</b></div>
+      <div class="strip" id="s3"><span>AI check</span><b id="pc" style="min-width:auto">0 s</b></div>
+    </div>
+  </div>
+  <div id="copy">
+    <h1 id="head" class="fade"></h1>
+    <p id="sub" class="fade"></p>
+    <div id="foot"><div id="dots" role="tablist" aria-label="Scenes"></div><div id="hint">Click or press →</div></div>
+  </div>
+</div>
+
+<div class="card hide" id="c-load">
+  <h3>The volume · CareSource prior authorization reports, 2025</h3>
+  <div class="big"><div><b>~132,700</b><span>denials in Ohio and Indiana</span></div><div><b>~510</b><span>letters a working day</span></div><div><b>27</b><span>federal and state rules to meet</span></div></div>
+  <blockquote style="margin-top:14px;border-left-color:var(--tl)">Federal rule 42 CFR 438.404: every denial notice must explain the decision, the reasons, the right to appeal, how to appeal, fast appeals and keeping services.</blockquote>
+  <small>One missing item can cost a member an appeal. Volume is inferred from denials, one letter per denial.</small>
+</div>
+
+<div class="card hide" id="c-ai">
+  <h3>AI check · Letter IN-55120 · physical therapy</h3>
+  <div class="out">Return for correction <span>18 rules · 2 issues</span></div>
+  <div class="fi"><span class="pin">1</span><span>Reason is written in codes the member cannot read. <span class="rid" tabindex="0" data-q="Notices to members shall not exceed a fifth-grade reading level. Indiana Hoosier Healthwise contract, p.168">I7</span></span><em>Why: "PT eval/tx x12 not MN per InterQual"</em></div>
+  <div class="fi"><span class="pin">2</span><span>Hearing requests go to an old address. <span class="rid" tabindex="0" data-q="Required fair hearing wording, mailed to the Office of Administrative Law Proceedings, 100 N. Senate Avenue, Suite N802. Indiana contracts, Dec 2025 amendments: HHW p.123, HIP p.134">I2</span></span><em>Hearing: "402 W. Washington St., Room E034"</em></div>
+  <div class="note">Suggested fixes: (1) explain the reason in plain words, (2) use the current hearing office address.</div>
+</div>
+
+<div class="card hide" id="c-calc">
+  <h3>Time given back</h3>
+  <label for="mins" style="display:block;font-size:16px;color:#dfe6f0">If checking a letter by hand takes <b id="mo" style="color:var(--paper)">3 minutes</b> <span class="est">your estimate</span></label>
+  <input id="mins" type="range" min="1" max="10" step="1" value="3" aria-label="Minutes per letter">
+  <div style="font:500 clamp(52px,6vw,76px)/1 var(--display);letter-spacing:-.03em;color:var(--tl);margin:10px 0 4px" id="o0">6,600 hours</div>
+  <div style="font-size:18px;color:var(--paper)">of checking a year that the agent does first</div>
+  <div style="border-top:1px solid rgba(167,169,159,.25);margin-top:16px;padding-top:12px;font-size:16px;color:#dfe6f0">That is <b id="o1" style="color:var(--paper)"></b> hours, the time of <b id="o2" style="color:var(--tl)"></b> full-time reviewers.</div>
+  <small style="margin-top:10px">Based on about 132,700 letters a year and 2,080 working hours a year. Set the minutes to your team's real number.</small>
+</div>
+
+<div class="card hide" id="c-proof">
+  <h3>Test · 30 fresh letters on federal, Ohio and Indiana rules</h3>
+  <div id="tally"><div><b style="color:var(--tl)" id="t1">0</b><span>Ready to mail</span></div><div><b style="color:var(--amb)" id="t2">0</b><span>Return</span></div><div><b style="color:var(--vio)" id="t3">0</b><span>False alarms</span></div><div><b style="color:var(--red)" id="t4">0</b><span>Missed</span></div></div>
+  <div class="big" style="margin-top:14px"><div><b id="t5">0/40</b><span>planted errors found</span></div><div><b>0</b><span>findings without a rule</span></div><div><b>~10 s</b><span>per letter</span></div></div>
+  <small style="margin-top:12px">Pass lines set before the first run. The first run caught 37 of 40 and failed; one rule was reworded, and the retest used 30 new letters.</small>
+</div>
+
+<div class="card hide" id="c-dec">
+  <h3>Reviewer decision · Letter IN-55120</h3>
+  <div class="out">Suggested: return for correction <span>2 findings</span></div>
+  <p style="margin:0;font-size:14.5px;line-height:1.5;color:#dfe6f0">The letter waits until a reviewer acts. Whatever the reviewer picks is logged, with whether it matched the findings.</p>
+  <div class="row"><button class="btn" id="dSend">Return for correction</button><button class="btn alt" id="dOver">Override: approve to mail</button></div>
+  <div class="note" id="dRes" style="display:none"></div>
+</div>
+
+<div id="wall" class="hide">
+  <div class="in">
+    <h1>Every denial letter checked before it mails.</h1>
+    <div class="figs"><div><b>40/40</b><span>planted errors found, fresh letters</span></div><div><b>0</b><span>false alarms on clean letters</span></div><div><b>~10 s</b><span>per letter</span></div><div><b>25/27</b><span>rules confirmed against current sources</span></div></div>
+    <div class="two">
+      <div><h2>What it does</h2><ul><li>Reads each denial letter and its case data against 10 federal rules and the state's rules.</li><li>Cites each finding to the rule and the exact line in the letter, or says what is missing.</li><li>Writes the suggested fix.</li><li>Leaves date math to code in the flow, not to the model.</li><li>Never mails, edits or approves a letter. A reviewer decides, and every override is logged.</li></ul></div>
+      <div><h2>Proven, and what is estimated</h2><ul><li>Proven: CareSource's 2025 prior authorization reports show about 132,700 denials in Ohio and Indiana Medicaid. One letter per denial is inferred, about 510 a working day.</li><li>Proven: federal rule 42 CFR 438.404 sets what every notice must explain; Ohio sets 7-day and 48-hour decision limits, and Indiana 48 and 24 business hours.</li><li>Proven on fictional letters: 40 of 40 planted errors found on 30 fresh letters, 0 false alarms, after one rule fix (37 of 40 on the first run).</li></ul></div>
+    </div>
+    <div class="two">
+      <div><h2>Try it</h2><a class="cta" href="/portfolio/denial-letter-checker/tools/" target="_blank" rel="noopener">Open the live demo →</a><br><a class="cta" style="background:none;color:var(--paper);border:1px solid currentColor;margin-top:12px" href="/portfolio/denial-letter-checker/">← Back to the main page</a><p style="color:var(--mut);font-size:14px;margin:12px 0 0">Next step: run it on a few hundred past letters and compare its findings with your compliance reviews.</p></div>
+      <div><h2>Sources</h2><ul>
+        <li><a href="https://www.caresource.com/documents/oh-med-2025-interoperability-prior-authorizations-metrics-report.pdf">CareSource Ohio Medicaid prior authorization metrics, 2025</a></li>
+        <li><a href="https://www.caresource.com/documents/combined-2025-interoperability-pa-reports-in-med-p-5660001.pdf">CareSource Indiana Medicaid prior authorization metrics, 2025</a></li>
+        <li><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-438/subpart-F/section-438.404">42 CFR 438.404</a> and <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-438/subpart-D/section-438.210">42 CFR 438.210</a></li>
+        <li><a href="https://codes.ohio.gov/ohio-administrative-code/rule-5160-26-08.4">Ohio OAC 5160-26-08.4</a> and <a href="https://codes.ohio.gov/ohio-administrative-code/rule-5160-26-03.1">5160-26-03.1</a></li>
+        <li><a href="https://www.in.gov/fssa/ompp/files/503CareSource23HHW-AM02-69768.PDF">Indiana Hoosier Healthwise contract, 2024</a> and Senate Enrolled Act 480 (2025)</li></ul></div>
+    </div>
+    <div class="row" style="align-items:center"><button class="btn alt" id="again">Watch again</button><span id="by">Prepared by Josh Morales · concept demo, fictional letters</span></div>
+  </div>
+</div>
+
+<script src="three.min.js"></script>
+<script>var TOUCH=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window&&matchMedia('(max-width:900px)').matches);</script><script>
+(function(){
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+for(let i=0;i<39;i++)$('ca').appendChild(document.createElement('i'));
+for(let i=0;i<5;i++)$('ct').appendChild(document.createElement('i'));
+function setCal(el,lab,n){[...el.children].forEach((c,i)=>c.classList.toggle('on',i<n));lab.textContent='Day '+n}
+
+/* ---------- three ---------- */
+/* 2D fallback renderer: used when the browser cannot give a WebGL context */
+function Soft(cv){const g=cv.getContext('2d');let W=1,H=1,pr=1;const v=new THREE.Vector3(),view=new THREE.Matrix4(),mw=new THREE.Matrix4(),im=new THREE.Matrix4();
+  this.soft=true;this.setPixelRatio=p=>{pr=Math.min(p,1.5)};this.setSize=(w,h)=>{W=w;H=h;cv.width=Math.round(w*pr);cv.height=Math.round(h*pr)};
+  const css=(c,a)=>'rgba('+Math.round(c.r*255)+','+Math.round(c.g*255)+','+Math.round(c.b*255)+','+a+')';
+  const hull=p=>{p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+    for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+    for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+    lo.pop();up.pop();return lo.concat(up)};
+  this.render=(scene,cam)=>{scene.updateMatrixWorld();cam.updateMatrixWorld();view.copy(cam.matrixWorld).invert();
+    const f=(H/2)/Math.tan(cam.fov*Math.PI/360),near=0.2,dens=scene.fog?scene.fog.density:0;
+    const P=(x,y,z,m)=>{v.set(x,y,z);if(m)v.applyMatrix4(m);v.applyMatrix4(view);const d=-v.z;if(d<near)return null;return [W/2+v.x/d*f,H/2-v.y/d*f,d]};
+    const fog=(d,mat)=>mat.fog===false||!dens?1:Math.exp(-dens*dens*d*d);
+    const items=[];
+    const poly=(pts,mat,a)=>{let d=0;for(const p of pts)d+=p[2];d/=pts.length;items.push({d,fn:()=>{g.fillStyle=css(mat.color,a*fog(d,mat));g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill()}})};
+    const walk=o=>{if(!o.visible)return;const mat=o.material,geo=o.geometry;
+      if(mat&&geo||o.isSprite){const a=mat.transparent?mat.opacity:1;if(a>0.01){const M=o.matrixWorld;
+        if(o.isSprite){const c=P(0,0,0,M);if(c){const sx=o.scale.x*f/c[2],sy=o.scale.y*f/c[2];const img=mat.map&&mat.map.image;items.push({d:c[2],fn:()=>{g.globalAlpha=a;if(img)g.drawImage(img,c[0]-sx/2,c[1]-sy/2,sx,sy);g.globalAlpha=1}})}}
+        else if(o.isInstancedMesh){const arr=o.instanceMatrix.array,n=o.count,pw=geo.parameters.width,pd=geo.parameters.depth,col=mat.color;items.push({d:o.material.fog===false?40:120,fn:()=>{g.fillStyle=css(col,1);
+            for(let i=0;i<n;i++){const k=i*16;const s=Math.hypot(arr[k],arr[k+1],arr[k+2]);if(s<0.02)continue;const c=P(arr[k+12],arr[k+13],arr[k+14],M);if(!c)continue;const w=pw*s*f/c[2],h=Math.max(1,pd*s*f/c[2]*0.5);if(c[0]<-w||c[0]>W+w||c[1]<-h||c[1]>H+h)continue;g.globalAlpha=a*fog(c[2],mat);g.fillRect(c[0]-w/2,c[1]-h/2,w,h)}g.globalAlpha=1}})}
+        else if(o.isLine){const pos=geo.attributes.position,seg=o.isLineSegments,pts=[];for(let i=0;i<pos.count;i++)pts.push(P(pos.getX(i),pos.getY(i),pos.getZ(i),M));
+          const c=P(0,0,0,M);items.push({d:seg?900:(c?c[2]:50),fn:()=>{const col=mat.color||{r:.1,g:.2,b:.35};g.lineWidth=seg?1:2;if(mat.isLineDashedMaterial)g.setLineDash([8,6]);g.beginPath();
+            const st=seg?2:1;for(let i=0;i+1<pts.length;i+=st){const p=pts[i],q=pts[i+1];if(!p||!q)continue;g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}
+            g.strokeStyle=seg?'rgba(22,48,79,'+(0.55*a)+')':css(col,a);g.stroke();g.setLineDash([])}})}
+        else{const t=geo.type,pr2=geo.parameters||{};
+          if(t==='TorusGeometry'||t==='RingGeometry'){const R=t==='TorusGeometry'?pr2.radius:(pr2.innerRadius+pr2.outerRadius)/2,tw=t==='TorusGeometry'?pr2.tube*2:(pr2.outerRadius-pr2.innerRadius),pts=[];let ok=true;for(let i=0;i<=48;i++){const an=i/48*6.2832,p=P(Math.cos(an)*R,Math.sin(an)*R,0,M);if(!p){ok=false;break}pts.push(p)}
+            if(ok){const d=pts[0][2];items.push({d,fn:()=>{g.strokeStyle=css(mat.color,a*fog(d,mat));g.lineWidth=Math.max(1,tw*f/d);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}})}}
+          else if(t==='CircleGeometry'){const pts=[];let ok=true;for(let i=0;i<16;i++){const an=i/16*6.2832,p=P(Math.cos(an)*pr2.radius,Math.sin(an)*pr2.radius,0,M);if(!p){ok=false;break}pts.push(p)}if(ok)poly(pts,mat,a)}
+          else if(t==='PlaneGeometry'){const w=pr2.width/2,h=pr2.height/2;if(w<300){const q=[P(-w,h,0,M),P(w,h,0,M),P(w,-h,0,M),P(-w,-h,0,M)];if(q.every(Boolean)){const img=mat.map&&mat.map.image;
+              if(img){const d=(q[0][2]+q[2][2])/2;items.push({d,fn:()=>{g.save();g.globalAlpha=a*fog(d,mat);const iw=img.width,ih=img.height;g.transform((q[1][0]-q[0][0])/iw*pr,(q[1][1]-q[0][1])/iw*pr,(q[3][0]-q[0][0])/ih*pr,(q[3][1]-q[0][1])/ih*pr,0,0);g.restore();
+                  g.save();g.globalAlpha=a*fog(d,mat);g.setTransform(pr*(q[1][0]-q[0][0])/iw,pr*(q[1][1]-q[0][1])/iw,pr*(q[3][0]-q[0][0])/ih,pr*(q[3][1]-q[0][1])/ih,pr*q[0][0],pr*q[0][1]);g.drawImage(img,0,0);g.restore()}})}
+              else poly(q,mat,a)}}}
+          else{if(!geo.boundingBox)geo.computeBoundingBox();const b=geo.boundingBox,pts=[];let ok=true;for(let i=0;i<8;i++){const p=P(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z,M);if(!p){ok=false;break}pts.push(p)}if(ok)poly(hull(pts),mat,a)}}}}
+      for(const c of o.children)walk(c)};
+    walk(scene);items.sort((p,q)=>q.d-p.d);
+    g.setTransform(pr,0,0,pr,0,0);g.fillStyle='#0E1220';g.fillRect(0,0,W,H);for(const it of items)it.fn()}}
+
+let canvas=$('stage');let renderer=null;
+const SOFT=/[?&]soft=1/.test(location.search);
+const freshCanvas=()=>{const c=canvas.cloneNode(false);canvas.replaceWith(c);canvas=c;return c};
+const goSoft=()=>{renderer=new Soft(freshCanvas());if(typeof size==='function')try{size()}catch(e){}};
+if(!SOFT){try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){try{renderer=new THREE.WebGLRenderer({canvas:freshCanvas(),antialias:false,powerPreference:'low-power'})}catch(e2){renderer=null}}}
+if(renderer&&!renderer.soft)canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();goSoft()});
+if(!renderer)renderer=new Soft(freshCanvas());
+const scene=new THREE.Scene();
+const NIGHT=new THREE.Color('#0E1220');scene.background=NIGHT.clone();scene.fog=new THREE.FogExp2(0x0E1220,0.0032);
+const cam=new THREE.PerspectiveCamera(46,1,0.1,1200);
+scene.add(new THREE.HemisphereLight(0x8fb4ff,0x0a1020,0.55));
+const key=new THREE.DirectionalLight(0xffffff,0.5);key.position.set(-30,60,40);scene.add(key);
+const MB=(c,o)=>new THREE.MeshBasicMaterial(Object.assign({color:c},o||{}));
+const ML=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
+const C={paper:new THREE.Color('#EFE8DA'),amb:new THREE.Color('#E6B52C'),tl:new THREE.Color('#8FC7BC'),vio:new THREE.Color('#9DB0FF'),red:new THREE.Color('#D98C6E'),dim:new THREE.Color('#2B3040')};
+
+/* ground grid */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),ML('#11151F'));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const grid=new THREE.GridHelper(1200,240,0x22273A,0x181C2A);grid.position.y=0.01;scene.add(grid);
+
+/* reviewer columns: 30 on an arc at the far end */
+const COLS=[];const colGeo=new THREE.CylinderGeometry(1.1,1.1,30,20,1,true);
+for(let i=0;i<30;i++){const a=(i/29-0.5)*1.5;const x=Math.sin(a)*90,z=-70-Math.cos(a)*30+30;
+  const m=new THREE.Mesh(colGeo,MB(C.dim.clone(),{transparent:true,opacity:0.85,side:THREE.DoubleSide}));m.position.set(x,15,z);scene.add(m);
+  const cap=new THREE.Mesh(new THREE.CircleGeometry(1.1,20),MB('#454B5C'));cap.rotation.x=-Math.PI/2;cap.position.set(x,30,z);scene.add(cap);
+  const halo=new THREE.Mesh(new THREE.RingGeometry(1.6,3.2,32),MB(C.tl.clone(),{transparent:true,opacity:0,side:THREE.DoubleSide}));halo.rotation.x=-Math.PI/2;halo.position.set(x,0.05,z);scene.add(halo);
+  COLS.push({m,cap,halo,x,z,lit:0})}
+const COL0=COLS[14];COLS.forEach(c=>{if(c!==COL0){c.m.visible=false;c.cap.visible=false;c.halo.visible=false}});const RANK=COLS.map((_,i)=>[...Array(30).keys()].sort((a,b)=>Math.abs(a-14.5)-Math.abs(b-14.5)).indexOf(i));
+
+/* tracks: from far front to each column */
+const trackMat=new THREE.LineBasicMaterial({color:0x3A3F50,transparent:true,opacity:0.55});
+const START=[];for(let i=0;i<30;i++){const s=new THREE.Vector3((i/29-0.5)*260,0.05,240);START.push(s);
+  const g=new THREE.BufferGeometry().setFromPoints([s,new THREE.Vector3(COL0.x,0.05,COL0.z+2)]);scene.add(new THREE.Line(g,trackMat))}
+
+/* the stream: instanced slabs flowing to the columns */
+const NS=900;const slabGeo=new THREE.BoxGeometry(1.7,0.1,1.15);
+const stream=new THREE.InstancedMesh(slabGeo,MB(0xEFE8DA),NS);scene.add(stream);
+const sd=new Float32Array(NS*3);for(let i=0;i<NS;i++){sd[i*3]=Math.floor(Math.random()*30);sd[i*3+1]=Math.random();sd[i*3+2]=0.018+Math.random()*0.02}
+const dm=new THREE.Object3D();let streamK=1,streamSpeed=1;
+function updStream(dt){const t=dt*streamSpeed;for(let i=0;i<NS;i++){const c=sd[i*3];let u=sd[i*3+1]+sd[i*3+2]*t;if(u>1)u-=1;sd[i*3+1]=u;
+  const s=START[c],e=COL0;dm.position.set(lerp(s.x,e.x,u),0.6+Math.sin(u*40+i)*0.08,lerp(s.z,e.z+2,u));dm.rotation.set(0,Math.atan2(e.x-s.x,e.z-s.z),0);dm.scale.setScalar(streamK*(u>0.97?(1-u)*33:1));dm.updateMatrix();stream.setMatrixAt(i,dm.matrix)}
+  stream.instanceMatrix.needsUpdate=true}
+
+/* hero request: a slab with five document panes */
+function docTex(title,lines,hl){const c=document.createElement('canvas');c.width=512;c.height=660;const g=c.getContext('2d');
+  g.fillStyle='#EFE8DA';g.fillRect(0,0,512,660);g.fillStyle='#0E1220';g.font='500 32px Newsreader,Georgia,serif';g.fillText(title,32,62);
+  g.fillStyle='#7C7F86';g.font='18px Inter,Arial';g.fillText('Letter IN-55120 · fictional',32,96);
+  g.font='23px Inter,Arial';let y=150;lines.forEach(l=>{if(l===hl){g.fillStyle='rgba(230,181,44,.35)';g.fillRect(24,y-28,464,40)}g.fillStyle='#1B1F2B';g.fillText(l,32,y);y+=44});
+  for(let k=0;k<6;k++){g.fillStyle='#D8D0BE';g.fillRect(32,y+k*26,300+Math.random()*150,10)}
+  const t=new THREE.CanvasTexture(c);return t}
+const DOCS=[['Letterhead',['Riverbend Health Plan','Indianapolis, Indiana','Denial Notice','Dated 11/04/2026']],
+ ['Enrollee',['Enrollee IN-55120','Service: 12 PT visits','Provider: Dr. S. Lutz','Appeal by 01/03/2027']],
+ ['Why am I getting this?',['Asked for 11/03/2026','12 physical therapy visits','Right knee','Request denied']],
+ ['Why did we deny it?',['PT eval/tx x12 not MN','per InterQual; no HEP','ICD-10 M25.561','(as written)'],'PT eval/tx x12 not MN'],
+ ['What if I don\'t agree?',['Plan Appeal: 60 days','Fast track: 48 hours','Keep services: 10 days','Call 1-800-555-0177']],
+ ['State Fair Hearing',['Office of Administrative','Law Proceedings','402 W. Washington St.','Room E034'],'402 W. Washington St.']];
+const hero=new THREE.Group();scene.add(hero);
+const heroSlab=new THREE.Mesh(new THREE.BoxGeometry(4.2,0.22,2.9),MB('#EFE8DA'));hero.add(heroSlab);
+const heroGlow=new THREE.Mesh(new THREE.PlaneGeometry(6.4,5),MB(C.amb.clone(),{transparent:true,opacity:0}));heroGlow.rotation.x=-Math.PI/2;heroGlow.position.y=-0.12;hero.add(heroGlow);
+const panes=DOCS.map((d,i)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(3.1,4),new THREE.MeshBasicMaterial({map:docTex(d[0],d[1],d[2]),transparent:true,opacity:0,side:THREE.DoubleSide}));hero.add(p);return p});
+const pinS=[];function pinTex(n,lab){const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');g.fillStyle='#E6B52C';g.beginPath();g.arc(48,48,40,0,7);g.fill();g.fillStyle='#2a1800';g.font='700 44px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(n,48,50);g.fillStyle='#8FC7BC';g.font='600 32px Inter,Arial';g.textAlign='left';g.fillText(lab,104,50);return new THREE.CanvasTexture(c)}
+[['1','I7',3],['2','I2',5]].forEach(([n,l,d],k)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:pinTex(n,l),transparent:true,opacity:0,depthTest:false}));s.scale.set(2.4,0.9,1);hero.add(s);pinS.push({s,d,k})});
+function layPanes(open,sel){panes.forEach((p,i)=>{const a=(i-2.5)*0.36;const fan=new THREE.Vector3(Math.sin(a)*7.2,3.4+Math.cos(a)*0.6,-Math.cos(a)*1.2+0.6);
+  p.position.lerpVectors(new THREE.Vector3(0,0.2+i*0.03,0),fan,open);p.rotation.set(lerp(-Math.PI/2,-0.12,open),lerp(0,-a*0.6,open),0);
+  p.material.opacity=Math.min(1,open*1.4)*(sel==null||sel===i?1:0.55);p.scale.setScalar(sel===i?lerp(1,1.12,open):1)})}
+
+/* return loop: an ellipse out to the provider side and back */
+const LC=new THREE.Vector3(70,0,70),LR=[78,96];
+function loopPos(u,out){const a=Math.PI*1.08+u*Math.PI*2;out.set(LC.x+Math.cos(a)*LR[0],5+Math.sin(u*Math.PI*2)*2,LC.z+Math.sin(a)*LR[1]);return out}
+const loopLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:181},(_,i)=>loopPos(i/180,new THREE.Vector3()))),new THREE.LineDashedMaterial({color:0xE6B52C,dashSize:3,gapSize:2,transparent:true,opacity:0,fog:false}));loopLine.computeLineDistances();scene.add(loopLine);
+function lbl(text,w,h,bg,fg,size){const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const g=c.getContext('2d');if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height)}g.fillStyle=fg;g.font='600 '+size+'px Inter,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(text,c.width/2,c.height/2);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:0,depthTest:false}));s.scale.set(w,h,1);scene.add(s);return s}
+const provLbl=lbl('BACK FOR CORRECTION',24,2.6,null,'#E6B52C',40);provLbl.position.set(LC.x+LR[0]*0.2,9,LC.z+LR[1]+4);
+const retLbl=lbl('RETURNED',12,2.6,'#E6B52C','#2a1800',72);
+const colLbl=lbl('REVIEW QUEUE',16,2.2,null,'#A7A99F',50);colLbl.position.set(0,36,-62);
+
+/* swarm of 13,497 on the loop */
+const NW=13497;const swarm=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,0.12,1.5),MB(0xE6B52C,{fog:false}),NW);swarm.visible=false;scene.add(swarm);
+const sw=new Float32Array(NW*3);for(let i=0;i<NW;i++){sw[i*3]=Math.random();sw[i*3+1]=(Math.random()*2-1);sw[i*3+2]=0.004+Math.random()*0.006}
+let swarmK=0;const tv=new THREE.Vector3();
+function updSwarm(t){for(let i=0;i<NW;i++){const u=(sw[i*3]+t*sw[i*3+2])%1;loopPos(u,tv);const j=sw[i*3+1];dm.position.set(tv.x+j*9,tv.y+Math.abs(j)*10*Math.sin(i),tv.z+j*7*Math.cos(i));dm.rotation.set(0,u*7,j);dm.scale.setScalar(swarmK);dm.updateMatrix();swarm.setMatrixAt(i,dm.matrix)}swarm.instanceMatrix.needsUpdate=true}
+
+/* the gate */
+const GATE=new THREE.Vector3(0,7,-6);
+const gate=new THREE.Group();gate.position.copy(GATE);scene.add(gate);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(9,0.35,16,90),MB(C.tl.clone(),{transparent:true,opacity:0}));gate.add(ring);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(10.2,0.08,8,90),MB(C.tl.clone(),{transparent:true,opacity:0}));gate.add(ring2);
+const sweeps=[];for(let i=0;i<16;i++){const s=new THREE.Mesh(new THREE.PlaneGeometry(16,0.12),MB(C.tl.clone(),{transparent:true,opacity:0,side:THREE.DoubleSide}));s.position.set(0,-7+i*0.95,0);gate.add(s);sweeps.push(s)}
+const gateLbl=lbl('LETTER CHECK',9,1.25,null,'#8FC7BC',50);gateLbl.position.set(0,18.5,-6);
+
+/* proof slabs and lanes */
+const OUTC=['R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T','R','T','T'];
+const laneX={R:-10,T:10},laneC={R:C.tl,T:C.amb,F:C.vio,D:C.red};
+const proof=OUTC.map((o,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.14,1.6),MB('#EFE8DA'));m.visible=false;scene.add(m);return {m,o}});
+const lanes=Object.keys(laneX).map(k=>{const l=new THREE.Mesh(new THREE.PlaneGeometry(9,26),MB(laneC[k].clone(),{transparent:true,opacity:0}));l.rotation.x=-Math.PI/2;l.position.set(laneX[k],0.03,-24);scene.add(l);return l});
+
+/* ---------- scenes ---------- */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const S=[
+ {k:0,h:'A denial starts a clock.',s:'When a prior authorization is denied, the plan has to send the member a notice, and fast. Federal rules allow 7 days. Ohio and Indiana allow as little as 24 to 48 hours. '+(TOUCH?'Tap':'Click')+' anywhere to follow one notice from draft to mailbox.',pos:V(0,42,105),look:V(0,8,-40)},
+ {k:1,h:'The notice, as drafted.',s:'It follows the federal model notice: what was asked for, why it was denied, how to appeal and the state fair hearing. Before it mails, it has to meet 10 federal rules and 8 Indiana rules. In this draft, the reason is written in codes and the hearing address is out of date.',pos:V(0,9,22),look:V(0,4.6,6),dur:6},
+ {k:9,h:'About 510 notices a working day.',s:'About 132,700 denials in Ohio and Indiana in 2025, each with a notice that has to be right and on time.',pos:V(30,26,70),look:V(0,10,-50),card:'c-load',up:1},
+ {k:4,h:'Checked before it leaves.',s:'When the draft is saved, the agent checks it against the 18 rules for an Indiana notice in about 10 seconds. It finds both issues, each with its rule, the exact line and the fix.',pos:V(9,12,26),look:V(0,6,-2),dur:5,inst:3,card:'c-ai',up:1},
+ {k:6,h:'Tested on 30 fresh letters.',s:'15 Ohio and 15 Indiana letters, 40 planted errors copied from real audit findings, and 10 clean letters. The pass lines were set before the first run.',pos:V(0,30,40),look:V(0,2,-18),dur:7,card:'c-proof',up:1},
+ {k:7,h:'A reviewer makes the call.',s:'The checker only flags problems. It cannot send or change a notice, so a person decides what happens next. Try it.',pos:V(COL0.x+10,14,COL0.z+26),look:V(COL0.x,9,COL0.z),card:'c-dec',up:1,wait:1},
+ {k:8,h:'',s:'',pos:V(0,90,180),look:V(0,0,-30),wall:1}
+];
+let cur=0,st=performance.now(),decided=false;
+const look=S[0].look.clone();cam.position.set(0,140,320);
+const dots=$('dots');S.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Scene '+(i+1));b.addEventListener('click',e=>{e.stopPropagation();go(i)});dots.appendChild(b)});
+
+function go(i){
+  i=clamp(i,0,S.length-1);cur=i;st=performance.now();const sc=S[i];
+  $('head').classList.add('hide');$('sub').classList.add('hide');
+  setTimeout(()=>{$('head').textContent=sc.h;$('sub').innerHTML=sc.s;$('head').classList.remove('hide');$('sub').classList.remove('hide')},RM?0:260);
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  ['c-load','c-ai','c-calc','c-proof','c-dec'].forEach(id=>$(id).classList.toggle('hide',sc.card!==id));
+  $('copy').classList.toggle('up',!!sc.up);
+  $('wall').classList.toggle('hide',!sc.wall);$('ui').style.opacity=sc.wall?0:1;
+  $('inst').classList.toggle('hide',!sc.inst);$('s2').style.display='none';$('s3').style.display=sc.inst===3?'flex':'none';
+  $('hint').textContent=sc.wait?(TOUCH?'Make the decision below':'Make the decision on the right'):(i===S.length-2?(TOUCH?'Tap for the summary':'Click for the summary'):(TOUCH?'Tap to continue →':'Click or press →'));
+  if(sc.k===7){decided=false;$('dRes').style.display='none'}
+  if(sc.k<2)$('da').textContent='0:00';
+  if(RM){cam.position.copy(sc.pos);look.copy(sc.look)}
+}
+function next(){if(S[cur].wait&&!decided)return;if(cur<S.length-1)go(cur+1)}
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.card,#wall')&&(e.key===' '||e.target.tagName==='INPUT'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+canvas.addEventListener('click',next);
+$('copy').addEventListener('click',e=>{if(!e.target.closest('#dots'))next()});
+$('again').addEventListener('click',()=>{cam.position.set(0,140,320);go(0)});
+
+/* calculator */
+let litN=0;
+function calc(){const m=+$('mins').value,h=Math.round(132700*m/60),f=h/2080;$('mo').textContent=m+(m===1?' minute':' minutes');$('o0').textContent=(Math.round(h/100)*100).toLocaleString()+' hours';$('o1').textContent=(Math.round(h/100)*100).toLocaleString();$('o2').textContent=f.toFixed(1);litN=f;}
+
+$('mins').addEventListener('input',calc);
+
+/* decision */
+let decT=0,decKind='';
+function decide(kind){decided=true;decKind=kind;decT=performance.now();const r=$('dRes');r.style.display='block';
+  r.textContent=kind==='send'?'Logged: returned for correction, matched the findings. Both fixes went with it. '+(TOUCH?'Tap':'Click')+' to continue.':'Logged: approved to mail, overrode the findings. The reviewer\'s call stands, and the override is reviewed. '+(TOUCH?'Tap':'Click')+' to continue.';$('hint').textContent=TOUCH?'Tap to continue →':'Click or press →'}
+$('dSend').addEventListener('click',()=>decide('send'));$('dOver').addEventListener('click',()=>decide('over'));
+
+/* ---------- frame ---------- */
+const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3();let last=performance.now();
+function size(){const w=innerWidth,h=innerHeight;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false)}cam.aspect=w/h;cam.fov=w<h?64:46;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const HERO_HOME=V(0,4.6,6);
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  const sc=S[cur],K=sc.k,t=(now-st)/1000,p=RM?1:(sc.dur?clamp(t/sc.dur,0,1):1);
+  const k=RM?1:(K===0?0.02:0.045);cam.position.lerp(sc.pos,k);look.lerp(sc.look,k);cam.lookAt(look);
+
+  /* stream */
+  streamK=lerp(streamK,(K===0||K===9)?1:0,0.06);streamSpeed=K===9?2.4:1;updStream(dt*60);
+  colLbl.material.opacity=lerp(colLbl.material.opacity,K===0?1:0,0.06);
+
+  /* hero */
+  let heroVis=K>=1&&K<=4||K===7;hero.visible=heroVis;
+  heroGlow.material.opacity=0;
+  if(K===1){hero.position.copy(HERO_HOME);hero.rotation.set(0,0,0);layPanes(ease(p),p>0.7?1:null);heroGlow.material.opacity=p>0.7?0.25+0.15*Math.sin(now/220):0;{const sec=Math.round(180*p);$('da').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+(p>=1?' (estimate)':'')}}
+  else if(K===2){layPanes(lerp(1,0,ease(p*4)),null);const laps=2,f=ease(p)*laps,u=f%1;loopPos(u,tmp);hero.position.copy(tmp);loopPos((u+0.01)%1,tmp2);hero.lookAt(tmp2);hero.scale.setScalar(2.6);heroGlow.material.opacity=0.6;
+    retLbl.position.copy(tmp).add(V(0,5,0));retLbl.material.opacity=(u<0.25&&p<0.98)?1:0;setCal($('ca'),$('da'),Math.round(5+34*p))}
+  else if(K===3){hero.visible=false;setCal($('ca'),$('da'),39);setCal($('ct'),$('dt'),Math.round(5*Math.min(1,p*2)))}
+  else if(K===4){const u=ease(p*1.25);hero.position.set(0,7,lerp(16,-6,u));hero.rotation.set(0,0,0);layPanes(ease((p-0.45)*3),null);
+    pinS.forEach(o=>{const pp=panes[o.d].position;o.s.position.set(pp.x+(o.k===1?1.6:-0.2),pp.y+2.6+(o.k===1?0.9:0),pp.z+0.4);o.s.material.opacity=p>0.62+o.k*0.08?1:0});
+    $('pc').textContent=Math.min(10,Math.round(10*clamp(p/0.6,0,1)))+' s';$('da').textContent='~3:00 (estimate)'}
+  else if(K===7){hero.position.lerp(V(COL0.x,2,COL0.z+9),0.05);hero.rotation.set(0,0,0);layPanes(0,null);
+    if(decided){const q=clamp((now-decT)/1400,0,1);hero.position.set(COL0.x,lerp(2,15,ease(q)),lerp(COL0.z+9,COL0.z,ease(q)));hero.scale.setScalar(1-q*0.7)}else hero.scale.setScalar(1)}
+  if(K!==7&&K!==2)hero.scale.setScalar(1);
+  if(K!==4)pinS.forEach(o=>o.s.material.opacity=0);
+  if(K!==2)retLbl.material.opacity=0;
+
+  /* loop + provider */
+  const loopOn=K===2||K===3;loopLine.material.opacity=lerp(loopLine.material.opacity,loopOn?0.9:0,0.06);provLbl.material.opacity=lerp(provLbl.material.opacity,loopOn?1:0,0.06);
+
+  /* swarm */
+  swarmK=lerp(swarmK,K===3?1:0,K===3?0.03:0.08);swarm.visible=swarmK>0.01;if(swarm.visible)updSwarm(now/1000);
+
+  /* gate */
+  const gOn=K===4||K===6;ring.material.opacity=lerp(ring.material.opacity,gOn?0.95:0,0.06);ring2.material.opacity=ring.material.opacity*0.5;gateLbl.material.opacity=ring.material.opacity;
+  ring.rotation.z+=dt*0.3;ring2.rotation.z-=dt*0.2;
+  sweeps.forEach((s,i)=>{let o=0;if(K===4){const a=clamp((p-0.15)*3.2*16-i,0,1);o=a>0&&a<1?0.9:(a>=1?0.18:0)}else if(K===6){o=0.15}s.material.opacity=lerp(s.material.opacity,o,0.25);if(K===4&&[3,4,1].includes(i)&&p>0.6)s.material.color.copy(C.amb);else s.material.color.copy(C.tl)});
+
+  /* columns */
+  COLS.forEach((c,i)=>{const r=RANK[i];let target=0;if(K===9){c.m.material.color.copy(C.dim).lerp(C.amb,0.25+0.2*Math.sin(now/260+i));c.halo.material.opacity=0;c.cap.material.color.copy(C.dim);c.lit=0;return}if(K===5){target=clamp(litN-r,0,1)}else if(K===7&&c===COL0){target=decided?1:0.35+0.2*Math.sin(now/300)}else if(K===8){target=clamp(litN-r,0,1)}
+    c.lit=lerp(c.lit,target,0.08);c.m.material.color.copy(C.dim).lerp(C.tl,c.lit);c.halo.material.opacity=c.lit*0.7;c.cap.material.color.copy(c.lit>0.5?C.tl:C.dim)});
+
+  /* proof */
+  const tally={R:0,T:0,F:0,D:0};
+  proof.forEach((o,i)=>{if(K!==6){o.m.visible=false;return}const t0=i*0.78/(proof.length-1),q=clamp((p-t0)/0.18,0,1);o.m.visible=q>0;
+    const lx=laneX[o.o],slot=proof.slice(0,i).filter(x=>x.o===o.o).length;
+    if(q<0.5){const u=q/0.5;o.m.position.set(0,7,lerp(30,-6,u));o.m.material.color.copy(C.paper)}else{const u=ease((q-0.5)/0.5);o.m.position.set(lerp(0,lx,u),lerp(7,0.4+slot*0.3,u),lerp(-6,-16-slot*3,u));o.m.material.color.copy(C.paper).lerp(laneC[o.o],u)}
+    if(q>=1)tally[o.o]++});
+  lanes.forEach(l=>l.material.opacity=lerp(l.material.opacity,K===6?0.18:0,0.08));
+  if(K===6){$('t1').textContent=tally.R;$('t2').textContent=tally.T;$('t3').textContent=tally.F;$('t4').textContent=tally.D;$('t5').textContent=(tally.T*2)+'/40'}
+
+  if(renderer)renderer.render(scene,cam);
+  requestAnimationFrame(frame);
+}
+go(0);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
