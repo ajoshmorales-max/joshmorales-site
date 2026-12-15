@@ -125,11 +125,35 @@ a.btn{text-decoration:none}
 .frm textarea{height:280px;font-size:12.5px;line-height:18px}.frm .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .err{background:var(--red-bg);color:var(--red);border-radius:6px;padding:10px 12px;font-size:13px;margin-top:10px}
 @media(max-width:1000px){.grid2{grid-template-columns:1fr}.mail{grid-template-columns:1fr}.ml{max-height:260px}.fold{display:none}.srch{display:none}.tic{display:none}}
+
+.sim .sm{display:none}
+@media(max-width:700px){
+ body{font-size:14px}
+ .top{height:auto;min-height:48px;gap:8px;padding-right:8px}.top .s{display:none}.top .t{font-size:15px;white-space:nowrap}
+ .waf{width:40px}.sim{margin-left:auto;margin-right:0}.sim .lg{display:none}.sim .sm{display:inline}.av{width:28px;height:28px;margin-right:0;font-size:11px}
+ .tour{padding:8px 12px;gap:8px;flex-wrap:wrap}.tour>b{display:none}#pickInfo{display:none}.tour select{flex:1;min-width:0}
+ .steps{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.steps::-webkit-scrollbar{display:none}.steps button{white-space:nowrap;flex:none}
+ .shell{flex-direction:column}
+ .rail{width:100%;height:auto;flex-direction:row;padding:4px 8px;border-right:0;border-bottom:1px solid var(--stroke);gap:2px;overflow-x:auto}
+ .rail button{width:40px;height:40px}.rail button.on::before{left:8px;right:8px;top:auto;bottom:-4px;width:auto;height:3px}
+ .rail a{margin:0 0 0 auto!important;align-self:center;white-space:nowrap;padding:0 6px}
+ .site{padding:10px 12px 0}.site .logo{width:32px;height:32px;font-size:13px}.site .nm{font-size:17px}.site .rt{display:none}
+ .site nav,.tabs.top2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.site nav a,.tab{white-space:nowrap;flex:none}
+ .cmd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 8px}.cb{white-space:nowrap;flex:none}.cmd .sp2{display:none}
+ .libh,.libh .bc{font-size:17px}.libh{padding:12px 12px 4px}
+ .body{padding:10px 12px 24px}
+ table.lib th:nth-child(3),table.lib td:nth-child(3),table.lib th:nth-child(4),table.lib td:nth-child(4),table.lib th:nth-child(5),table.lib td:nth-child(5){display:none}
+ table.lib td,table.lib th{padding:9px 8px}
+ .ph{padding:12px;flex-wrap:wrap}.ph h1{font-size:16px}
+ .act{width:100%}.act .nm{font-size:13px}
+ .mail{height:auto}.mr{padding:16px}.from{flex-wrap:wrap}.rb{margin:0!important}
+ .kv{grid-template-columns:110px 1fr}
+}
 </style></head><body>
 <div class="top"><div class="waf"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i></div>
  <div><div class="t" id="topT">Microsoft 365</div><div class="s">Riverbend Health Plan</div></div>
  <div class="srch"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span id="srchT">Search</span></div>
- <span class="sim">Simulation · fictional plan and letters</span>
+ <span class="sim"><span class="lg">Simulation · fictional plan and letters</span><span class="sm">Simulation</span></span>
  <div class="tic"><span title="Settings"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg></span><span title="Help"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1M8 11.3v.2"/></svg></span></div>
  <div class="av" title="Reviewer (demo)">RV</div></div>
 <div class="tour">
@@ -175,7 +199,7 @@ function vSP(){
   h+=`<div class="cmd"><button class="cb">${I.plus}New</button><button class="cb" id="upl">${I.up}Upload</button><button class="cb">${I.grid}Edit in grid view</button><button class="cb">${I.share}Share</button><button class="cb">${I.xl}Export to Excel</button><button class="cb" id="toFlow">${I.flow}Automate</button>
    <div class="sp2"><span class="vw">All Documents ▾</span><span class="vw" title="Filter">${ic('<path d="M2.5 3.5h11l-4.2 5v4l-2.6 1v-5z"/>')}</span><span class="vw" title="Open the details pane">${ic('<circle cx="8" cy="8" r="6"/><path d="M8 7.2V11M8 5v.2"/>')}</span></div></div>`;
   h+=`<div class="libh"><span class="bc">Documents ›</span> Denial letters</div>`;
-  h+=`<div class="body grid2" style="padding-top:6px"><div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Name</th><th>Modified</th><th>Modified by</th><th>State</th><th>Request type</th><th>Check status</th></tr></thead><tbody>${
+  h+=`<div class="body grid2" style="padding-top:6px"><div class="card" style="padding:0;overflow:auto"><table class="lib"><thead><tr><th>Name</th><th>Modified</th><th>Modified by</th><th>State</th><th>Request type</th><th>Check status</th></tr></thead><tbody>${
     R.map(x=>`<tr data-id="${x.id}" class="${x.id===cur?"sel":""}"><td><span class="file"><span class="doc"></span>${fname(x)}</span></td><td>${x.saved.split(",")[0]}</td><td>Care Mgmt Service</td><td>${x.state}</td><td>${x.type.replace(" (expedited)","")}</td><td>${status(x)}</td></tr>`).join("")}</tbody></table></div>
    ${composing?formHTML():`<div class="card dp"><div class="dh"><span class="file"><span class="doc"></span></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${fname(r)}</span></div>
     <div class="thumb" aria-hidden="true"><div class="pg">${esc(r.letter)}</div></div>
