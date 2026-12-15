@@ -1,0 +1,8 @@
+# Pages project config. Secrets (ANTHROPIC_API_KEY, NTFY_TOPIC) stay in the Cloudflare dashboard.
+name = "joshmorales-site"
+pages_build_output_dir = "."
+compatibility_date = "2026-03-09"
+
+[[kv_namespaces]]
+binding = "VISITS"
+id = "8d4d8163d6ad4a35b4b1b05d63190904"
