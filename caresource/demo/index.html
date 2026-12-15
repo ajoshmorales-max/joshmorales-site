@@ -169,7 +169,7 @@ const I={
 };
 function status(id){
   if(decisions[id]==="approved")return["Approved to mail","b-green"];
-  if(decisions[id]==="returned")return["Returned to drafter","b-amber"];
+  if(decisions[id]==="returned")return["Returned for correction","b-amber"];
   return["Waiting for review","b-grey"];
 }
 function result(id){
@@ -201,7 +201,7 @@ function renderView(){
 function renderForm(){
   const d=L[cur], q=Q.find(x=>x[0]===cur), done=decisions[cur], r=result(cur), s=status(cur);
   let h=`<div class="cmd"><button class="cb" id="cback" title="Back">${I.back}</button><span class="cdiv"></span>
-    <button class="cb pri" id="capp"${done||!d?" disabled":""}>${I.ok}Approve to mail</button><button class="cb" id="cret"${done||!d?" disabled":""}>${I.ret}Return to drafter</button>
+    <button class="cb pri" id="capp"${done||!d?" disabled":""}>${I.ok}Approve to mail</button><button class="cb" id="cret"${done||!d?" disabled":""}>${I.ret}Return for correction</button>
     <span class="cdiv"></span><button class="cb" id="cref">${I.ref}Refresh</button><button class="cb" id="cmail">${I.mail}Email a link</button><button class="cb" disabled>${I.flow}Flow ${I.chev}</button></div>`;
   h+=`<div class="surface"><div class="fhead"><div><div class="ftitle">Letter ${cur} · ${q[1]}</div><div class="fsub">Denial letter · Saved</div></div>
     <div class="hf"><div><b><span class="badge ${r[1]}">${r[0]}</span></b><span>Agent result</span></div><div><b>${q[2]==="OH"?"Ohio":"Indiana"}</b><span>State</span></div><div><b>${q[3]==="E"?"Urgent":"Standard"}</b><span>Request type</span></div><div><b><span class="badge ${s[1]}">${s[0]}</span></b><span>Status</span></div></div></div>
@@ -224,7 +224,7 @@ function reviewTab(d){
   const n=d.findings.length;
   let left=`<div class="surface sec"><div class="sech">Letter</div><div class="paper"><div class="lh">${d.head}</div><p>Date of this notice: ${d.date}</p><p>To: ${d.to}</p>${d.body.map(b=>`<p><h4>${b[0]}</h4> ${b[1]}</p>`).join("")}</div></div>`;
   let f=`<div class="surface sec"><div class="sech">Agent findings</div><div class="secm">Checked against ${d.rulesChecked} rules in ${d.time}. The agent suggests. A person decides.</div>`;
-  f+=n?`<div class="verdict v-red"><div class="vt">${n} issue${n>1?"s":""} found · return to drafter</div><div class="vs">Fix the items below before this letter is mailed.</div></div>`
+  f+=n?`<div class="verdict v-red"><div class="vt">${n} issue${n>1?"s":""} found · return for correction</div><div class="vs">Fix the items below before this letter is mailed.</div></div>`
       :`<div class="verdict v-green"><div class="vt">No issues found · ready to mail</div><div class="vs">Every required item is present and current.</div></div>`;
   f+=d.findings.map((x,i)=>{const k=cur+"-"+(i+1),fb=feedback[k];
     return `<div class="card" data-n="${i+1}"><div class="ctop"><span class="cnum">${i+1}</span><span class="ctitle">${x.t}</span></div><div class="cbody">${x.b}</div>
@@ -243,7 +243,7 @@ function histTab(d){
   const n=d.findings.length, dec=decisions[cur];
   const E=[["Letter saved to the SharePoint letter library","Drafted in the care management system"],["Power Automate flow started","Trigger: new file in the letter library"],
     [`Copilot Studio agent checked the letter`,`${d.rulesChecked} rules · ${d.time} · ${n?n+" issue"+(n>1?"s":"")+" found":"no issues found"}`],["Findings saved to this record","Agent result, findings and cited rules"],["Email sent to the review team","\"Letter "+cur+" is ready for review\" with a link to this page"]];
-  if(dec==="returned")E.push(["Reviewer returned the letter","Email with the findings sent to the drafter"]);
+  if(dec==="returned")E.push(["Reviewer returned the letter","Email with the findings sent to the letter team"]);
   if(dec==="approved")E.push(["Reviewer approved the letter","Released to the mail vendor"]);
   return `<div class="surface sec"><div class="sech">Run history</div><div class="secm">What happened to this letter, in order.</div><div class="tl">${E.map(e=>`<div><b>${e[0]}</b><span>${e[1]}</span></div>`).join("")}</div></div>`;
 }
@@ -251,7 +251,7 @@ function decide(v){
   const d=L[cur];
   if(v==="approved"&&d.findings.some((f,i)=>feedback[cur+"-"+(i+1)]!=="dismiss")){toast("This letter still has open issues. Return it, or mark each issue as not an issue first.");return;}
   decisions[cur]=v; const id=cur; render();
-  toast(v==="returned"?`Letter ${id} returned. An email with the findings went to the drafter.`:`Letter ${id} approved and released to the mail vendor.`);
+  toast(v==="returned"?`Letter ${id} returned. An email with the findings went to the letter team.`:`Letter ${id} approved and released to the mail vendor.`);
 }
 function focusF(n){
   $$("mark").forEach(m=>m.classList.toggle("act",+m.dataset.f===n));
@@ -267,7 +267,7 @@ function renderMonitor(){
   const tmax=Math.max(...M.times.map(t=>t[1]));
   $("#page").innerHTML=`<div class="cmd"><button class="cb" id="cref">${I.ref}Refresh</button><button class="cb" disabled>${I.mail}Email weekly summary</button></div>
   <div class="surface" style="padding:16px 20px"><div class="vtitle">Monitoring</div><div class="fsub">Test run 2 · 30 fresh test letters · Claude Sonnet 5.5 · every tool and connector off</div></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">${kpi(M.letters,"Letters checked","15 Ohio · 15 Indiana")}${kpi(M.returned,"Returned to drafter",M.findings+" findings in total")}${kpi(M.cleanPassed,"Clean letters passed","no false alarms")}${kpi(M.avg+" s","Model time per letter",`range ${M.min}–${M.max} s`)}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${kpi(M.letters,"Letters checked","15 Ohio · 15 Indiana")}${kpi(M.returned,"Returned for correction",M.findings+" findings in total")}${kpi(M.cleanPassed,"Clean letters passed","no false alarms")}${kpi(M.avg+" s","Model time per letter",`range ${M.min}–${M.max} s`)}</div>
   <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
    <div class="surface sec"><div class="sech">Findings by problem type</div><div class="secm">What the checker flagged, grouped. Use this to find templates that need fixing at the source.</div>${cats.map(c=>bar(c[0],c[1],top,"var(--brand)")).join("")}</div>
    <div class="surface sec"><div class="sech">Accuracy against the pass test</div><div class="secm">Pass lines set before any run. Fresh letters for every retest.</div>
