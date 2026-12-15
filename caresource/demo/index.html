@@ -338,6 +338,15 @@ function place(){
   else if(side==="r"){ar.style.right="-7px";ar.style.top="20px"}
   else {ar.style.bottom="-7px";ar.style.left=Math.min(Math.max(14,r.left+24-left),cw-28)+"px"}
 }
+function done(){
+  ti=-1; spot.style.display="none";
+  coach.innerHTML=`<div class="k"><span>Tour complete</span><button class="x" aria-label="Close" id="dX">×</button></div><h4>That's the whole workflow</h4><p>Next on the CareSource page: how much reviewer time this could give back each day, and how the checker scored in testing.</p>
+   <div class="ftr" style="flex-wrap:wrap"><a class="b" href="#" id="dStay">Stay in the review app</a><a class="b p" href="/caresource/#timeback">Next: Time back each day →</a></div>`;
+  coach.style.display="block";
+  if(innerWidth>700){coach.style.left=Math.max(12,(innerWidth-coach.offsetWidth)/2)+"px";coach.style.top=Math.max(12,(innerHeight-coach.offsetHeight)/2)+"px"}
+  document.getElementById("dX").onclick=end;
+  document.getElementById("dStay").onclick=e=>{e.preventDefault();end()};
+}
 function show(i){
   ti=i; const t=TIPS[i];
   if(typeof cur!=="undefined"&&(!cur||typeof decisions!=="undefined"&&decisions[cur])){cur="B03";tab="Review";view="review";render()}
@@ -346,7 +355,7 @@ function show(i){
    <div class="ftr"><span class="dots">${TIPS.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</span>${i?'<button class="b" id="dB">Back</button>':'<a class="b" href="/caresource/tools/?tour=8">Back</a>'}${t.last?'<button class="b p" id="dN">Finish</button>':'<button class="b p" id="dN">Next</button>'}</div>`;
   document.getElementById("dX").onclick=end;
   const b=document.getElementById("dB"); if(b)b.onclick=()=>show(i-1);
-  document.getElementById("dN").onclick=()=>t.last?end():show(i+1);
+  document.getElementById("dN").onclick=()=>t.last?done():show(i+1);
   const els=t.a().filter(Boolean); if(els[0])els[0].scrollIntoView({block:innerWidth<=700?"start":"center"});
   requestAnimationFrame(()=>requestAnimationFrame(place));
 }
