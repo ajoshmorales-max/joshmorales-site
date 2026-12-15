@@ -1,5 +1,5 @@
 // Visit alerts for the /caresource pages (ntfy).
-// Sends one notification (ntfy.sh) per page view, also forwarded by email to Josh's Gmail. Stores nothing.
+// Sends one phone notification (ntfy.sh) per page view. Stores nothing.
 // Needs the Cloudflare Pages secret NTFY_TOPIC. Without it, does nothing.
 // Open any page once with ?me=1 to mark your own browser; it is skipped after that.
 
@@ -58,7 +58,6 @@ export async function onRequest(context) {
         "Title": (likelyBot ? "Link check: " : "Visit: ") + net,
         "Tags": likelyBot ? "robot" : "eyes",
         "Priority": likelyBot ? "2" : "4",
-        "Email": "a.joshmorales@gmail.com",
       },
     }).catch(() => {}));
   } catch (e) { /* never break the page */ }
