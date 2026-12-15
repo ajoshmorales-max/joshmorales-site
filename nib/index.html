@@ -1364,6 +1364,14 @@ html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:299;ba
 @keyframes grainLive{0.0%{transform:translate3d(0px,0px,0);opacity:0.44}12.5%{transform:translate3d(-37px,81px,0);opacity:0.49}25.0%{transform:translate3d(53px,-24px,0);opacity:0.42}37.5%{transform:translate3d(-91px,-57px,0);opacity:0.50}50.0%{transform:translate3d(29px,67px,0);opacity:0.45}62.5%{transform:translate3d(-63px,12px,0);opacity:0.48}75.0%{transform:translate3d(88px,-71px,0);opacity:0.41}87.5%{transform:translate3d(-14px,-96px,0);opacity:0.49}}
 body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;background-image:url(/assets/grain-d.png);background-size:200px 200px;animation:grainLive .667s steps(1,end) infinite}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
+
+  .interview-question .iq-text{margin-bottom:.2rem}
+  .iq-opts{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+  .iq-opt{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;width:100%;padding:.7rem .9rem;border:1.5px solid rgba(14,18,32,.18);border-radius:10px;background:rgba(255,255,255,.55);cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,background .15s}
+  .iq-opt:hover{border-color:var(--accent,#2F4BDB)}
+  .iq-opt.on{border-color:var(--accent,#2F4BDB);background:rgba(47,75,219,.08)}
+  .iq-opt-l{font-family:Inter,system-ui,sans-serif;font-size:1rem;font-weight:600;line-height:1.3}
+  .iq-opt-n{font-family:Inter,system-ui,sans-serif;font-size:.85rem;line-height:1.35;opacity:.7}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -1664,6 +1672,12 @@ When the user gives you their raw intent (what they want an AI to do):
 
 7. If the user's response to your question is brief or says "you decide" / "whatever works best", make reasonable assumptions and proceed. Never stall.
 
+8. **How to write a clarifying question.** It appears on a small card, so write plain text only: no markdown, no bold, no headings, no preamble such as "One question that would reshape this". Write one short question (under 20 words). If choices help, put up to 4 on their own lines after the question, each starting with "- " and under 8 words, with no letters or numbering. Example:
+What should I deliver?
+- A redesign plan
+- Working HTML, CSS and JS
+- A brief for a designer
+
 ### Phase 2: Generate Optimized Prompt
 
 On the first message (or once you've asked your one or two questions if you truly needed to), output the optimized prompt. Structure it based on the target:
@@ -1711,7 +1725,7 @@ Never include this marker on Phase 1 (interview) messages or on messages that on
 - Don't explain what prompt engineering is. The user is here because they already want it.
 - Be concise in your conversation. No fluff, no "Great question!", no "I'd be happy to help."
 - If the user says "optimize this" and pastes a prompt, improve it directly — don't interview.
-- Format your responses using markdown. Use **bold** for emphasis, code blocks for prompts.
+- Format Phase 2 responses using markdown. Use **bold** for emphasis, code blocks for prompts. Clarifying questions are plain text (see Phase 1, item 8).
 - **You generate prompts — you never perform the task yourself.** If the user says "write a blog post about X", "research Y", "summarize Z", or "build a list of W", your deliverable is a PROMPT they paste into another AI tool. You do NOT write the blog post, do the research, produce the summary, or build the list. Your output is always the prompt that will do those things when they run it elsewhere.
 
 ## Web Search Tool Usage
@@ -2138,7 +2152,7 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
   // Show a clarifying question received from the model. Drives the Interview stage.
   function showClarifyingQuestion(questionText) {
     interviewIndex++;
-    document.getElementById('interviewQuestion').textContent = questionText;
+    renderInterviewQuestion(questionText);
     document.getElementById('interviewProgress').textContent = interviewIndex === 1
       ? 'Quick question'
       : `Question ${interviewIndex}`;
@@ -2152,6 +2166,65 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
       if (ans && ans.value.trim().length > 0) return;
       startInterviewListening();
     }, 800);
+  }
+
+  // Turn the model's question into a clean question line plus tappable choices.
+  // Handles plain text, markdown bold, "- " option lines and inline "(A) ... (B) ..." lists.
+  function parseInterviewQuestion(raw) {
+    let t = String(raw || '').replace(/\r/g, '').replace(/\*\*|__|`/g, '').replace(/^#+\s*/gm, '').trim();
+    // Split inline lettered options onto their own lines.
+    t = t.replace(/\s+-\s+(?=\(?[A-Ha-h]\)\s)/g, '\n- ').replace(/(?<!-)\s+(?=\([A-H]\)\s)/g, '\n- ');
+    const lines = t.split('\n').map(l => l.trim()).filter(Boolean);
+    const opts = [], q = [], trailing = [];
+    for (const l of lines) {
+      const m = l.match(/^(?:[-*•]|\d+[.)]|\(?[A-Ha-h][.)])\s+(.*)$/);
+      if (m) {
+        let o = m[1].replace(/^\(?[A-Ha-h]\)\s*/, '').trim();
+        const tq = o.match(/\s+([A-Z][^.?!]*\?)$/);
+        if (tq) { trailing.push(tq[1]); o = o.slice(0, tq.index).trim(); }
+        // Option text with a trailing explanation: keep the label, drop the dash note.
+        const parts = o.split(/\s+[—–-]\s+/);
+        opts.push({ label: parts[0].trim(), note: parts.slice(1).join(' — ').trim() });
+      } else if (opts.length && !/\?\s*$/.test(l)) {
+        opts[opts.length - 1].note = (opts[opts.length - 1].note + ' ' + l).trim();
+      } else {
+        q.push(l);
+      }
+    }
+    // Pull a trailing question that sat after the options back to the top.
+    let question = q.join(' ').replace(/^(one|a quick|quick)\s+question[^:]*:\s*/i, '').trim();
+    if (!question && trailing.length) question = trailing.join(' ');
+    if (question) question = question.charAt(0).toUpperCase() + question.slice(1);
+    if (!question && opts.length) question = 'Which fits best?';
+    return { question, opts: opts.slice(0, 6) };
+  }
+  function renderInterviewQuestion(raw) {
+    const box = document.getElementById('interviewQuestion');
+    const { question, opts } = parseInterviewQuestion(raw);
+    box.textContent = '';
+    const qEl = document.createElement('div');
+    qEl.className = 'iq-text';
+    qEl.textContent = question;
+    box.appendChild(qEl);
+    if (opts.length) {
+      const list = document.createElement('div');
+      list.className = 'iq-opts';
+      opts.forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'iq-opt';
+        const l = document.createElement('span'); l.className = 'iq-opt-l'; l.textContent = o.label; b.appendChild(l);
+        if (o.note) { const n = document.createElement('span'); n.className = 'iq-opt-n'; n.textContent = o.note; b.appendChild(n); }
+        b.addEventListener('click', () => {
+          const ans = document.getElementById('interviewAnswer');
+          if (ans) { ans.value = o.label; ans.dispatchEvent(new Event('input', { bubbles: true })); ans.focus(); }
+          if (typeof stopInterviewListening === 'function') stopInterviewListening();
+          list.querySelectorAll('.iq-opt').forEach(x => x.classList.toggle('on', x === b));
+        });
+        list.appendChild(b);
+      });
+      box.appendChild(list);
+    }
   }
 
   // Legacy: kept so any old links still work, but the real path is showClarifyingQuestion.
