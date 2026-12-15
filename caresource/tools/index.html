@@ -344,7 +344,7 @@ const TOUR=[
  {v:"cs",a:".instr",k:"3 · Agent checks",h:"The rules live in the instructions",p:"Copilot Studio holds the agent's instructions and the 27 federal, Ohio and Indiana rules it checks against. Compliance owns the rule list."},
  {v:"cs",a:'.tab[data-t="Tools"]',k:"3 · Agent checks",h:"No tools, on purpose",p:"The agent can only read a letter and answer. It cannot send, change or approve anything."},
  {v:"ol",a:".mr table, .mr p",k:"4 · Reviewer emailed",h:"The review team gets the findings",p:"Each finding arrives with the rule it breaks, in the team's shared inbox. The letter is still waiting."},
- {v:"ol",a:".mr a.btn.pri",k:"5 · Reviewer decides",h:"A person makes the final call",p:"The reviewer opens the review app and either mails the letter or returns it for correction.",last:1}
+ {v:"ol",a:".mr a.btn.pri",k:"4 · Reviewer emailed",h:"The email links to the review app",p:"The reviewer opens the letter in the review app to make the decision. The tour continues there.",last:1}
 ];
 let tIdx=-1;
 const spot=document.getElementById("spot"), coach=document.getElementById("coach");
@@ -377,7 +377,7 @@ function tourShow(i){
   if(view!==st.v){view=st.v;if(st.v==="cs")csTab="Overview";if(st.v==="pa")openAct=3;composing=false;render()}
   if(st.v==="cs"&&csTab!=="Overview"){csTab="Overview";render()}
   coach.innerHTML=`<span class="ar"></span><div class="k"><span>${st.k}</span><button class="x" aria-label="Close the tour" id="tX">×</button></div><h4>${st.h}</h4><p>${st.p}</p>
-   <div class="ft"><span class="dots">${TOUR.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</span>${i?'<button class="b" id="tB">Back</button>':""}${st.last?'<a class="b p" href="/caresource/demo/" target="_blank" rel="noopener" id="tN">Open the review app</a>':'<button class="b p" id="tN">Next</button>'}</div>`;
+   <div class="ft"><span class="dots">${TOUR.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</span>${i?'<button class="b" id="tB">Back</button>':""}${st.last?'<a class="b p" href="/caresource/demo/?tour=1" id="tN">Continue in the review app</a>':'<button class="b p" id="tN">Next</button>'}</div>`;
   document.getElementById("tX").onclick=tourEnd;
   const b=document.getElementById("tB"); if(b)b.onclick=()=>tourShow(i-1);
   const n=document.getElementById("tN"); if(!st.last)n.onclick=()=>tourShow(i+1); else n.addEventListener("click",()=>setTimeout(tourEnd,50));
@@ -393,6 +393,6 @@ addEventListener("keydown",e=>{if(tIdx<0)return;if(e.key==="Escape")tourEnd();el
 document.getElementById("tourBtn").onclick=()=>{cur="B03";tourShow(0)};
 {const m=location.search.match(/[?&]tour=(\d+)/);
  if(m)setTimeout(()=>tourShow(Math.min(+m[1],TOUR.length-1)),600);
- else if(!tourStore()&&!/[?&]notour/.test(location.search))setTimeout(()=>tourShow(0),600);}
+ else if(!/[?&]notour/.test(location.search))setTimeout(()=>tourShow(0),600);}
 </script>
 </body></html>
