@@ -1,4 +1,4 @@
-// Visit alerts for the /caresource pages.
+// Visit alerts for the /caresource pages (ntfy).
 // Sends one phone notification (ntfy.sh) per page view. Stores nothing.
 // Needs the Cloudflare Pages secret NTFY_TOPIC. Without it, does nothing.
 // Open any page once with ?me=1 to mark your own browser; it is skipped after that.
