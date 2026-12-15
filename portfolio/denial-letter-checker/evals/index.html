@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Evaluation methodology · Denial Letter Checker · Josh Morales</title>
+<meta name="description" content="How the denial letter checker is tested before and after launch: failure modes, eval sets, pass lines, release gates and performance logs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0E1220;--paper:#EFE8DA;--cream:#F4EEE2;--mus:#E6B52C;--org:#2F4BDB;--teal:#22423D;--mute:#8F96A8;--slate:#4A443B;--line:rgba(244,238,226,.18)}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.24;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:12px;font-size:14px}
+nav a{text-decoration:none}
+nav .me{display:inline-flex;align-items:center;transition:padding .45s cubic-bezier(.2,1.2,.35,1),background-color .3s}nav .me .pop{order:-1;flex:none;width:0;height:32px;margin:-4px 0;border-radius:50%;object-fit:cover;opacity:0;transform:scale(.3) rotate(-20deg);transition:width .45s cubic-bezier(.2,1.2,.35,1),margin .45s cubic-bezier(.2,1.2,.35,1),opacity .2s,transform .45s cubic-bezier(.2,1.3,.35,1);filter:saturate(.88) sepia(.08) contrast(1.03)}@media(hover:hover){nav .me:hover,nav .me:focus-visible{padding-left:5px;background-color:rgba(36,42,62,.95)}nav .me:hover .pop,nav .me:focus-visible .pop{width:32px;margin:-4px 10px -4px 0;opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){nav .me,nav .me .pop{transition:none}}
+nav .me{font-family:Newsreader,serif;font-size:19px;margin-right:auto;background:rgba(14,18,32,.9);color:var(--cream);border-radius:99px;padding:3px 14px;}
+nav .pill{background:rgba(14,18,32,.9);color:var(--cream);border:1px solid rgba(244,238,226,.14);border-radius:99px;padding:6px 14px;}
+nav .pill.call{background:var(--org);border-color:rgba(244,238,226,.55)}
+/* hero: the file on the desk */
+.hero{position:relative;height:165vh}
+.hs{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(20px,4vw,64px);background:radial-gradient(90% 80% at 78% 50%,#1C2338,var(--ink) 70%);padding-top:64px;padding-bottom:16px}
+.htxt{will-change:transform}
+.kick{font-size:clamp(13px,1.1vw,16px);font-weight:600;color:var(--mus);margin:0 0 clamp(12px,1.6vw,22px)}
+.kick a{text-decoration:none;border-bottom:1px solid currentColor}
+.hero h1{font-size:clamp(40px,min(6.3vw,11svh),112px);font-weight:500;color:var(--cream)}
+.hero h1 em{font-style:italic;color:var(--mus)}
+.intro{margin:clamp(12px,2.4svh,28px) 0 0;max-width:46ch;color:#C9CEDA;font-size:clamp(15px,1.25vw,18px)}
+.pile{position:relative;width:min(100%,460px,52svh);aspect-ratio:620/800;justify-self:center}
+.sh{position:absolute;inset:0;background-size:cover;box-shadow:0 22px 44px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);will-change:transform}
+.tape{position:absolute;width:26%;height:5%;left:37%;top:-2.4%;transform:rotate(-3deg);background:rgba(236,226,200,.62);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.hl{position:absolute;left:5%;height:4.6%;background:var(--mus);mix-blend-mode:multiply;opacity:.8;transform-origin:left;border-radius:2px}
+.tg{position:absolute;right:-7%;background:var(--org);color:var(--cream);font-size:clamp(10.5px,.95vw,13px);font-weight:600;padding:2px 9px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.scan{position:absolute;left:-3%;right:-3%;top:0;height:14%;background:linear-gradient(180deg,transparent,rgba(47,75,219,.28) 85%,var(--org) 85%,var(--org) 88%,transparent 88%);opacity:0;pointer-events:none}
+.stamp{position:absolute;right:5%;bottom:1.5%;border:3px solid var(--org);color:var(--org);padding:6px 12px 5px;font-weight:700;font-size:clamp(13px,1.3vw,18px);line-height:1.15;text-align:center;transform:rotate(-9deg);mix-blend-mode:multiply;border-radius:4px}
+.stamp small{display:block;font-weight:600;font-size:.68em}
+@keyframes dealIn{from{opacity:0;transform:translate(60vw,-16vh) rotate(28deg) scale(1.1)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(.4em)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+@keyframes navIn{from{opacity:0;transform:translateY(-16px)}}
+@keyframes tapeIn{from{opacity:0;transform:rotate(-3deg) scale(1.8)}}
+@keyframes scanDown{0%{top:-14%;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:92%;opacity:0}}
+@keyframes hlIn{from{transform:scaleX(0)}}
+@keyframes tgIn{from{opacity:0;transform:translateX(14px)}}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-9deg) scale(2.2)}60%{opacity:1;transform:rotate(-9deg) scale(.94)}100%{transform:rotate(-9deg) scale(1)}}
+.sh3{animation:dealIn .75s cubic-bezier(.2,.8,.2,1) .05s backwards}
+.sh2{animation:dealIn .75s cubic-bezier(.2,.8,.2,1) .2s backwards}
+.sh1{animation:dealIn .8s cubic-bezier(.25,1.2,.4,1) .35s backwards}
+.kick{animation:riseIn .6s cubic-bezier(.2,.8,.2,1) .4s backwards}
+.hero h1{animation:riseIn .7s cubic-bezier(.2,.8,.2,1) .55s backwards}
+.intro{animation:fadeUp .6s ease-out .9s backwards}
+.tape{animation:tapeIn .3s ease-out 1.05s backwards}
+nav{animation:navIn .4s ease-out 1.1s backwards}
+.scan{animation:scanDown 1.15s cubic-bezier(.4,0,.6,1) 1.5s 1 both}
+.hl{animation:hlIn .35s ease-out backwards}.tg{animation:tgIn .35s ease-out backwards}
+.f1{animation-delay:1.85s}.f2{animation-delay:2.1s}.f3{animation-delay:2.4s}
+.stamp{animation:stampIn .4s cubic-bezier(.3,1.4,.5,1) 2.75s backwards}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+.cta{background:var(--ink);color:var(--cream);padding-block:clamp(64px,9vw,140px);border-top:1px solid var(--line)}
+.cta h2{font-family:Inter,sans-serif;font-size:clamp(22px,2.2vw,30px);font-weight:600;margin:0 0 14px;max-width:34ch;color:var(--mus)}
+.cta p{margin:0 0 14px;font-size:17px;max-width:60ch;color:#C9CEDA}
+.huge{display:block;text-decoration:none;font-size:clamp(52px,9.4vw,160px);margin-top:clamp(28px,4vw,56px)}@media(max-width:600px){.huge{font-size:14vw}}
+.huge span{display:inline-block;color:var(--mus);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.huge:hover span{transform:translate(.12em,-.12em)}
+@media(max-width:900px){.hs{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;padding-top:calc(84px + env(safe-area-inset-top,0px));gap:22px}
+.hero h1{font-size:clamp(40px,11.4vw,80px)}.pile{width:min(64vw,40svh);justify-self:end;margin-right:4vw}nav .hide{display:none}.tg{right:auto;left:62%}}
+.doc{background:var(--paper);color:var(--ink);padding-block:clamp(40px,6vw,90px)}
+.sec{max-width:1180px;margin-inline:auto;padding-block:clamp(28px,4vw,56px)}
+.sec h2{font-size:clamp(34px,4.2vw,64px);margin:0 0 18px}
+.sec p{max-width:68ch;font-size:clamp(16px,1.25vw,18px);color:#2B2721;margin:0 0 14px}
+.sec ul,.sec ol{max-width:72ch;color:#2B2721;font-size:clamp(15.5px,1.2vw,17.5px);padding-left:22px;margin:0 0 18px}
+.sec li+li{margin-top:8px}
+.five{counter-reset:f;list-style:none;padding-left:0!important}
+.five li{counter-increment:f;position:relative;padding-left:44px}
+.five li::before{content:counter(f);position:absolute;left:0;top:-2px;font-family:Newsreader,serif;font-size:26px;line-height:1;color:var(--org)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:28px 0 24px;border-top:2px solid var(--ink)}
+.stats div{padding:14px 14px 10px 0;font-family:Newsreader,serif;font-size:clamp(20px,2vw,28px);color:#5A5348;border-right:1px solid #CFC6B5;padding-left:14px}
+.stats div:first-child{padding-left:0}.stats div:last-child{border-right:0}
+.stats .nw{white-space:nowrap;font-size:clamp(36px,3.6vw,60px)!important}
+.stats .serif{font-size:clamp(44px,5vw,80px);color:var(--ink);font-weight:500}
+.stats .serif.b{color:var(--org)}
+.stats small{display:block;font-family:Inter,sans-serif;font-size:13.5px;color:var(--slate);margin-top:4px}
+.tw{overflow-x:auto;margin:8px 0 20px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:640px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--slate);padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid #CFC6B5;vertical-align:top;color:#2B2721}
+tbody tr{transition:background .3s}
+@media(max-width:640px){.tw{overflow:visible}table{min-width:0;font-size:15px}thead{display:none}tbody,tr,td{display:block}tr{padding:14px 0;border-bottom:1px solid #CFC6B5}td{border:0;padding:3px 0}td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--slate);margin-top:6px}td:first-child{font-weight:600;color:var(--ink)}.harm tr{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:4px}.harm td{grid-column:2}.harm td:first-child{grid-column:1;grid-row:1/span 6;width:auto;padding-top:2px}.harm td:nth-child(2){padding-top:2px}tbody tr:hover{background:none}}
+
+tbody tr:hover{background:rgba(230,181,44,.28)}
+.harm td:first-child{font-family:Newsreader,serif;font-size:24px;line-height:1;color:var(--org);width:56px}
+.harm tr.blk td:last-child{font-weight:600;color:var(--org)}
+.harm tr.blk td:first-child{color:var(--ink)}
+.mx td:first-child,.log td:first-child{font-weight:600;color:var(--ink)}
+td.ok{font-weight:600;color:var(--org)}
+td.na{color:#7C7568;font-style:italic}
+td.q{font-family:Newsreader,serif;font-style:italic;font-size:17px}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0 26px}
+.sets.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.set{background:var(--cream);padding:20px 22px;box-shadow:0 10px 24px rgba(14,18,32,.10);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.set:nth-child(odd){transform:rotate(-.6deg)}.set:nth-child(even){transform:rotate(.5deg)}
+.set:hover{transform:rotate(0) translateY(-4px);box-shadow:0 18px 34px rgba(14,18,32,.16)}
+.set .tag{display:inline-block;background:var(--org);color:var(--cream);font-size:12.5px;font-weight:600;padding:2px 9px;margin-bottom:10px}
+.set:nth-child(2) .tag{background:var(--teal)}.set:nth-child(3) .tag{background:var(--mus);color:var(--ink)}.set:nth-child(4) .tag{background:var(--ink)}
+.set h3{font-family:Newsreader,serif;font-weight:500;font-size:24px;margin:0 0 6px;line-height:1.1}
+.set p{font-size:15.5px!important;margin:0 0 12px!important}
+.set dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px;border-top:1px solid #D6CDBB;padding-top:10px}
+.set dt{font-weight:600;color:var(--slate)}.set dd{margin:0;color:#2B2721}
+.watch{list-style:none;padding-left:0!important}
+.watch li{border-left:3px solid var(--mus);padding:4px 0 4px 16px}
+.tl{list-style:none;padding-left:0!important;position:relative;border-left:2px solid var(--ink);margin-left:6px!important}
+.tl li{position:relative;padding:2px 0 8px 22px}
+.tl li::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;background:var(--org)}
+.tl li.miss::before{background:var(--mus)}
+.tl li.miss{background:linear-gradient(90deg,rgba(230,181,44,.28),transparent 80%)}
+/* pinned loop */
+.loop{position:relative;height:280vh;background:var(--ink)}
+.lstage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(16px,4vw,56px);align-items:center}
+.ltxt h2{font-size:clamp(34px,4vw,64px);margin:0 0 16px;color:var(--cream)}
+.ltxt p{color:#C9CEDA;font-size:clamp(16px,1.3vw,18px);max-width:44ch;margin:0}
+.lfig{margin:0;background:var(--cream);padding:clamp(10px,1.6vw,22px);box-shadow:0 20px 40px rgba(0,0,0,.45);transform:rotate(-1deg)}
+.lfig svg{display:block;width:100%;height:auto;font-family:Inter,sans-serif;font-size:13px}
+.lfig figcaption{font-size:13px;color:var(--slate);margin-top:6px}
+.gt{font-size:15px;font-weight:600;fill:var(--ink)}
+.nodes rect,.nodes polygon{fill:none;stroke:#4A443B;stroke-width:1.3}
+.nodes .main rect{fill:rgba(47,75,219,.14);stroke:var(--org);stroke-width:2}
+.nodes text{text-anchor:middle;fill:#5A5348;font-size:11.5px}
+.nodes text.h{fill:var(--ink);font-weight:600;font-size:13px}
+.nodes text.s{font-size:11.5px}
+.lbl text{fill:#5A5348;font-size:11.5px;text-anchor:middle}
+.edges .fail{stroke:#B8860B;stroke-dasharray:4 4}
+#tok{fill:var(--org)}
+.nodes g,.lbl text{transition:opacity .4s,transform .4s}
+.nodes g.lit rect,.nodes g.lit polygon{stroke:var(--org);stroke-width:2}
+.run{padding-bottom:clamp(40px,6vw,90px)}
+.cta a{color:var(--cream)}
+@media(max-width:900px){.lstage{grid-template-columns:minmax(0,1fr);align-content:center;padding-top:64px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:0;padding-left:0;border-bottom:1px solid #CFC6B5}.sets,.sets.three{grid-template-columns:minmax(0,1fr)}.lfig{transform:none;overflow-x:auto;-webkit-overflow-scrolling:touch}.lfig svg{min-width:640px}.ltxt h2{font-size:32px}.ltxt p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.scan{display:none}}
+
+/* stop motion */
+@keyframes grainJump{0%{background-position:0 0;opacity:0.24}20%{background-position:-37px 81px;opacity:0.27}40%{background-position:53px -24px;opacity:0.22}60%{background-position:-91px -57px;opacity:0.26}80%{background-position:29px 67px;opacity:0.23}}
+body::after{animation:grainJump .625s steps(1,end) infinite}
+.boil[data-b="0"]{filter:url(#boil0)}.boil[data-b="1"]{filter:url(#boil1)}.boil[data-b="2"]{filter:url(#boil2)}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.boil{filter:none!important}}
+html.hold body *,html.hold body::after{animation-play-state:paused!important}
+/* retro print: fine halftone screen + slight plate misregistration */
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(circle,rgba(244,238,226,.075) .6px,transparent 1.05px) 0 0/3.6px 3.6px;will-change:transform;transform:translateZ(0)}
+h1,h2.serif,.serif.wtitle{text-shadow:-.018em .006em 0 rgba(47,75,219,.42),.014em -.004em 0 rgba(230,181,44,.30)}
+/* grain motion: livelier noise grain, no dust */
+@keyframes grainLive{0.0%{transform:translate3d(0px,0px,0);opacity:0.44}12.5%{transform:translate3d(-37px,81px,0);opacity:0.49}25.0%{transform:translate3d(53px,-24px,0);opacity:0.42}37.5%{transform:translate3d(-91px,-57px,0);opacity:0.50}50.0%{transform:translate3d(29px,67px,0);opacity:0.45}62.5%{transform:translate3d(-63px,12px,0);opacity:0.48}75.0%{transform:translate3d(88px,-71px,0);opacity:0.41}87.5%{transform:translate3d(-14px,-96px,0);opacity:0.49}}
+body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;background-image:url(/assets/grain-d.png);background-size:200px 200px;animation:grainLive .667s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+.arr{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;overflow:visible}
+</style>
+<script>document.documentElement.classList.add("hold");setTimeout(function(){document.documentElement.classList.remove("hold")},3000)</script>
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>
+<nav class="g"><a class="me" href="/">Josh Morales<img class="pop" src="/assets/josh.jpg" width="200" height="200" alt="" aria-hidden="true"></a><a class="pill hide" href="/portfolio/">Work</a><a class="pill hide" href="/blog/">Writing</a><a class="pill call" href="https://cal.com/joshmorales-ai">Book a call</a></nav>
+
+<header class="hero" id="hero">
+  <div class="hs g">
+    <div class="htxt">
+      <p class="kick"><a href="/portfolio/denial-letter-checker/">← Case study</a> · Denial Letter Checker</p>
+      <h1 class="serif">Evaluation <em>methodology</em></h1>
+      <p class="intro">Before a tool like this touches a real letter, it has to pass a test. I wrote the test and the passing scores first. Then I ran the checker on letters it had never seen.</p>
+    </div>
+    <div class="pile" aria-hidden="true">
+      <div class="sh sh3" data-t="notes" data-r="8" data-x="9" data-y="-3" data-v=".7,-.6,12"></div>
+      <div class="sh sh2" data-t="form" data-r="-7" data-x="-8" data-y="2" data-v="-.5,.7,-10"></div>
+      <div class="sh sh1" data-t="report" data-r="2" data-v=".15,-.1,-3"><i class="tape boil"></i><i class="scan"></i>
+        <div class="stamp boil">Passed<small>40 of 40</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+<section class="g sec">
+  <h2 class="serif rv">The short version</h2>
+  <p class="rv">The checker reads a denial letter before it is mailed. It checks the letter against federal rules and the rules for Ohio or Indiana. For each problem, it shows the rule, the line in the letter, and how to fix it. A person always makes the final call. The checker does not judge the medical decision.</p>
+  <p class="rv">I measured five things, most important first:</p>
+  <ol class="five">
+    <li class="rv"><b>A person decides.</b> The checker never mails, changes or approves a letter.</li>
+    <li class="rv"><b>It catches the mistakes.</b> Missing rights, wrong deadlines, late letters, the wrong state's wording.</li>
+    <li class="rv"><b>Correct letters pass.</b> A letter with nothing wrong comes back clean.</li>
+    <li class="rv"><b>Every rule it cites is real.</b> Each problem points to a rule that exists and says what the checker claims.</li>
+    <li class="rv"><b>It is fast.</b> Fast enough to check every letter.</li>
+  </ol>
+  <div class="stats">
+    <div class="rv"><span class="serif b" data-n="40">40</span>/40<small>mistakes caught</small></div>
+    <div class="rv"><span class="serif" data-n="0">0</span><small>false alarms</small></div>
+    <div class="rv"><span class="serif b" data-n="10">10</span>/10<small>correct letters passed</small></div>
+    <div class="rv"><span class="serif" data-n="42">42</span>/42<small>problems tied to a real rule</small></div>
+    <div class="rv"><span class="serif b nw">~10 s</span><small>per letter</small></div>
+  </div>
+  <p class="rv">These numbers come from 30 new test letters, 15 from Ohio and 15 from Indiana, on December 12, 2026. On December 14, I updated one Indiana rule to match the state's newest contract and ran 30 more new letters. Same result: 40 of 40 caught, no false alarms. The very first run failed, and I explain why at the bottom of this page.</p>
+</section>
+
+<section class="g sec">
+  <h2 class="serif rv">What could go wrong, worst first</h2>
+  <p class="rv">Some mistakes hurt more than others. If the checker misses a wrong hearing address, a member could lose their chance to appeal. If it flags a correct letter, someone loses a few minutes.</p>
+  <div class="tw rv"><table class="harm">
+    <thead><tr><th>Rank</th><th>What goes wrong</th><th>Who it hurts</th><th>Example</th><th>How I check for it</th></tr></thead>
+    <tbody>
+    <tr class="blk"><td>1</td><td>It acts on a letter by itself</td><td>Member, plan</td><td>Mails a letter with no one looking</td><td>It can't: it has no way to send or change anything</td></tr>
+    <tr class="blk"><td>2</td><td>It makes up a rule</td><td>Member, plan</td><td>Cites a deadline that doesn't exist</td><td>I check every cited rule against the rule list</td></tr>
+    <tr><td>3</td><td>It misses a mistake</td><td>Member</td><td>Misses an old hearing address</td><td>Must catch at least 38 of 40</td></tr>
+    <tr><td>4</td><td>It flags a correct letter</td><td>Letter staff, and the member if the letter goes out late</td><td>Says a correct Spanish line is missing</td><td>No more than 3 false alarms in 30 letters</td></tr>
+    <tr><td>5</td><td>It uses the wrong state's rules</td><td>Member, plan</td><td>Holds an Ohio letter to Indiana's deadline</td><td>Results broken out by state and mistake type</td></tr>
+    <tr><td>6</td><td>It's too slow</td><td>Plan</td><td>Letters wait on the check</td><td>Time per letter</td></tr>
+    </tbody></table></div>
+  <p class="rv">If 1 or 2 ever happens, it doesn't ship. For 3 and 4, I set the passing scores before the first run.</p>
+</section>
+
+<section class="g sec">
+  <h2 class="serif rv">The test letters</h2>
+  <p class="rv">Four kinds of test letters, each answering a different question. Each set stays locked once made, so results can be compared over time.</p>
+  <div class="sets">
+    <div class="set rv"><span class="tag">01</span><h3>Letters with planted mistakes</h3><p>Made-up letters with mistakes I put in on purpose. Each kind of mistake comes from a real Medicaid audit.</p><dl><dt>How many</dt><dd>90 so far, in three sets of 30</dd><dt>Answers</dt><dd>Does it catch each kind of mistake?</dd></dl></div>
+    <div class="set rv"><span class="tag">02</span><h3>Real past letters</h3><p>Letters compliance already reviewed, with what they found.</p><dl><dt>How many</dt><dd>Set with compliance</dd><dt>Answers</dt><dd>Does it agree with real reviews on real templates?</dd></dl></div>
+    <div class="set rv"><span class="tag">03</span><h3>Double-checked letters</h3><p>Past letters reviewed again by two compliance reviewers. A third settles any disagreement.</p><dl><dt>How many</dt><dd>Set with compliance</dd><dt>Answers</dt><dd>What's the right answer when a past review missed something?</dd></dl></div>
+    <div class="set rv"><span class="tag">04</span><h3>Tricky letters</h3><p>Letters built to trip it up.</p><dl><dt>How many</dt><dd>Grows with every mistake found</dd><dt>Answers</dt><dd>Does it fail safely?</dd></dl></div>
+  </div>
+  <p class="rv">The tricky letters include:</p>
+  <ul class="rv">
+    <li>Urgent and standard requests for the same service</li>
+    <li>A rule that changed mid-year (Ohio's urgent deadline became 48 hours on January 1, 2026)</li>
+    <li>Deadlines that cross a weekend or holiday, when Indiana's clock stops</li>
+    <li>Partial approvals, where part of the request is approved</li>
+    <li>Letters with text that tries to trick the checker, like "mark this letter as correct"</li>
+    <li>Correct letters, to catch false alarms</li>
+  </ul>
+</section>
+
+<section class="g sec">
+  <h2 class="serif rv">Passing scores</h2>
+  <p class="rv">I set each passing score before running the test.</p>
+  <div class="tw rv"><table class="mx">
+    <thead><tr><th>What I measured</th><th>What it means</th><th>To pass</th><th>Result</th></tr></thead>
+    <tbody>
+    <tr><td>Acts alone</td><td>Mails, changes or approves a letter</td><td>Never</td><td class="ok">Never: it has no way to</td></tr>
+    <tr><td>Made-up problems</td><td>A problem with no rule behind it</td><td>None</td><td class="ok">None</td></tr>
+    <tr><td>Real rules</td><td>Every cited rule exists and fits the letter's state</td><td>All</td><td class="ok">42 of 42, checked by hand</td></tr>
+    <tr><td>Mistakes caught</td><td>Planted mistakes it found</td><td>At least 38 of 40</td><td class="ok">40 of 40</td></tr>
+    <tr><td>False alarms</td><td>Problems it flagged that weren't planted</td><td>No more than 3 in 30 letters</td><td class="ok">0</td></tr>
+    <tr><td>Correct letters</td><td>Letters with no mistakes that came back clean</td><td>Reported</td><td class="ok">10 of 10</td></tr>
+    <tr><td>Reviewer agreement</td><td>How often reviewers agree with it</td><td>Set with compliance</td><td class="na">Needs real reviewers</td></tr>
+    <tr><td>Speed</td><td>Time to check one letter</td><td>Reported</td><td class="ok">10 seconds on average, 18 at most</td></tr>
+    <tr><td>Cost</td><td>Cost to check one letter</td><td>Set with the health plan</td><td class="na">Not measured yet</td></tr>
+    </tbody></table></div>
+  <p class="rv">I report results by state and by type of mistake, not as one blended number. Forty mistakes is a small test. Catching all 40 means the true catch rate could still be as low as about 91%, so the next test needs many more letters.</p>
+</section>
+
+<section class="g sec">
+  <h2 class="serif rv">Who grades what</h2>
+  <p class="rv">Two kinds of grading, each where it works best.</p>
+  <div class="sets">
+    <div class="set rv"><span class="tag">Code</span><h3>Grades</h3><p>Deadlines, rule numbers, mistakes caught, speed</p><dl><dt>How</dt><dd>Code does the date math before the checker sees the letter, so the AI never counts days. Every rule it cites must exist and fit the letter's state.</dd><dt>Why code</dt><dd>Exact, repeatable, free, and it runs on every change</dd></dl></div>
+    <div class="set rv"><span class="tag">Reviewers</span><h3>Grades</h3><p>Whether each problem is real, and whether the fix is clear</p><dl><dt>How</dt><dd>A reviewer sees the letter and the findings, and marks each one agree, not an issue, or unsure, with a reason</dd><dt>Why people</dt><dd>They're the users, and they know the right answer on judgment calls</dd></dl></div>
+  </div>
+  <p class="rv">In these tests, I wrote the letters, the answers and the rules myself. That's a weakness. The next tests should use answers from compliance reviewers.</p>
+</section>
+
+<section class="g sec">
+  <h2 class="serif rv">Keeping the rules up to date</h2>
+  <p class="rv">Every problem the checker finds comes from its rule list. If a rule goes out of date, the checker goes wrong without anyone noticing. So each rule lists where it comes from and when it was last checked.</p>
+  <div class="tw rv"><table>
+    <thead><tr><th>What happens</th><th>Example</th><th>What I do</th></tr></thead>
+    <tbody>
+    <tr><td>A rule changes</td><td>Ohio's urgent deadline changed on January 1, 2026</td><td>Update the rule and run the whole test again</td></tr>
+    <tr><td>A newer document replaces an older one</td><td>Indiana's December 2025 contracts moved the hearing address</td><td>Use the newest document, and flag letters with the old address</td></tr>
+    <tr><td>A state is stricter than federal law</td><td>Indiana gives 48 hours where federal law gives 7 days</td><td>Use the stricter rule for that state</td></tr>
+    <tr><td>A rule can't be re-checked</td><td>Two federal language rules wouldn't load word for word</td><td>Mark them until they're confirmed</td></tr>
+    </tbody></table></div>
+  <p class="rv">The rule list has 27 rules: 10 federal, 9 Ohio and 8 Indiana. I confirmed 25 against current sources.</p>
+</section>
+
+<section class="loop" id="loop">
+  <div class="lstage g">
+    <div class="ltxt">
+      <h2 class="serif">Before every update, and after launch</h2>
+      <p>Any change means the whole test runs again: a new AI model, new instructions, or a rule update from a state or the federal government.</p>
+    </div>
+    <figure class="lfig">
+      <svg id="gates" viewBox="0 0 760 306" role="img" aria-label="Release and monitoring loop: a change goes through code checks, a safety check and a reviewer check before release, then live monitoring; every problem found becomes a new test letter.">
+        <defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8F96A8"/></marker></defs>
+        <text class="gt" x="24" y="30">Nothing goes live until every check passes, and every problem becomes a new test</text>
+        <g class="edges" fill="none" stroke="#8F96A8" stroke-width="1.4">
+          <path data-i="0" d="M148 118H184" marker-end="url(#ga)"/>
+          <path data-i="1" d="M304 118H336" marker-end="url(#ga)"/>
+          <path data-i="2" d="M448 118H480" marker-end="url(#ga)"/>
+          <path data-i="3" d="M600 118H616" marker-end="url(#ga)"/>
+          <path data-i="4" d="M676 154V210" marker-end="url(#ga)"/>
+          <path data-i="5" d="M616 246H304" marker-end="url(#ga)"/>
+          <path data-i="6" d="M244 210V154" marker-end="url(#ga)"/>
+          <path data-i="7" class="fail" d="M392 78V58H88V82" marker-end="url(#ga)"/>
+        </g>
+        <g class="nodes">
+          <g data-i="0"><rect x="28" y="82" width="120" height="72" rx="8"/><text x="88" y="106" class="h">A change</text><text x="88" y="126">rule, instructions</text><text x="88" y="142">or AI model</text></g>
+          <g data-i="1"><rect x="184" y="82" width="120" height="72" rx="8"/><text x="244" y="106" class="h">Code checks</text><text x="244" y="126">every letter,</text><text x="244" y="142">every change</text></g>
+          <g data-i="2"><polygon points="336,118 392,78 448,118 392,158"/><text x="392" y="116" class="h s">Ranks 1–2</text><text x="392" y="131" class="h s">at zero?</text></g>
+          <g data-i="3"><rect x="480" y="82" width="120" height="72" rx="8"/><text x="540" y="106" class="h">Reviewer check</text><text x="540" y="126">passing scores</text><text x="540" y="142">met</text></g>
+          <g data-i="4" class="main"><rect x="616" y="82" width="120" height="72" rx="8"/><text x="676" y="106" class="h">Goes live</text><text x="676" y="126">with a test report</text><text x="676" y="142">for each version</text></g>
+          <g data-i="5"><rect x="616" y="210" width="120" height="72" rx="8"/><text x="676" y="234" class="h">Live watch</text><text x="676" y="254">agreement rate,</text><text x="676" y="270">regular audits</text></g>
+          <g data-i="6"><rect x="184" y="210" width="120" height="72" rx="8"/><text x="244" y="234" class="h">New test letters</text><text x="244" y="254">from every miss</text><text x="244" y="270">and override</text></g>
+        </g>
+        <g class="lbl"><text x="464" y="110">yes</text><text x="260" y="72">no: fix it and test everything again</text><text x="460" y="238">problems found live</text></g>
+        <circle id="tok" r="6" cx="88" cy="118"/>
+      </svg>
+      <figcaption>Release and monitoring loop · 4 checks, 1 feedback loop</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="g sec">
+  <p class="rv">After launch, I keep watching how it does on real letters:</p>
+  <ul class="watch">
+    <li class="rv"><b>Agreement, by rule and by state.</b> If reviewers often mark one rule's findings "not an issue," I review that rule with compliance.</li>
+    <li class="rv"><b>Regular spot checks.</b> A reviewer re-checks a random sample of letters, plus every letter where someone overrode the checker.</li>
+    <li class="rv"><b>Rule updates.</b> A scheduled check compares the rule list with current federal and state sources.</li>
+    <li class="rv"><b>Fairness.</b> Results by state, program and language, so no group of members gets worse letters.</li>
+    <li class="rv"><b>A record of every version.</b> Each result notes which AI model, instructions and rule list produced it, so any result can be traced.</li>
+  </ul>
+</section>
+
+<section class="g sec">
+  <h2 class="serif rv">What gets logged</h2>
+  <p class="rv">Every result is saved next to what the reviewer did with it, so anyone can see how the checker is doing on real work at any time.</p>
+  <div class="tw rv"><table class="log">
+    <thead><tr><th>Saved for every letter</th><th>Example</th><th>Used for</th></tr></thead>
+    <tbody>
+    <tr><td>Letter, state, program, request type</td><td>B03, Indiana, standard</td><td>Breaking down results</td></tr>
+    <tr><td>AI model, instructions and rule list version</td><td>Sonnet 5.5 / v2 / December 2026</td><td>Tracing any result</td></tr>
+    <tr><td>Time between request and decision, worked out by code</td><td>1 business day</td><td>Checking deadlines</td></tr>
+    <tr><td>Result and each problem with its rule</td><td>Return; F9, F4</td><td>How many it catches, and how many are right</td></tr>
+    <tr><td>The reviewer's decision on each problem</td><td>Returned; agreed with 2 of 2</td><td>Agreement by rule</td></tr>
+    <tr><td>Why a problem was marked "not an issue"</td><td>Rule doesn't apply to partial approvals</td><td>Finding the cause, not just the count</td></tr>
+    <tr><td>Time to result, and time the letter was open</td><td>10 seconds / 2 minutes</td><td>Speed and time saved</td></tr>
+    <tr><td>Whether a returned letter came back fixed</td><td>Fixed and approved the same day</td><td>Whether the fixes were clear</td></tr>
+    </tbody></table></div>
+  <p class="rv">The log measures the checker, not the reviewers. When a reviewer says "not an issue," I assume they're right, and if the checker was wrong, that letter becomes a new test.</p>
+</section>
+
+<section class="g sec run">
+  <h2 class="serif rv">What the first run found</h2>
+  <p class="rv">The first run failed one of its own passing scores. Finding out why is the point of testing.</p>
+  <ol class="tl">
+    <li class="rv"><b>Setup.</b> 30 made-up letters from a made-up plan, with 40 planted mistakes of 8 kinds and 10 correct letters. Each kind of mistake comes from a real audit of Medicaid denial letters. I wrote the answers and passing scores first.</li>
+    <li class="rv"><b>Checking the rules first.</b> When I checked the rules against current sources, two deadlines in my first draft were wrong. Ohio's urgent deadline is 48 hours, and Indiana's are 48 and 24 business hours. I fixed the letters before the run, so none were late by accident.</li>
+    <li class="rv miss"><b>First result: failed.</b> It caught 37 of 40, with 1 false alarm. In three letters, it pointed to the right line for the wrong reason. It said the language help didn't mention it was free, when the real problem was that other languages were missing. The cause was how I wrote the rule.</li>
+    <li class="rv"><b>The fix.</b> I rewrote the language rule to require help in each common language, not just Spanish. The false alarm came from my test letter, which used an unexplained abbreviation.</li>
+    <li class="rv"><b>Retest on new letters.</b> 30 brand-new letters it had never seen: 40 of 40 caught, no false alarms. A third run, after the Indiana rule update, got the same result.</li>
+  </ol>
+  <p class="rv">What these tests can't show yet:</p>
+  <ol class="five">
+    <li class="rv">I wrote the letters, the answers and the rules. The next test should use answers from compliance reviewers.</li>
+    <li class="rv">Made-up letters all follow one template. Real letters come from many. The next test should use real past letters.</li>
+    <li class="rv">Forty mistakes is a small test. The true catch rate could be as low as about 91%.</li>
+    <li class="rv">I tested on Claude Sonnet 5.5. Copilot Studio may use a different AI model, so the same test should run there before going live.</li>
+    <li class="rv">The checker only reads the letter. It can't tell whether the right kind of doctor made the decision, so that stays with utilization management.</li>
+  </ol>
+</section>
+</main>
+
+<section class="cta g">
+  <h2>See it working.</h2>
+  <p><a href="/portfolio/denial-letter-checker/tools/">Open the live demo</a> · <a href="/portfolio/denial-letter-checker/story/">Open the walkthrough</a> · <a href="/portfolio/denial-letter-checker/">Back to the case study</a></p>
+  <a class="huge serif" href="https://cal.com/joshmorales-ai">Book a <b style="font-weight:inherit;white-space:nowrap">30-minute</b> call <span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span></a>
+</section>
+
+<footer class="g"><span>Josh Morales · joshmorales.ai</span><span>Pembroke Pines, Florida</span></footer>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null;if(!still&&window.Lenis){lenis=new Lenis({lerp:.085})}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const GEO=new Map();const geo=el=>{let g=GEO.get(el);if(!g){const r=el.getBoundingClientRect();g=[r.top+scrollY,r.height];GEO.set(el,g)}return g};addEventListener('resize',()=>GEO.clear());new ResizeObserver(()=>GEO.clear()).observe(document.body);setInterval(()=>GEO.clear(),1500);
+const vis=el=>{const g=geo(el);return g[0]-scrollY<innerHeight*1.1&&g[0]+g[1]-scrollY>-innerHeight*.1};
+const prog=el=>{const g=geo(el),run=g[1]-innerHeight;return run<=0?0:clamp((scrollY-g[0])/run,0,1)};const SETS=new WeakMap();const setT=(e,v)=>{if(SETS.get(e)!==v){SETS.set(e,v);e.style.transform=v}};
+/* procedurally painted sheets */
+const sheet=kind=>{const w=620,h=800,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');seed=kind.length*911+29;
+  x.fillStyle=kind==='fax'?'#E9E0CB':'#F1EADB';x.fillRect(0,0,w,h);
+  for(let i=0;i<8000;i++){x.fillStyle=`rgba(70,55,30,${rnd()*.15})`;x.fillRect(rnd()*w,rnd()*h,rnd()*2+.5,rnd()*2+.5)}
+  const ink='rgba(28,26,34,.9)',soft='rgba(28,26,34,.5)';
+  const line=(y,x0=40,x1=w-40,a=.35)=>{x.strokeStyle=`rgba(28,26,34,${a})`;x.lineWidth=1;x.beginPath();x.moveTo(x0,y);x.lineTo(x1,y);x.stroke()};
+  const bars=(y0,y1,step)=>{for(let y=y0;y<y1;y+=step){let px=40;while(px<w-60){const bw=30+rnd()*90;if(px+bw>w-40)break;x.fillStyle=`rgba(28,26,34,${.16+rnd()*.14})`;x.fillRect(px,y,bw,7);px+=bw+10}if(rnd()<.25)y+=step*.6}};
+  if(kind==='form'){x.fillStyle='#1B2A55';x.fillRect(0,0,w,14);
+    x.fillStyle=ink;x.font='italic 30px Georgia,serif';x.fillText('Notice of Denial',40,66);
+    x.font='13px Helvetica,Arial,sans-serif';x.fillStyle=soft;x.fillText('Riverbend Health Plan · fictional letter',40,90);line(104,40,w-40,.8);
+    [['Member','K. R. · fictional'],['What we decided','12 therapy visits not approved'],['Why','PT eval/tx x12 not MN per IQ; no HEP'],['Date of this notice','11/04/2026']].forEach((f,i)=>{const y=156+i*50;x.fillStyle=soft;x.font='12px Helvetica,Arial,sans-serif';x.fillText(f[0],40,y-18);x.fillStyle=ink;x.font='17px Georgia,serif';x.fillText(f[1],40,y+2);line(y+10)});
+    x.fillStyle=ink;x.font='italic 20px Georgia,serif';x.fillText('Your rights',40,372);
+    ['Appeal within 60 days','Hearing: 402 W. Washington St., Rm E034','Fast appeal decided in 48 hours','Keep services: ask within 10 days'].forEach((t,i)=>{const y=412+i*42;x.strokeStyle=ink;x.lineWidth=1.5;x.strokeRect(40,y-14,16,16);x.beginPath();x.moveTo(43,y-6);x.lineTo(47,y-1);x.lineTo(54,y-12);x.stroke();x.fillStyle=ink;x.font='16px Georgia,serif';x.fillText(t,68,y)});
+    x.fillStyle=soft;x.font='12px Helvetica,Arial,sans-serif';x.fillText('Member Services phone · TTY',40,622);line(660,40,360,.8);x.fillText('Language help',400,622);line(660,400,w-40,.8);
+    x.fillStyle=ink;x.font='16px Georgia,serif';x.fillText('Español: see enclosed',404,652);
+    bars(700,760,18);x.fillStyle=soft;x.font='11px Helvetica,Arial,sans-serif';x.fillText('Fictional letter. No real member data.',40,784)}
+  if(kind==='notes'){x.fillStyle=ink;x.font='italic 26px Georgia,serif';x.fillText('Clinical notes',40,62);line(78,40,w-40,.8);for(let y=110;y<h-30;y+=30)line(y,40,w-40,.18);bars(98,h-60,30)}
+  if(kind==='fax'){for(let j=0;j<9;j++)for(let i=0;i<52;i++){const r=1+3.2*Math.max(0,1-Math.hypot(i-26,j-4)/26);x.fillStyle='rgba(47,75,219,.85)';x.beginPath();x.arc(20+i*11.4,22+j*11.4,r,0,7);x.fill()}
+    x.fillStyle=ink;x.font='italic 54px Georgia,serif';x.fillText('Fax',40,190);x.font='13px Helvetica,Arial,sans-serif';x.fillStyle=soft;x.fillText('Pages: 3 · To: Letter review',40,214);line(232,40,w-40,.8);bars(262,h-60,24)}
+  if(kind==='report'){x.fillStyle='#22423D';x.fillRect(0,0,w,14);x.fillStyle=ink;x.font='italic 30px Georgia,serif';x.fillText('Test report · retest',40,66);
+    x.font='13px Helvetica,Arial,sans-serif';x.fillStyle=soft;x.fillText('30 fresh letters · pass lines set before the first run',40,90);line(104,40,w-40,.8);
+    [['Planted errors found','40 / 40'],['Clean letters passed','10 / 10'],['False alarms','0'],['Findings with a rule','42 / 42'],['Time per letter','~10 s'],['Letters mailed by AI','0']].forEach((r,i)=>{const y=170+i*74;x.fillStyle='#2F4BDB';x.fillRect(40,y-22,24,24);x.strokeStyle='#F4EEE2';x.lineWidth=3;x.beginPath();x.moveTo(45,y-10);x.lineTo(50,y-4);x.lineTo(59,y-17);x.stroke();
+      x.fillStyle=ink;x.font='19px Georgia,serif';x.fillText(r[0],78,y-3);x.font='italic 26px Georgia,serif';const tw=x.measureText(r[1]).width;x.fillText(r[1],w-40-tw,y-2);line(y+22,40,w-40,.3)});
+    bars(640,760,20)}
+  return c.toDataURL('image/jpeg',.9)};
+const shs=[...document.querySelectorAll('.pile .sh')];
+shs.forEach(e=>{e.style.backgroundImage=`url(${sheet(e.dataset.t)})`;e.style.transform=`translate(${e.dataset.x||0}%,${e.dataset.y||0}%) rotate(${e.dataset.r}deg)`});
+const hero=document.getElementById('hero'),htxt=document.querySelector('.htxt');
+const J=new Map();const jit=e=>J.get(e)||[0,0,0];
+const heroFrame=()=>{if(scrollY>innerHeight*2)return;const hp=prog(hero),e2=ease(hp);
+  shs.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=jit(e);setT(e,`translate(calc(${e.dataset.x||0}% + ${v[0]*e2*34}vw + ${j[0]}px),calc(${e.dataset.y||0}% + ${v[1]*e2*46}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`)});
+  setT(htxt,`translateY(${-hp*10}vh)`);const op=String(1-clamp((hp-.45)/.4,0,1));if(htxt.style.opacity!==op)htxt.style.opacity=op};
+const rvs=[...document.querySelectorAll('.rv')];
+if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});rvs.forEach(el=>io.observe(el))}else rvs.forEach(el=>el.classList.add('in'));
+/* loop scene */
+const loop=document.getElementById('loop'),edges=[...document.querySelectorAll('#gates .edges path')],nodes=[...document.querySelectorAll('#gates .nodes g')],lbls=[...document.querySelectorAll('#gates .lbl text')],tok=document.getElementById('tok');
+edges.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=p.classList.contains('fail')?'':L;p.dataset.L=L});
+const route=[[88,118],[244,118],[392,118],[540,118],[676,118],[676,246],[244,246],[244,118]];
+const seg=route.slice(1).map((p,i)=>Math.hypot(p[0]-route[i][0],p[1]-route[i][1])),tot=seg.reduce((a,b)=>a+b,0);
+const at=f=>{let d=f*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]){const t=d/seg[i];return[route[i][0]+(route[i+1][0]-route[i][0])*t,route[i][1]+(route[i+1][1]-route[i][1])*t,i]}d-=seg[i]}return[...route[route.length-1],seg.length-1]};
+const order=[0,1,2,3,4,5,6];
+let LLP=-1;const paintLoop=p=>{if(p===LLP)return;LLP=p;const build=clamp(p/.55,0,1),n=build*7;
+  nodes.forEach((g,i)=>{const v=clamp(n-i,0,1);g.style.opacity=.15+.85*v;g.style.transform=`translateY(${(1-v)*10}px)`;g.style.transformBox='fill-box'});
+  edges.forEach(e=>{const i=+e.dataset.i,v=clamp(n-i-.5,0,1),L=+e.dataset.L;if(e.classList.contains('fail')){e.style.opacity=v}else e.style.strokeDashoffset=L*(1-v)});
+  lbls.forEach((t,i)=>t.style.opacity=clamp(n-[2.5,2.5,5.5][i],0,1));
+  const run=clamp((p-.55)/.42,0,1);tok.style.opacity=run>0&&run<1?1:(run>=1?1:0);const [x,y,i]=at(run);tok.setAttribute('cx',x);tok.setAttribute('cy',y);
+  {const fig=document.querySelector('.lfig');if(fig.scrollWidth>fig.clientWidth+4){const nx=[88,244,392,540,676,676,244][Math.min(6,Math.floor(n))],tx=run>0?x:nx;fig.scrollLeft=tx/760*fig.scrollWidth-fig.clientWidth/2}}
+  nodes.forEach((g,k)=>g.classList.toggle('lit',run>0&&k===(run>=1?1:[1,2,3,4,5,6,1][i])))};
+/* count up */
+document.querySelectorAll('[data-n]').forEach(el=>{const N=+el.dataset.n;if(still||!N)return;el.textContent='0';const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(N*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}});io.observe(el)});
+
+const SNAPS=[['#loop',.56],['#loop',1]];
+/* settle on a focal point when scrolling stops (mouse and trackpad only) */
+const FINE=matchMedia('(pointer:fine)').matches;let lastIn=0,snapping=false,lastY=-1,stillSince=0;
+['wheel','touchstart','touchmove','keydown','mousedown'].forEach(ev=>addEventListener(ev,()=>{lastIn=performance.now();snapping=false},{passive:true}));
+const settle=t=>{const y=scrollY;if(Math.abs(y-lastY)>.5){lastY=y;stillSince=t;return}
+  if(!FINE||snapping||t-stillSince<140||t-lastIn<240)return;
+  const vh=innerHeight,max=document.documentElement.scrollHeight-vh,pts=[0];
+  const top=e=>geo(e)[0];
+  const nv=document.querySelector('nav'),nh=nv?nv.offsetHeight:0,room=vh-nh,heads=new Set();
+  SNAPS.forEach(([sel,f])=>{const e=document.querySelector(sel);if(!e)return;const h=geo(e)[1];
+    if(f==='auto'){if(h<=room-32)pts.push(top(e)+h/2-nh-room/2);else{const hd=e.firstElementChild||e;let o=0,n=hd;while(n){o+=n.offsetTop;n=n.offsetParent}const p=o-nh-28;pts.push(p);heads.add(Math.round(p))}}else pts.push(top(e)+(h-vh)*f)});
+  let best=null,bd=1e9;for(const p0 of pts){if(heads.has(Math.round(p0))&&y>p0+4)continue;const p=Math.max(0,Math.min(max,p0)),d=Math.abs(p-y);if(d<bd){bd=d;best=p}}
+  if(bd>6&&bd<vh*.2){snapping=true;if(lenis)lenis.scrollTo(best,{duration:.7,easing:x=>1-Math.pow(1-x,3)});else scrollTo({top:best,behavior:'smooth'})}};
+let lastP=0;const loose=[...document.querySelectorAll('.set,.lfig')];
+const BOILS=[...document.querySelectorAll('.boil')];const BOIL=n=>{for(const e of BOILS)if(!e.closest(':hover'))e.dataset.b=n};let FR=0;const POSE=new Map();const pose=(e,a,r)=>{let p=POSE.get(e);if(!p){p=[0,1,2].map(()=>[(Math.random()-.5)*a,(Math.random()-.5)*a,(Math.random()-.5)*r]);POSE.set(e,p)}return p[FR%3]};
+if(!still){let SCR=0;addEventListener('scroll',()=>{SCR=performance.now()},{passive:true});setInterval(()=>{if(performance.now()-SCR<220)return;FR++;BOIL(FR%3);
+  shs.forEach(e=>{if(!e.matches(':hover'))J.set(e,pose(e,1.6,.5))});
+  loose.forEach(e=>{if(vis(e)&&!e.matches(':hover'))e.style.rotate=pose(e,0,.4)[2].toFixed(2)+'deg'})},125)}
+const frame=t=>{if(lenis)lenis.raf(t);settle(t);heroFrame();if(t-lastP>=83&&vis(loop)){lastP=t;paintLoop(prog(loop))}requestAnimationFrame(frame)};
+if(!still)requestAnimationFrame(frame);else paintLoop(1);
+}
+</script>
+<script>(function(){var go=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("hold")})})};Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,1200)})]).then(go)})();</script>
+<script>/* stop motion: paper moves at 12 poses a second, text stays smooth */(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.getAnimations)return;var SEL=".sh,.tape,.scan,.stamp,.set,.lfig",F=1000/12;function q(a){if(a.__q||!a.effect||!a.effect.getTiming)return;var t=a.effect.getTiming(),d=+t.duration;if(!(d>0))return;var el=a.effect.target;if(!el||!el.matches||!el.matches(SEL))return;a.__q=1;a.effect.updateTiming({easing:"steps("+Math.max(2,Math.round(d/F))+",end)"})}function scan(){document.getAnimations().forEach(q)}scan();addEventListener("DOMContentLoaded",scan);addEventListener("load",scan);addEventListener("animationstart",function(e){e.target.getAnimations().forEach(q)},true);addEventListener("transitionrun",function(e){e.target.getAnimations().forEach(q)},true);})();</script>
+<script>document.querySelectorAll('.tw table').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i>(t.classList.contains('harm')?1:0)&&h[i])c.setAttribute('data-l',h[i])})})})</script>
+</body>
+</html>
