@@ -148,6 +148,21 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 @media (max-width:1180px){.rec{grid-template-columns:190px minmax(0,1fr)}.ai{grid-column:1/-1;border-left:0;border-top:1px solid var(--ln)}}
 @media (max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.rec,.rec.noai{grid-template-columns:1fr}.lm{display:flex;overflow-x:auto}.lm button{flex:0 0 auto;width:auto;border-right:1px solid #e2e6eb}.fg,.form{grid-template-columns:1fr}.hist li{grid-template-columns:1fr}}
+/* guided tour */
+#spot{position:fixed;z-index:60;border-radius:8px;pointer-events:none;box-shadow:0 0 0 3px #2F4BDB,0 0 0 9999px rgba(14,18,32,.42);transition:top .25s,left .25s,width .25s,height .25s;display:none}
+#coach{position:fixed;z-index:61;width:340px;max-width:calc(100vw - 24px);background:#fff;border-radius:12px;box-shadow:0 18px 48px rgba(14,18,32,.32);padding:16px 18px 14px;display:none;font:14px/1.45 "Segoe UI",Inter,system-ui,sans-serif;color:#242424}
+#coach .tc-k{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2F4BDB;margin-bottom:6px}
+#coach .tc-x{border:0;background:none;font-size:18px;line-height:1;color:#707070;cursor:pointer;padding:2px 4px}
+#coach h4{font-size:16px;font-weight:600;margin:0 0 6px}
+#coach p{margin:0;color:#3A3A3A}
+#coach .tc-f{display:flex;align-items:center;gap:8px;margin-top:14px}
+#coach .tc-d{display:flex;gap:4px;margin-right:auto}#coach .tc-d i{width:6px;height:6px;border-radius:50%;background:#D6D6D6}#coach .tc-d i.on{background:#2F4BDB}
+#coach .tc-b{font:inherit;font-weight:600;font-size:13px;border-radius:6px;padding:6px 12px;cursor:pointer;border:1px solid #D1D1D1;background:#fff;color:#242424;text-decoration:none}
+#coach .tc-b.tc-p{background:#2F4BDB;border-color:#2F4BDB;color:#fff}
+#coach .tc-ar{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+.tourbtn{position:fixed;right:16px;bottom:16px;z-index:50;font:600 13px/1 "Segoe UI",Inter,system-ui,sans-serif;border:1px solid #D1D1D1;background:#fff;border-radius:99px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+@media(max-width:700px){#coach{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto}#coach .tc-ar{display:none}.tourbtn{display:none}}
+#coach h4,#coach p{display:block;position:static}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -375,7 +390,69 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.cite');
   pinned=pinned===b?null:b;showPop(b)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){pinned=null;hidePop()}});
 render();
+window.__app={S,C,render:()=>render()};
 }
+</script>
+
+
+<div id="spot" aria-hidden="true"></div><div id="coach" role="dialog" aria-live="polite"></div>
+<button class="tourbtn" id="tourBtn" type="button">Show the guided tour</button>
+<script>
+(function(){
+const A=window.__app; if(!A)return; const S=A.S, C=A.C, render=()=>{A.render();if(ti>=0)requestAnimationFrame(place)};
+const pickCase=()=>{const want=C.find(c=>c.id==="HO-04"&&c.arrived&&c.checked);return want||C.find(c=>c.arrived&&c.checked&&c.out.outcome==="RETURN")||C.find(c=>c.arrived)};
+const TIPS=[
+ {k:"1 · Request arrives",prep:()=>{if(S.view!=="inbox"){S.view="inbox";render()}},a:()=>[document.querySelector('.tile[data-f="ret"]')],h:"The pre-check runs as requests arrive",p:"Each new request is checked against Utah's provider manual before a nurse opens it. This tile counts the files found incomplete, with a return note already drafted."},
+ {k:"2 · Assistant checks",prep:()=>{const c=pickCase();if(!c)return;S.cur=c.id;S.view="rec";S.sec="basic";S.aiTab="rev";render()},a:()=>[document.querySelector('aside.ai')],h:"Every gap comes with its rule and the exact line",p:"The AI Review panel lists what's missing, the rule in Utah's manual that requires it, and where in the file it looked. The Ask tab answers questions about the case, with citations."},
+ {k:"3 · Nurse decides",prep:()=>{const c=pickCase();if(!c)return;S.cur=c.id;S.view="rec";S.sec="dec";render()},a:()=>[document.querySelector('section.main .box')],h:"The nurse makes the call",p:"The assistant pre-fills a suggested decision and a return note to the provider. The nurse can change both, and nothing is recorded until they choose Save decision.",last:1}
+];
+let ti=-1;
+const spot=document.getElementById("spot"), coach=document.getElementById("coach");
+function end(){ti=-1;spot.style.display="none";coach.style.display="none"}
+function rectOf(els){els=els.filter(Boolean);if(!els.length)return null;const rs=els.map(e=>e.getBoundingClientRect());
+  const t=Math.min(...rs.map(r=>r.top)),l=Math.min(...rs.map(r=>r.left)),b=Math.max(...rs.map(r=>r.bottom)),r=Math.max(...rs.map(r=>r.right));return {top:t,left:l,bottom:b,right:r,width:r-l,height:b-t}}
+function place(){
+  if(ti<0)return; const r=rectOf(TIPS[ti].a()); if(!r){spot.style.display="none";return}
+  const pad=6; spot.style.display="block";
+  spot.style.top=(r.top-pad)+"px";spot.style.left=(r.left-pad)+"px";spot.style.width=(r.width+pad*2)+"px";spot.style.height=(r.height+pad*2)+"px";
+  coach.style.display="block"; if(innerWidth<=700)return;
+  const cw=coach.offsetWidth,ch=coach.offsetHeight,g=14,ar=coach.querySelector(".tc-ar");let top,left,side;
+  if(r.left-g-cw>8){left=r.left-g-cw-pad;top=Math.min(Math.max(8,r.top),innerHeight-ch-8);side="r"}
+  else if(r.right+g+cw<innerWidth-8){left=r.right+g+pad;top=Math.min(Math.max(8,r.top),innerHeight-ch-8);side="l"}
+  else if(r.bottom+g+ch<innerHeight-8){top=r.bottom+g+pad;left=Math.min(Math.max(8,r.left),innerWidth-cw-8);side="t"}
+  else {top=Math.max(8,r.top-g-ch-pad);left=Math.min(Math.max(8,r.left),innerWidth-cw-8);side="b"}
+  coach.style.top=top+"px";coach.style.left=left+"px";if(!ar)return;ar.style.cssText="";
+  if(side==="r"){ar.style.right="-7px";ar.style.top="20px"}else if(side==="l"){ar.style.left="-7px";ar.style.top="20px"}
+  else if(side==="t"){ar.style.top="-7px";ar.style.left=Math.min(Math.max(14,r.left+24-left),cw-28)+"px"}
+  else {ar.style.bottom="-7px";ar.style.left=Math.min(Math.max(14,r.left+24-left),cw-28)+"px"}
+}
+function done(){
+  ti=-1; spot.style.display="none";
+  coach.innerHTML=`<div class="tc-k"><span>Tour complete</span><button class="tc-x" aria-label="Close" id="dX">×</button></div><h4>That's the whole workflow</h4><p>Next on the Acentra page: how much nurse time this could give back each day, and how the assistant scored in testing.</p>
+   <div class="tc-f" style="flex-wrap:wrap"><a class="tc-b" href="#" id="dStay">Stay in the demo</a><a class="tc-b tc-p" href="/acentra/#timeback">Next: Time back each day →</a></div>`;
+  coach.style.display="block";
+  if(innerWidth>700){coach.style.left=Math.max(12,(innerWidth-coach.offsetWidth)/2)+"px";coach.style.top=Math.max(12,(innerHeight-coach.offsetHeight)/2)+"px"}
+  document.getElementById("dX").onclick=end;
+  document.getElementById("dStay").onclick=e=>{e.preventDefault();end()};
+}
+function show(i){
+  ti=i; const t=TIPS[i]; t.prep();
+  coach.innerHTML=`<span class="tc-ar"></span><div class="tc-k"><span>${t.k}</span><button class="tc-x" aria-label="Close the tour" id="dX">×</button></div><h4>${t.h}</h4><p>${t.p}</p>
+   <div class="tc-f"><span class="tc-d">${TIPS.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</span>${i?'<button class="tc-b" id="dB">Back</button>':""}${t.last?'<button class="tc-b tc-p" id="dN">Finish</button>':'<button class="tc-b tc-p" id="dN">Next</button>'}</div>`;
+  document.getElementById("dX").onclick=end;
+  const b=document.getElementById("dB"); if(b)b.onclick=()=>show(i-1);
+  document.getElementById("dN").onclick=()=>t.last?done():show(i+1);
+  const els=t.a().filter(Boolean); if(els[0]){if(innerWidth<=700)els[0].scrollIntoView({block:"start"});else if(els[0].getBoundingClientRect().height<innerHeight*.8)els[0].scrollIntoView({block:"nearest"})}
+  requestAnimationFrame(()=>requestAnimationFrame(place));
+}
+new MutationObserver(()=>{if(ti>=0)requestAnimationFrame(place)}).observe(document.getElementById('page'),{childList:true});
+addEventListener("resize",place); document.addEventListener("scroll",place,true);
+addEventListener("keydown",e=>{if(ti<0)return;if(e.key==="Escape")end();else if(e.key==="ArrowRight"&&!TIPS[ti].last)show(ti+1);else if(e.key==="ArrowLeft"&&ti>0)show(ti-1)});
+document.getElementById("tourBtn").onclick=()=>show(0);
+const m=location.search.match(/[?&]tour=(\d+)/);
+if(m)setTimeout(()=>show(Math.max(0,Math.min(TIPS.length-1,(+m[1])-1))),700);
+else if(!/[?&]notour/.test(location.search))setTimeout(()=>show(0),900);
+})();
 </script>
 </body>
 </html>
