@@ -129,6 +129,21 @@ mark.act{background:#F9C9CE;outline:2px solid var(--red);outline-offset:1px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--fg1);color:#fff;padding:8px 16px;border-radius:4px;box-shadow:var(--shadow8);font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:80%}
 .toast.show{opacity:1}
 @media(max-width:1100px){.cols{grid-template-columns:1fr}.nav{display:none}}
+
+/* guided tour (continues from the tools page) */
+#spot{position:fixed;z-index:60;border-radius:8px;pointer-events:none;box-shadow:0 0 0 3px #2F4BDB,0 0 0 9999px rgba(14,18,32,.42);transition:top .25s,left .25s,width .25s,height .25s;display:none}
+#coach{position:fixed;z-index:61;width:340px;max-width:calc(100vw - 24px);background:#fff;border-radius:12px;box-shadow:0 18px 48px rgba(14,18,32,.32);padding:16px 18px 14px;display:none;font:14px/1.45 "Segoe UI",Inter,system-ui,sans-serif;color:#242424}
+#coach .k{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2F4BDB;margin-bottom:6px}
+#coach .x{border:0;background:none;font-size:18px;line-height:1;color:#707070;cursor:pointer;padding:2px 4px}
+#coach h4{font-size:16px;font-weight:600;margin:0 0 6px}
+#coach p{margin:0;color:#3A3A3A}
+#coach .ftr{display:flex;align-items:center;gap:8px;margin-top:14px}
+#coach .dots{display:flex;gap:4px;margin-right:auto}#coach .dots i{width:6px;height:6px;border-radius:50%;background:#D6D6D6}#coach .dots i.on{background:#2F4BDB}
+#coach .b{font:inherit;font-weight:600;font-size:13px;border-radius:6px;padding:6px 12px;cursor:pointer;border:1px solid #D1D1D1;background:#fff;color:#242424;text-decoration:none}
+#coach .b.p{background:#2F4BDB;border-color:#2F4BDB;color:#fff}
+#coach .ar{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+.tourbtn{position:fixed;right:16px;bottom:16px;z-index:50;font:600 13px/1 "Segoe UI",Inter,system-ui,sans-serif;border:1px solid #D1D1D1;background:#fff;border-radius:99px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+@media(max-width:700px){#coach{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto}#coach .ar{display:none}.tourbtn{display:none}}
 </style>
 </head>
 <body>
@@ -294,6 +309,53 @@ function renderMonitor(){
 let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),3400);}
 function render(){renderNav();view==="monitor"?renderMonitor():cur?renderForm():renderView();}
 render();
+</script>
+
+<div id="spot" aria-hidden="true"></div><div id="coach" role="dialog" aria-live="polite"></div>
+<button class="tourbtn" id="tourBtn" type="button">Show the guided tour</button>
+<script>
+(function(){
+const TIPS=[
+ {k:"5 · Reviewer decides",a:()=>[document.querySelector('.card[data-n="1"]')],h:"Each finding points to its rule",p:"The finding shows the line in the letter, the federal or state rule it breaks, a link to the source and a suggested fix. Agree or Not an issue feeds the accuracy numbers on the Monitoring page."},
+ {k:"5 · Reviewer decides",a:()=>[document.getElementById("capp"),document.getElementById("cret")],h:"A person makes the final call",p:"Approve to mail releases the letter. Return for correction sends it back with the findings and fixes. The agent never sends or changes a letter.",last:1}
+];
+let ti=-1;
+const spot=document.getElementById("spot"), coach=document.getElementById("coach");
+function end(){ti=-1;spot.style.display="none";coach.style.display="none"}
+function rectOf(els){els=els.filter(Boolean);if(!els.length)return null;const rs=els.map(e=>e.getBoundingClientRect());
+  const t=Math.min(...rs.map(r=>r.top)),l=Math.min(...rs.map(r=>r.left)),b=Math.max(...rs.map(r=>r.bottom)),r=Math.max(...rs.map(r=>r.right));return {top:t,left:l,bottom:b,right:r,width:r-l,height:b-t}}
+function place(){
+  if(ti<0)return; const r=rectOf(TIPS[ti].a()); if(!r){end();return}
+  const pad=6; spot.style.display="block";
+  spot.style.top=(r.top-pad)+"px";spot.style.left=(r.left-pad)+"px";spot.style.width=(r.width+pad*2)+"px";spot.style.height=(r.height+pad*2)+"px";
+  coach.style.display="block"; if(innerWidth<=700)return;
+  const cw=coach.offsetWidth,ch=coach.offsetHeight,g=14,ar=coach.querySelector(".ar");let top,left,side;
+  if(r.bottom+g+ch<innerHeight-8){top=r.bottom+g+pad;left=Math.min(Math.max(8,r.left),innerWidth-cw-8);side="t"}
+  else if(r.left-g-cw>8){left=r.left-g-cw-pad;top=Math.min(Math.max(8,r.top),innerHeight-ch-8);side="r"}
+  else {top=Math.max(8,r.top-g-ch-pad);left=Math.min(Math.max(8,r.left),innerWidth-cw-8);side="b"}
+  coach.style.top=top+"px";coach.style.left=left+"px";ar.style.cssText="";
+  if(side==="t"){ar.style.top="-7px";ar.style.left=Math.min(Math.max(14,r.left+24-left),cw-28)+"px"}
+  else if(side==="r"){ar.style.right="-7px";ar.style.top="20px"}
+  else {ar.style.bottom="-7px";ar.style.left=Math.min(Math.max(14,r.left+24-left),cw-28)+"px"}
+}
+function show(i){
+  ti=i; const t=TIPS[i];
+  if(typeof cur!=="undefined"&&(!cur||typeof decisions!=="undefined"&&decisions[cur])){cur="B03";tab="Review";view="review";render()}
+  if(typeof tab!=="undefined"&&tab!=="Review"){tab="Review";render()}
+  coach.innerHTML=`<span class="ar"></span><div class="k"><span>${t.k}</span><button class="x" aria-label="Close the tour" id="dX">×</button></div><h4>${t.h}</h4><p>${t.p}</p>
+   <div class="ftr"><span class="dots">${TIPS.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</span>${i?'<button class="b" id="dB">Back</button>':'<a class="b" href="/caresource/tools/?tour=8">Back</a>'}${t.last?'<button class="b p" id="dN">Finish</button>':'<button class="b p" id="dN">Next</button>'}</div>`;
+  document.getElementById("dX").onclick=end;
+  const b=document.getElementById("dB"); if(b)b.onclick=()=>show(i-1);
+  document.getElementById("dN").onclick=()=>t.last?end():show(i+1);
+  const els=t.a().filter(Boolean); if(els[0])els[0].scrollIntoView({block:innerWidth<=700?"start":"center"});
+  requestAnimationFrame(()=>requestAnimationFrame(place));
+}
+const _r=render; render=function(){_r();if(ti>=0)requestAnimationFrame(place)};
+addEventListener("resize",place); document.addEventListener("scroll",place,true);
+addEventListener("keydown",e=>{if(ti<0)return;if(e.key==="Escape")end();else if(e.key==="ArrowRight"&&!TIPS[ti].last)show(ti+1);else if(e.key==="ArrowLeft"&&ti>0)show(ti-1)});
+document.getElementById("tourBtn").onclick=()=>show(0);
+{const m=location.search.match(/[?&]tour=(\d+)/);if(m)setTimeout(()=>show(Math.max(0,Math.min(TIPS.length-1,(+m[1])-1))),500)}
+})();
 </script>
 </body>
 </html>
