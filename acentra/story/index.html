@@ -322,7 +322,7 @@ const S=[
  {k:4,h:'Now an AI pre-check reads it first.',s:'When the request lands in the queue, the assistant checks all five documents against the same 16 rules in seconds. It finds three gaps, each with its rule and the exact line, and writes the return note. The nurse opens a file that is already checked.',pos:V(9,12,26),look:V(0,6,-2),dur:5,inst:3,card:'c-ai',up:1},
  {k:5,h:'Every nurse gets hours back, every day.',s:'Drag the slider. Each column that lights up is one nurse\'s full year of time moved from paperwork to clinical review.',pos:V(-18,40,70),look:V(-14,14,-44),card:'c-calc',up:1},
  {k:6,h:'Tested on 20 requests.',s:'20 synthetic requests across home health, hospice, autism therapy and dental, checked against Utah\'s published manuals. The pass lines were set before the run.',pos:V(0,30,40),look:V(0,2,-18),dur:7,card:'c-proof',up:1},
- {k:7,h:'It suggests. The nurse decides.',s:'Nothing moves until a reviewer acts. Try it.',pos:V(COL0.x+10,14,COL0.z+26),look:V(COL0.x,9,COL0.z),card:'c-dec',up:1,wait:1},
+ {k:7,h:'It suggests. The nurse decides.',s:'The assistant only flags gaps. It cannot approve, deny or return a request, so the nurse decides what happens next. Try it.',pos:V(COL0.x+10,14,COL0.z+26),look:V(COL0.x,9,COL0.z),card:'c-dec',up:1,wait:1},
  {k:8,h:'',s:'',pos:V(0,90,180),look:V(0,0,-30),wall:1}
 ];
 let cur=0,st=performance.now(),decided=false;
