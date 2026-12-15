@@ -346,9 +346,9 @@ const fillBars=q=>bars.forEach(b=>{const s0=+b.dataset.s,e0=+b.dataset.e,f=clamp
 const hero=document.getElementById('hero'),tear=document.getElementById('tear');
 const work=document.getElementById('work'),track=document.getElementById('track');
 const SJ=new Map();let TJ=0,lastP=0,TW1=0,TW2=0,TKW=0,LQ=-1;addEventListener('resize',()=>{TW1=0;TKW=0});
-const BOILS=[...document.querySelectorAll('.hs .tape')];const BOIL=n=>{for(const e of BOILS)e.dataset.b=n};let FR=0;const POSE=new Map();const pose=(e,a,r)=>{let p=POSE.get(e);if(!p){p=[0,1,2].map(()=>[(Math.random()-.5)*a,(Math.random()-.5)*a,(Math.random()-.5)*r]);POSE.set(e,p)}return p[FR%3]};
+const BOILS=[...document.querySelectorAll('.hs .tape')];const BOIL=n=>{for(const e of BOILS)if(!e.closest(':hover'))e.dataset.b=n};let FR=0;const POSE=new Map();const pose=(e,a,r)=>{let p=POSE.get(e);if(!p){p=[0,1,2].map(()=>[(Math.random()-.5)*a,(Math.random()-.5)*a,(Math.random()-.5)*r]);POSE.set(e,p)}return p[FR%3]};
 const TP=[.08,-.1,.03];if(!still){let SCR=0;addEventListener('scroll',()=>{SCR=performance.now()},{passive:true});setInterval(()=>{if(performance.now()-SCR<220)return;FR++;BOIL(FR%3);TJ=TP[FR%3];
-  scraps.forEach(e=>SJ.set(e,pose(e,1.6,.5)))},125)}
+  scraps.forEach(e=>{if(!e.matches(':hover'))SJ.set(e,pose(e,1.6,.5))})},125)}
 const frame=t=>{if(lenis)lenis.raf(t);
   const hp=prog(hero);if(scrollY<innerHeight*2){const e2=ease(hp),hq=hp;scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=SJ.get(e)||[0,0,0];setT(e,`translate(calc(${v[0]*e2*40}vw + ${j[0]}px),calc(${v[1]*e2*60}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`)});setT(tear,`rotate(${-1.6+hq*1.6+TJ}deg) scale(${1+hq*.06})`)}
   if(TW1===0){TW1=t1.scrollWidth/6||1;TW2=t2.scrollWidth/6||1}if(vis(t1.parentNode)){const sp=1.1+Math.min(12,Math.abs(vel)*.5);m1=(m1-sp)%TW1;m2=(m2+sp*.8)%TW2;
