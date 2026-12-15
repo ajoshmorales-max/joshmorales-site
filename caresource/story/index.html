@@ -116,10 +116,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 
 <div class="card hide" id="c-ai">
   <h3>AI check · Letter IN-55120 · physical therapy</h3>
-  <div class="out">Return to drafter <span>18 rules · 2 issues</span></div>
+  <div class="out">Return for correction <span>18 rules · 2 issues</span></div>
   <div class="fi"><span class="pin">1</span><span>Reason is written in codes the member cannot read. <span class="rid" tabindex="0" data-q="Notices to members shall not exceed a fifth-grade reading level. Indiana Hoosier Healthwise contract, p.168">I7</span></span><em>Why: "PT eval/tx x12 not MN per InterQual"</em></div>
   <div class="fi"><span class="pin">2</span><span>Hearing requests go to an old address. <span class="rid" tabindex="0" data-q="Required fair hearing wording, mailed to the Office of Administrative Law Proceedings, 100 N. Senate Avenue, Suite N802. Indiana contracts, Dec 2025 amendments: HHW p.123, HIP p.134">I2</span></span><em>Hearing: "402 W. Washington St., Room E034"</em></div>
-  <div class="note">Fixes for the drafter: (1) explain the reason in plain words, (2) use the current hearing office address.</div>
+  <div class="note">Suggested fixes: (1) explain the reason in plain words, (2) use the current hearing office address.</div>
 </div>
 
 <div class="card hide" id="c-calc">
@@ -141,9 +141,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
 
 <div class="card hide" id="c-dec">
   <h3>Reviewer decision · Letter IN-55120</h3>
-  <div class="out">Suggested: return to drafter <span>2 findings</span></div>
+  <div class="out">Suggested: return for correction <span>2 findings</span></div>
   <p style="margin:0;font-size:14.5px;line-height:1.5;color:#dfe6f0">The letter waits until a reviewer acts. Whatever the reviewer picks is logged, with whether it matched the findings.</p>
-  <div class="row"><button class="btn" id="dSend">Return to drafter</button><button class="btn alt" id="dOver">Override: approve to mail</button></div>
+  <div class="row"><button class="btn" id="dSend">Return for correction</button><button class="btn alt" id="dOver">Override: approve to mail</button></div>
   <div class="note" id="dRes" style="display:none"></div>
 </div>
 
@@ -152,7 +152,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
     <h1>Every denial letter checked before it mails.</h1>
     <div class="figs"><div><b>40/40</b><span>planted errors found, fresh letters</span></div><div><b>0</b><span>false alarms on clean letters</span></div><div><b>~10 s</b><span>per letter</span></div><div><b>25/27</b><span>rules confirmed against current sources</span></div></div>
     <div class="two">
-      <div><h2>What it does</h2><ul><li>Reads each denial letter and its case data against 10 federal rules and the state's rules.</li><li>Cites each finding to the rule and the exact line in the letter, or says what is missing.</li><li>Writes the fix for the drafter.</li><li>Leaves date math to code in the flow, not to the model.</li><li>Never mails, edits or approves a letter. A reviewer decides, and every override is logged.</li></ul></div>
+      <div><h2>What it does</h2><ul><li>Reads each denial letter and its case data against 10 federal rules and the state's rules.</li><li>Cites each finding to the rule and the exact line in the letter, or says what is missing.</li><li>Writes the suggested fix.</li><li>Leaves date math to code in the flow, not to the model.</li><li>Never mails, edits or approves a letter. A reviewer decides, and every override is logged.</li></ul></div>
       <div><h2>Proven, and what is estimated</h2><ul><li>Proven: CareSource's 2025 prior authorization reports show about 132,700 denials in Ohio and Indiana Medicaid. One letter per denial is inferred, about 510 a working day.</li><li>Proven: federal rule 42 CFR 438.404 sets what every notice must explain; Ohio sets 7-day and 48-hour decision limits, and Indiana 48 and 24 business hours.</li><li>Proven on fictional letters: 40 of 40 planted errors found on 30 fresh letters, 0 false alarms, after one rule fix (37 of 40 on the first run).</li></ul></div>
     </div>
     <div class="two">
@@ -289,7 +289,7 @@ function loopPos(u,out){const a=Math.PI*1.08+u*Math.PI*2;out.set(LC.x+Math.cos(a
 const loopLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:181},(_,i)=>loopPos(i/180,new THREE.Vector3()))),new THREE.LineDashedMaterial({color:0xE6B52C,dashSize:3,gapSize:2,transparent:true,opacity:0,fog:false}));loopLine.computeLineDistances();scene.add(loopLine);
 function lbl(text,w,h,bg,fg,size){const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const g=c.getContext('2d');if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height)}g.fillStyle=fg;g.font='600 '+size+'px Inter,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(text,c.width/2,c.height/2);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:0,depthTest:false}));s.scale.set(w,h,1);scene.add(s);return s}
-const provLbl=lbl('BACK TO THE DRAFTER',24,2.6,null,'#E6B52C',40);provLbl.position.set(LC.x+LR[0]*0.2,9,LC.z+LR[1]+4);
+const provLbl=lbl('BACK FOR CORRECTION',24,2.6,null,'#E6B52C',40);provLbl.position.set(LC.x+LR[0]*0.2,9,LC.z+LR[1]+4);
 const retLbl=lbl('RETURNED',12,2.6,'#E6B52C','#2a1800',72);
 const colLbl=lbl('REVIEW QUEUE',16,2.2,null,'#A7A99F',50);colLbl.position.set(0,36,-62);
 
@@ -357,7 +357,7 @@ $('mins').addEventListener('input',calc);
 /* decision */
 let decT=0,decKind='';
 function decide(kind){decided=true;decKind=kind;decT=performance.now();const r=$('dRes');r.style.display='block';
-  r.textContent=kind==='send'?'Logged: returned to the drafter, matched the findings. Both fixes went with it. '+(TOUCH?'Tap':'Click')+' to continue.':'Logged: approved to mail, overrode the findings. The reviewer\'s call stands, and the override is reviewed. '+(TOUCH?'Tap':'Click')+' to continue.';$('hint').textContent=TOUCH?'Tap to continue →':'Click or press →'}
+  r.textContent=kind==='send'?'Logged: returned for correction, matched the findings. Both fixes went with it. '+(TOUCH?'Tap':'Click')+' to continue.':'Logged: approved to mail, overrode the findings. The reviewer\'s call stands, and the override is reviewed. '+(TOUCH?'Tap':'Click')+' to continue.';$('hint').textContent=TOUCH?'Tap to continue →':'Click or press →'}
 $('dSend').addEventListener('click',()=>decide('send'));$('dOver').addEventListener('click',()=>decide('over'));
 
 /* ---------- frame ---------- */
