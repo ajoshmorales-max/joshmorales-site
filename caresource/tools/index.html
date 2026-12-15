@@ -143,7 +143,7 @@ a.btn{text-decoration:none}
  .libh,.libh .bc{font-size:17px}.libh{padding:12px 12px 4px}
  .body{padding:10px 12px 24px}
  table.lib th:nth-child(3),table.lib td:nth-child(3),table.lib th:nth-child(4),table.lib td:nth-child(4),table.lib th:nth-child(5),table.lib td:nth-child(5){display:none}
- table.lib td,table.lib th{padding:9px 8px}
+ table.lib td,table.lib th{padding:9px 6px}table.lib{font-size:13px}table.lib .file{gap:6px}table.lib .pill{white-space:normal;line-height:1.25;text-align:center}
  .ph{padding:12px;flex-wrap:wrap}.ph h1{font-size:16px}
  .act{width:100%}.act .nm{font-size:13px}
  .mail{height:auto}.mr{padding:16px}.from{flex-wrap:wrap}.rb{margin:0!important}
@@ -174,7 +174,7 @@ const I={up:ic('<path d="M8 11V3M4.5 6.5 8 3l3.5 3.5M3 13h10"/>'),plus:ic('<path
  mail:ic('<rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/>'),ext:ic('<path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5"/>')};
 const APPS=[["sp","SharePoint","S","var(--sp)"],["pa","Power Automate","PA","var(--pa)"],["cs","Copilot Studio","CS","var(--cs)"],["ol","Outlook","O","var(--ol)"],["app","Review app","R","var(--app)"]];
 const STEPS=[["sp","Letter saved"],["pa","Flow runs"],["cs","Agent checks"],["ol","Reviewer emailed"],["app","Reviewer decides"]];
-const status=r=>r.verdict==="running"?`<span class="pill p-run">Checking…</span>`:r.verdict==="failed"?`<span class="pill p-ret">Check failed</span>`:r.verdict==="return"?`<span class="pill p-ret">Return to drafter</span>`:`<span class="pill p-ok">Ready to mail</span>`;
+const status=r=>r.verdict==="running"?`<span class="pill p-run">Checking…</span>`:r.verdict==="failed"?`<span class="pill p-ret">Check failed</span>`:r.verdict==="return"?`<span class="pill p-ret">Return for correction</span>`:`<span class="pill p-ok">Ready to mail</span>`;
 const fname=r=>`NOABD_${r.id}.docx`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function chrome(){
@@ -242,7 +242,7 @@ let csTab="Overview";
 const RULES=D.instr.split("\n").filter(l=>/^- [FOI]\d+ /.test(l)).map(l=>{const m=l.match(/^- ([FOI]\d+) (.*)$/);return [m[1],m[2]]});
 function answer(r){
   if(!r.findings.length) return `<b>Pass.</b> No findings. Every rule for ${r.state} checked.`;
-  return `<b>Return to drafter · ${r.findings.length} finding${r.findings.length>1?"s":""}</b>`+r.findings.map((f,i)=>`<div class="fnd"><b>${i+1}. ${esc(f.t)}</b>${f.ids.map(x=>`<span class="rid">${x}</span>`).join("")}<div class="muted" style="margin:2px 0">${esc(f.ev)}</div><div>${esc(f.why)}</div><div style="margin-top:2px"><span class="muted">Fix:</span> ${esc(f.fix)}</div></div>`).join("");
+  return `<b>Return for correction · ${r.findings.length} finding${r.findings.length>1?"s":""}</b>`+r.findings.map((f,i)=>`<div class="fnd"><b>${i+1}. ${esc(f.t)}</b>${f.ids.map(x=>`<span class="rid">${x}</span>`).join("")}<div class="muted" style="margin:2px 0">${esc(f.ev)}</div><div>${esc(f.why)}</div><div style="margin-top:2px"><span class="muted">Fix:</span> ${esc(f.fix)}</div></div>`).join("");
 }
 function vCS(){
   const r=byId[cur];
@@ -273,7 +273,7 @@ function vOL(){
    <p style="margin-bottom:12px">${r.verdict==="return"?`The checker found ${r.findings.length} problem${r.findings.length>1?"s":""} in ${fname(r)}. Nothing has been mailed. Please review and decide.`:`The checker found no problems in ${fname(r)}. Please confirm before it is released to the mail vendor.`}</p>
    ${r.findings.length?`<table style="margin-bottom:16px"><thead><tr><th>#</th><th>Finding</th><th>Rules</th></tr></thead><tbody>${r.findings.map((f,i)=>`<tr><td>${i+1}</td><td style="white-space:normal">${esc(f.t)}</td><td>${f.ids.join(", ")}</td></tr>`).join("")}</tbody></table>`:""}
    <a class="btn pri" href="/caresource/demo/" target="_blank" rel="noopener">${I.ext}Open in the review app</a>
-   <p class="note">When the reviewer returns the letter in the review app, the drafter gets a second email with the findings and the suggested fixes.</p></div></div>`;
+   <p class="note">When the reviewer returns the letter in the review app, the letter team gets a second email with the findings and the suggested fixes.</p></div></div>`;
   $("#view").innerHTML=h;
   document.querySelectorAll(".mi").forEach(m=>m.onclick=()=>{cur=m.dataset.id;render()});
 }
