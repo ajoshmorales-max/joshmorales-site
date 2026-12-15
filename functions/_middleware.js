@@ -1,5 +1,5 @@
 // Visit alerts for the /caresource pages (ntfy).
-// Sends one phone notification (ntfy.sh) per page view. Stores nothing.
+// Saves each page view to the VISITS store (Cloudflare KV) and sends a phone notification (ntfy.sh).
 // Needs the Cloudflare Pages secret NTFY_TOPIC. Without it, does nothing.
 // Open any page once with ?me=1 to mark your own browser; it is skipped after that.
 
@@ -32,7 +32,7 @@ export async function onRequest(context) {
       out.headers.append("Set-Cookie", "jm_me=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure");
       return out;
     }
-    if (/(^|;\s*)jm_me=1/.test(cookie) || !env.NTFY_TOPIC) return res;
+    if (/(^|;\s*)jm_me=1/.test(cookie)) return res;
 
     const ua = request.headers.get("user-agent") || "";
     const cf = request.cf || {};
@@ -51,7 +51,12 @@ export async function onRequest(context) {
     if (ref && !ref.includes(url.host)) lines.push(`Came from: ${ref}`);
     if (likelyBot) lines.push("Likely an automated link check, not a person");
 
-    context.waitUntil(fetch("https://ntfy.sh/" + env.NTFY_TOPIC, {
+    if (env.VISITS) {
+      const rec = { at: new Date().toISOString(), path: url.pathname, city: cf.city || "", region: cf.region || "", country: cf.country || "",
+        network: net, device: device(ua), ref: ref && !ref.includes(url.host) ? ref : "", likelyBot, ua: ua.slice(0, 200) };
+      context.waitUntil(env.VISITS.put("v:" + rec.at + ":" + Math.random().toString(36).slice(2, 8), JSON.stringify(rec)).catch(() => {}));
+    }
+    if (env.NTFY_TOPIC) context.waitUntil(fetch("https://ntfy.sh/" + env.NTFY_TOPIC, {
       method: "POST",
       body: lines.join("\n"),
       headers: {
