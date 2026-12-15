@@ -316,7 +316,7 @@ const lanes=Object.keys(laneX).map(k=>{const l=new THREE.Mesh(new THREE.PlaneGeo
 /* ---------- scenes ---------- */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const S=[
- {k:0,h:'A denial starts a clock.',s:'When a prior authorization is denied, the member gets a notice. The date on it starts their 60 days to ask for an appeal. '+(TOUCH?'Tap':'Click')+' anywhere to follow one notice from draft to mailbox.',pos:V(0,42,105),look:V(0,8,-40)},
+ {k:0,h:'A denial starts a clock.',s:'When a prior authorization is denied, the plan has to send the member a notice, and fast. Federal rules allow 7 days. Ohio and Indiana allow as little as 24 to 48 hours. '+(TOUCH?'Tap':'Click')+' anywhere to follow one notice from draft to mailbox.',pos:V(0,42,105),look:V(0,8,-40)},
  {k:1,h:'The notice, as drafted.',s:'It follows the federal model notice: what was asked for, why it was denied, how to appeal and the state fair hearing. Before it mails, it has to meet 10 federal rules and 8 Indiana rules. In this draft, the reason is written in codes and the hearing address is out of date.',pos:V(0,9,22),look:V(0,4.6,6),dur:6},
  {k:9,h:'About 510 notices a working day.',s:'About 132,700 denials in Ohio and Indiana in 2025, each with a notice that has to be right and on time.',pos:V(30,26,70),look:V(0,10,-50),card:'c-load',up:1},
  {k:4,h:'Checked before it leaves.',s:'When the draft is saved, the agent checks it against the 18 rules for an Indiana notice in about 10 seconds. It finds both issues, each with its rule, the exact line and the fix.',pos:V(9,12,26),look:V(0,6,-2),dur:5,inst:3,card:'c-ai',up:1},
