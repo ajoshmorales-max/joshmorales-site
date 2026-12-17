@@ -1,9 +1,9 @@
-// Visit alerts for the /caresource pages (ntfy).
+// Visit alerts for the /caresource and /acentra pages (ntfy).
 // Saves each page view to the VISITS store (Cloudflare KV) and sends a phone notification (ntfy.sh).
 // Needs the Cloudflare Pages secret NTFY_TOPIC. Without it, does nothing.
 // Open any page once with ?me=1 to mark your own browser; it is skipped after that.
 
-const WATCH = ["/caresource", "/portfolio/denial-letter-checker"];
+const WATCH = ["/caresource", "/acentra", "/portfolio/denial-letter-checker"];
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|linkedin|slack|whatsapp|telegram|discord|headless|lighthouse|curl|wget|python|go-http|monitor|uptime/i;
 
 function device(ua) {
