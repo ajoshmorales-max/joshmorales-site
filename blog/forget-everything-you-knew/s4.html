@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plug-in versus redesign: where would you plug AI in?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --paper:#EFE8DA; --paper-2:#E4DCCB; --ink:#0E1220; --ink-2:#565C6E; --line:#C9C0AE;
+  --sun:#E6B52C;
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --step:clamp(27px,4.7vh,40px);
+  --ease:cubic-bezier(.7,0,.15,1);
+}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .5s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+ol,ul{list-style:none}
+
+.frame{min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:28px 44px 24px;display:grid;grid-template-rows:auto auto 1fr auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-2);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top b{font-weight:600;color:var(--ink)}
+
+.head{padding-top:40px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+/* the same mustard marker as "Redesign" in the year section */
+h1 .hl{font-weight:700;padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/0% .66em;transition:background-size .85s cubic-bezier(.6,0,.2,1)}
+h1 .hl.go{background-size:100% .66em}
+.swap{transition:opacity .35s ease,transform .35s ease}
+.swap.out{opacity:0;transform:translateY(6px)}
+
+.stage{align-self:start;padding:clamp(28px,8vh,72px) 0 20px;min-width:0}
+
+/* opening: the two questions */
+.ask,.try{display:none;max-width:760px}
+[data-kind="intro"] .try,[data-kind="outro"] .ask{display:block}
+[data-kind="intro"] .ex,[data-kind="outro"] .ex{display:none}
+[data-kind="outro"] .stage{padding-top:clamp(20px,4.5vh,44px)}
+[data-kind="outro"] .q{padding:20px 0 22px}
+[data-kind="outro"] .lead{margin-top:22px}
+/* the opening: three everyday jobs, as they run today */
+.job{display:grid;grid-template-columns:250px 1fr;gap:36px;align-items:center;padding:22px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.job:last-of-type{border-bottom:1px solid var(--line)}
+.job.show{opacity:1;transform:none}
+.job h2{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.15}
+.job .mini{display:flex;height:26px}
+.job .mini i{flex:0 0 calc(100% / 6);background:var(--ink);border-right:3px solid var(--paper)}
+.lead{font-family:var(--serif);font-size:23px;line-height:1.35;margin-top:26px;max-width:30em;text-wrap:pretty;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+.lead.show{opacity:1;transform:none}
+.q{padding:26px 0 28px;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.q.back{border-bottom:1px solid var(--line)}
+.q.show{opacity:1;transform:none}
+.q small{display:block;font-size:14px;font-weight:600}
+.q p{font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin-top:6px}
+.q .cap{font-size:13px;color:var(--ink-2);margin-top:8px}
+.q.back .cap{text-align:right}
+.dir{position:relative;height:16px;margin-top:20px}
+.dir::before{content:"";position:absolute;left:0;right:0;top:7px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.dir::after{content:"";position:absolute;top:2.5px;right:0;width:9px;height:9px;border-top:1.5px solid var(--ink);border-right:1.5px solid var(--ink);transform:rotate(45deg);opacity:0;transition:opacity .3s .7s}
+.dir i{position:absolute;left:0;top:2px;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.dir.back::before{transform-origin:100% 50%}
+.dir.back::after{right:auto;left:0;transform:rotate(-135deg)}
+.dir.back i{left:auto;right:0;background:var(--sun);box-shadow:0 0 0 1.5px var(--ink)}
+.dir.go::before{transform:scaleX(1)}.dir.go::after{opacity:1}
+
+/* an example: two chains, one above the other */
+.cmp{display:grid;grid-template-columns:250px 1fr;gap:36px;align-items:start;padding:30px 0 28px;border-top:1px solid var(--line);transition:opacity .6s}
+.cmp:last-child{border-bottom:1px solid var(--line)}
+.cmp.pre{opacity:0}
+.cmp h2{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.15}
+.cmp .res{font-size:14.5px;line-height:1.45;color:var(--ink-2);margin-top:8px;text-wrap:pretty;transition:opacity .5s}
+.cmp .res.pre{opacity:0}
+.chain{display:flex;align-items:flex-start;min-width:0}
+.st{flex:0 0 calc(100% / 6 * var(--w,1));min-width:0;transition:opacity .45s,transform .45s cubic-bezier(.3,0,.2,1)}
+.st.pre{opacity:0;transform:translateX(14px)}
+.blk{height:56px;background:var(--ink);border-right:3px solid var(--paper);display:flex;align-items:flex-end;padding:0 0 6px 8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+.st.ai .blk{background:var(--sun)}
+.blk{transition:background-color .35s,transform .25s}
+.pick .st{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pick .st:hover .blk,.pick .st:focus-visible .blk{background:var(--sun)}
+.pick .st:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pick .st.nudge .blk{transform:translateY(-5px)}
+.cmp .res b{color:var(--ink);font-weight:600}
+/* what people typically said about a step in 2026: a quiet speech bubble above the step, never in the way of picking it */
+.st{position:relative}
+.say{position:absolute;left:var(--sx,0px);bottom:calc(100% + 11px);z-index:3;width:max-content;max-width:min(262px,calc(100vw - 36px));pointer-events:none;
+  background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink);font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.22;color:var(--ink);
+  padding:8px 12px 9px;border-radius:12px 12px 12px 3px;text-wrap:pretty;opacity:0;transform:translateY(5px);transition:opacity .2s ease,transform .25s ease}
+.pick .st.tip .say{opacity:1;transform:none}
+.pick .st.tip .blk{background:var(--sun)}
+/* on a phone the steps are stacked, so the quote shows in one fixed place under them */
+.said{display:none}
+.lab{font-size:13.5px;line-height:1.3;padding:10px 12px 0 0;text-wrap:balance}
+.fin{display:flex;align-items:center;gap:14px;height:56px;padding-left:10px;flex:1;min-width:0}
+.goal{flex:none;width:52px;height:52px;border-radius:50%;border:2px dashed var(--ink);display:grid;place-items:center;position:relative;transition:background-color .45s,opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.goal svg{width:46%;height:46%;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.goal.pre{opacity:0;transform:scale(.6)}
+.goal.lit{background:var(--sun);border-style:solid}
+.goal::before,.goal::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--sun);opacity:0;pointer-events:none}
+.goal.ring::before{animation:ring 1.4s ease-out 1}
+.goal.ring::after{animation:ring 1.4s ease-out .35s 1}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+.outl{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.15;transition:opacity .5s;text-wrap:balance}
+.outl.pre{opacity:0}
+
+/* zoom-out scenes */
+.zo{display:none;grid-template-columns:250px 1fr;gap:36px;align-items:center;min-width:0}
+[data-zoom] .zo{display:grid}
+[data-zoom] .ex{display:none}
+[data-zoom] .stage{padding:clamp(10px,2.4vh,22px) 0 16px}
+.zside{min-width:0}
+.zrow{padding:20px 0 22px;border-top:1px solid var(--line);transition:opacity .6s,transform .6s}
+.zrow:last-child{border-bottom:1px solid var(--line)}
+.zrow.pre{opacity:0;transform:translateY(6px)}
+.zrow small{display:block;font-size:14px;font-weight:600}
+.zrow p{font-family:var(--serif);font-size:25px;line-height:1.16;letter-spacing:-.005em;margin-top:6px;text-wrap:balance}
+.zrow p.res{font-family:var(--sans);font-size:14.5px;line-height:1.45;letter-spacing:0;color:var(--ink-2);margin-top:8px;text-wrap:pretty}
+.zrow p.res:empty{display:none}
+.key{display:inline-block;width:.52em;height:.52em;margin-right:.3em;background:var(--sun);vertical-align:.08em}
+.view{position:relative;min-width:0}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view>*{position:absolute}
+.fade{opacity:0;transition:opacity .45s}
+.fade.show{opacity:1}
+.zbig{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:-.02em;white-space:nowrap;transform:translateY(-100%)}
+.ztask{font-size:14px;font-weight:600;white-space:nowrap}
+.zcall{font-family:var(--serif);font-style:italic;font-size:17px;white-space:nowrap;transform:translate(-50%,-100%)}
+.zcall::after{content:"";position:absolute;left:50%;bottom:-11px;width:1.5px;height:8px;background:var(--ink)}
+.zcall.l{transform:translate(-10px,-100%)}
+.zcall.l::after{left:10px}
+.zout{font-family:var(--serif);font-style:italic;font-size:17px;white-space:nowrap;transform:translate(-100%,-100%)}
+.zcap{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.zcap .key{width:.7em;height:.7em;vertical-align:-.02em}
+.zvoid{border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;transition:opacity .7s}
+.zvoid .n{font-family:var(--serif);font-size:clamp(58px,7vw,88px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zvoid .w{font-family:var(--serif);font-style:italic;font-size:21px;margin-top:10px}
+.zgoal{width:52px;height:52px;border-radius:50%;border:2px dashed var(--ink);display:grid;place-items:center;background:var(--paper);opacity:0;transform:scale(.6);transition:background-color .45s,opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.zgoal svg{width:46%;height:46%;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.zgoal.in{opacity:1;transform:none}
+.zgoal.lit{background:var(--sun);border-style:solid}
+.zgoal::before,.zgoal::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--sun);opacity:0;pointer-events:none}
+.zgoal.ring::before{animation:ring 1.5s ease-out 2}
+.zgoal.ring::after{animation:ring 1.5s ease-out .4s 2}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.nav .note{font-size:12.5px;line-height:1.4;color:var(--ink-2);flex:1;transition:opacity .5s;text-wrap:pretty}
+.nav .note.pre{opacity:0}
+.dots{display:flex;gap:4px;align-items:center}
+.dots button{width:22px;height:28px;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:8px;background:var(--line);transition:width .3s,background-color .3s}
+.dots button[aria-current="true"]::before{width:22px;background:var(--ink)}
+.btns{display:flex;gap:8px;flex:1;justify-content:flex-end}
+.btn{font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background-color .2s,color .2s,opacity .2s}
+.btn:hover{background:var(--paper-2)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:#3d3541}
+.btn:disabled{opacity:.3;cursor:default}
+.btn.ghost{box-shadow:none;color:var(--ink-2);padding:11px 12px}
+
+.instant *, .instant *::before, .instant *::after{transition:none!important;animation:none!important}
+
+@media (max-width:760px){
+  .frame{padding:16px 18px 14px}
+  .top{font-size:12px;padding-bottom:10px}
+  .head{padding-top:20px}
+  h1{font-size:31px}
+  .stage{align-self:start;padding:18px 0 12px}
+  .q,[data-kind="outro"] .q{padding:14px 0 16px}
+  .job{grid-template-columns:1fr;gap:9px;padding:14px 0 16px}
+  .job h2{font-size:21px}
+  .job .mini{height:20px}
+  .job .mini i{border-right-width:2px}
+  .lead{font-size:18.5px;margin-top:18px}
+  .pick .st.nudge .blk{transform:translateX(5px)}
+  .q p{font-size:29px}
+  .dir{margin-top:16px}
+  .cmp{grid-template-columns:1fr;gap:0;padding:16px 0 16px}
+  .cmp>div:first-child{display:contents}
+  .cmp h2{font-size:21px;order:1;margin-bottom:12px}
+  .chain{order:2;flex-direction:column;align-items:stretch}
+  .cmp .res{order:3;margin-top:12px;font-size:14px}
+  .st{flex:none;display:flex;align-items:stretch;min-height:37px}
+  .st.pre{transform:translateY(10px)}
+  .blk{flex:none;width:44px;height:auto;border-right:0;border-bottom:3px solid var(--paper);align-items:center;padding:0 0 0 8px;font-size:11px}
+  .lab{font-size:15px;padding:0 0 3px 14px;align-self:center;text-wrap:pretty}
+  .fin{height:auto;padding:5px 0 0 0;gap:14px;flex:none}
+  .st .say{display:none}
+  .said{display:block;order:4;margin-top:10px}
+  .said:empty{display:none}
+  .said span{display:inline-block;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink);font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.22;
+    padding:8px 12px 9px;border-radius:3px 12px 12px 12px;text-wrap:pretty;animation:saidin .25s ease}
+  @keyframes saidin{from{opacity:0;transform:translateY(-4px)}}
+  .goal{width:44px;height:44px}
+  .outl{font-size:19px}
+  .zo{grid-template-columns:1fr;gap:6px}
+  [data-zoom] .stage{padding:8px 0 10px}
+  .view{order:1}.zside{order:2}
+  .zrow{padding:10px 0 11px}
+  .zrow small{font-size:13px}
+  .zrow p{font-size:20px;margin-top:3px}
+  .zrow p.res{font-size:13.5px;margin-top:4px}
+  .zbig{font-size:34px}
+  .ztask{font-size:13px}
+  .zcall,.zout{font-size:15px}
+  .zcap{font-size:12px}
+  .zvoid .n{font-size:54px}
+  .zvoid .w{font-size:17px;margin-top:6px}
+  .zgoal{width:40px;height:40px}
+  .dots{gap:2px}
+  .dots button{width:12px}
+  .dots button::before{width:6px;height:6px}
+  .dots button[aria-current="true"]::before{width:12px}
+  .nav{flex-wrap:wrap;padding-top:10px;gap:8px}
+  .nav .note{order:3;flex-basis:100%;text-align:center;font-size:11.5px}
+  .nav .note:empty{display:none}
+  .btns{flex:none}
+  .btn{padding:10px 14px;font-size:14px}
+  .btn.ghost{padding:10px 6px}
+}
+@media (max-height:700px) and (min-width:761px){.head{padding-top:22px}.cmp{padding:20px 0 18px}}
+</style>
+</head>
+<body>
+<div class="frame" id="root" data-scene="1">
+  <div class="top"><span><b>Plug-in versus redesign.</b> Three everyday jobs</span><span id="pos">1 of 8</span></div>
+
+  <header class="head">
+    <h1 class="swap" id="h1"></h1>
+  </header>
+
+  <main class="stage" aria-live="polite">
+    <div class="try">
+      <div class="job" id="j1"><h2>Customer feedback</h2><div class="mini"><i></i><i></i><i></i><i></i></div></div>
+      <div class="job" id="j2"><h2>Patient record reviews</h2><div class="mini"><i></i><i></i><i></i><i></i></div></div>
+      <div class="job" id="j3"><h2>Sales pipeline</h2><div class="mini"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <p class="lead" id="lead">For each job, pick the step where you would have plugged AI in during 2026.</p>
+    </div>
+    <div class="ask">
+      <div class="q" id="qA"><small>Adding AI asks</small><p>Which step can AI help with?</p>
+        <div class="dir" id="dirA"><i></i></div><div class="cap">Starts at step one</div></div>
+      <div class="q back" id="qB"><small>Redesigning asks</small><p>What outcome do we actually need?</p>
+        <div class="dir back" id="dirB"><i></i></div><div class="cap">Starts at the finish line</div></div>
+    </div>
+    <div class="ex">
+      <section class="cmp" id="cmpA">
+        <div><h2 id="hA">Adding AI</h2><p class="res" id="resA"></p></div>
+        <div class="chain" id="chA"></div>
+        <div class="said" id="saidA" aria-hidden="true"></div>
+      </section>
+      <section class="cmp" id="cmpB">
+        <div><h2>Redesigned</h2><p class="res" id="resB"></p></div>
+        <div class="chain" id="chB"></div>
+      </section>
+    </div>
+    <div class="zo">
+      <div class="zside">
+        <div class="zrow" id="zA"><small id="zAl"></small><p id="zAp"></p></div>
+        <div class="zrow" id="zB"><small>Redesigned</small><p id="zBp"></p><p class="res" id="zBr"></p></div>
+      </div>
+      <div class="view" id="view">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <div class="zbig fade" id="zbig"></div>
+        <div class="ztask fade" id="ztask"></div>
+        <div class="zcall fade" id="zcall"></div>
+        <div class="zout fade" id="zout"></div>
+        <div class="zvoid fade" id="zvoid"><div><div class="n" id="zn"></div><div class="w" id="zw"></div></div></div>
+        <div class="zgoal" id="zgoal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
+        <div class="zcap fade" id="zcap"></div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Scenes">
+    <span class="note" id="note"></span>
+    <div class="dots" id="dots"></div>
+    <div class="btns">
+      <button class="btn ghost" id="replay">Replay</button>
+      <button class="btn" id="back">Back</button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+  </nav>
+</div>
+
+<script src="join.js"></script>
+<script>
+(function(){
+// step: [label, doneByAI, widthUnits]
+var SC=[
+ {h:'Plug-in versus redesign.',kind:'intro'},
+ {h:'Customer feedback',
+  old:[['Send a survey'],['A few people reply'],['Summarize the answers',1],['Read the report']],
+  said:['Let\u2019s have AI write and send the surveys automatically.','AI can send reminders so more people answer.','We\u2019ll put a chatbot on the results so we can ask it questions.','AI can turn the report into a one-page summary.'],
+  rA:'Faster summaries. You still only hear from the few who answer.',rAny:'That step gets faster. You still only hear from the few who answer.',
+  out:'Know why customers stay or leave',
+  neu:[['AI reads every call, chat, email and review you already have',1,1.6]],
+  rB:'You hear from everyone, including people who never fill out surveys.',
+  src:'Oura already works this way: AI reviews nearly every support interaction instead of relying on surveys (Forbes, Dec 2026).'},
+ {h:'Zoom out on one survey cycle.',src:'Six weeks is a sample number.',
+  zoom:{cols:7,rows:6,gc:0,gr:0,ratio:.78,focus:[0,0,1],close:[0,220,0,150],ring:'paper',
+   kind:function(){return 'ink'},
+   fate:function(c,r){return c===0&&r===0?'stay':'clear'},
+   voidTo:7,
+   big:'Day 1',task:'You send a survey',
+   call:'The day you were just looking at',
+   cap:'About six weeks before it tells you anything',
+   out:'Know why customers stay or leave',
+   la:'Adding AI',a:'You still wait about six weeks to find out.',
+   b:'You know every day, from every customer.',br:'',
+   n0:'42 days',w:'to know, instead of six weeks',
+   count:function(p){var d=Math.round(42-41*p);return d+(d===1?' day':' days')}}},
+ {h:'Patient record reviews',
+  old:[['Pull a sample of records'],['Review each one',1],['Log findings'],['Report about a month later']],
+  said:['AI can pick which records to pull.','Let AI read each record and flag what\u2019s missing.','AI can fill in the findings spreadsheet for us.','We\u2019ll have AI write the monthly report.'],
+  rA:'A few more records a week. Still a sample, still a month behind.',rAny:'That step gets faster. Still a sample, still a month behind.',
+  out:'Every patient\u2019s record meets the standard',
+  neu:[['An agent checks every record every day',1],['People review only what it flags']],
+  rB:'About 20 records a week became every patient, every day.',
+  src:'From a patient record review I built for a South Florida health system.'},
+ {h:'Zoom out on a month of patient records.',src:'From a patient record review I built for a South Florida health system.',
+  zoom:{cols:30,rows:20,gc:0,gr:5,ratio:1,focus:[14,0,1],close:[0,140,0,120],ring:'ink',
+   kind:function(c,r){return SAMPLED[r*30+c]?'ink':'pale'},
+   fate:function(){return 'fill'},
+   big:'1 record',task:'One of about 20 checked that week',
+   call:'The record you were just looking at',
+   cap:'A month of patient records. The dark ones got checked.',
+   cap2:'<span class="key"></span>Checked by the agent, every day',
+   out:'Every patient\u2019s record meets the standard',
+   la:'Before',a:'About 20 records a week, and findings about a month later.',
+   b:'Every patient\u2019s record, every day.',br:'The team is up to date every day instead of a month behind.'}},
+ {h:'Sales pipeline',
+  old:[['Have the sales call'],['Write up notes',1],['Update the CRM'],['Manager chases missing updates'],['Guess the forecast']],
+  said:['AI can listen in and give reps tips.','Reps can use a chatbot to write their call notes.','AI can fill in the CRM from the notes.','AI can send reps automatic reminders.','Let\u2019s have AI build the forecast from the CRM.'],
+  rA:'Notes come faster. Reps still type it in, and the forecast is still a guess.',rAny:'That step gets faster. Reps still type it in, and the forecast is still a guess.',
+  out:'Know which deals will close',
+  neu:[['Have the call'],['AI reads every call and email and fills the pipeline',1,1.6]],
+  rB:'Nobody updates the CRM. The pipeline is always current.',
+  src:'Abnormal AI already works this way: an agent listens to their sales calls, reads emails and fills in Salesforce itself.'},
+ // one cell = half an hour; a week of notes and CRM updates = 4 cells; 50 weeks = about 100 hours
+ {h:'Zoom out on a year of CRM updates.',src:'Sample numbers.',
+  zoom:{cols:20,rows:10,gc:4,gr:0,ratio:1.15,focus:[8,0,4],close:[.8,620,.86],ring:'paper',
+   kind:function(c){return c%4===1?'sun':'ink'},
+   fate:function(){return 'clear'},
+   voidTo:20,
+   big:'2 hours',task:'One rep\u2019s week of notes and CRM updates',
+   call:'The week you were just looking at',
+   cap:'One year of it, about 100 hours',
+   out:'Know which deals will close',
+   la:'Adding AI',a:'<span class="key"></span>About 25 hours a year back.',
+   b:'About 100 hours a year back, per rep.',br:'Nobody updates the CRM. The pipeline is always current.',
+   n0:'0',w:'hours a year, given back',
+   count:function(p){return String(Math.round(100*p))}}},
+ {h:'Redesign is primarily a perspective problem.',hl:'Redesign',kind:'outro'}
+];
+var N=SC.length;
+var $=function(id){return document.getElementById(id)};
+var root=$('root'),h1=$('h1');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var scene=0,run=0;
+
+for(var i=0;i<N;i++){(function(i){var d=document.createElement('button');d.setAttribute('aria-label','Scene '+(i+1));d.onclick=function(){go(i+1)};$('dots').appendChild(d)})(i)}
+
+function ctx(my,skip){return{skip:skip,alive:function(){return my===run},
+  wait:function(ms){return new Promise(function(res,rej){if(skip)return res();setTimeout(function(){my===run?res():rej(0)},ms)})}}}
+var PICKS={},awaiting=null;
+function build(el,items,plain){
+  el.innerHTML='';
+  return items.map(function(it){
+    var s=document.createElement('div');s.className='st'+(it[1]&&!plain?' ai':'');
+    if(it[2])s.style.setProperty('--w',it[2]);
+    s.innerHTML='<div class="blk">'+(it[1]?'AI':'')+'</div><div class="lab">'+it[0]+'</div>';
+    el.appendChild(s);return s});
+}
+
+// ---- zoom-out scenes: one wall of cells, a camera, and a wave from the outcome ----
+// about 20 sampled records in each week band of the wall (fixed pattern, includes the close-up record)
+var SAMPLED=(function(){var a={},seed=7;function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
+  for(var b=0;b<4;b++){var n=0;if(b===0){a[14]=1;n=1}
+    while(n<20){var k=b*150+Math.floor(rnd()*150);if(!a[k]){a[k]=1;n++}}}
+  return a})();
+var COL={ink:[14,18,32],sun:[230,181,44],pale:[207,198,180]};
+var view=$('view'),cv=$('cv'),g=cv.getContext('2d');
+var L={},S={z:0,W:0,co:0},Zc=null;
+function clamp(v){return v<0?0:v>1?1:v}
+function mix(a,b,t){return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'}
+function io(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function outE(t){return 1-Math.pow(1-t,3)}
+function place(el,x,y){el.style.left=x+'px';el.style.top=y+'px'}
+function show(id,on){$(id).classList.toggle('show',on!==false)}
+
+function zlayout(z){
+  var phone=window.innerWidth<=760,GF=.55;
+  var W=view.clientWidth;
+  var gd=phone?40:52,gap=phone?10:16,top=phone?30:36,bot=phone?26:32;
+  var VH=phone?Math.max(190,Math.min(320,window.innerHeight-560)):Math.max(240,Math.min(380,window.innerHeight-440));
+  var FW=Math.min(580,W-gd-gap);
+  var ngc=z.gc?z.cols/z.gc:1,ngr=z.gr?z.rows/z.gr:1;
+  var cw=FW/(z.cols+(ngc-1)*GF);
+  var ch=Math.min(VH/(z.rows+(ngr-1)*GF),cw*z.ratio);
+  var FH=ch*(z.rows+(ngr-1)*GF);
+  var H=top+VH+bot;
+  view.style.height=H+'px';
+  var dpr=Math.min(window.devicePixelRatio||1,2.5);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  function cx(c){return c*cw+(z.gc?Math.floor(c/z.gc):0)*GF*cw}
+  function ry(r){return r*ch+(z.gr?Math.floor(r/z.gr):0)*GF*ch}
+  var f=z.focus,fwx=cx(f[0]),fww=cx(f[0]+f[2]-1)+cw-fwx,fwy=ry(f[1]);
+  var bw=phone?(z.close[3]||Math.min(W*z.close[2],z.close[1])):(z.close[0]?Math.min(W*z.close[0],z.close[1]):z.close[1]);
+  L={W:W,H:H,dpr:dpr,FW:FW,FH:FH,cw:cw,ch:ch,cx:cx,ry:ry,phone:phone,
+     fx:Math.round((W-(FW+gap+gd))/2),fy:Math.round(top+(VH-FH)/2),
+     wx:fwx+fww/2,wy:fwy+ch/2,fwx:fwx,fww:fww,fwy:fwy};
+  L.s0=bw/fww;L.bw=bw;L.bh=ch*L.s0;L.bx=(W-bw)/2;L.by=(H-L.bh)/2+8;
+  L.gx=L.fx+FW+gap+gd/2;L.gy=L.fy+FH/2;
+  L.maxD=Math.sqrt(Math.pow(FW+gap+gd/2,2)+Math.pow(FH/2,2));
+  L.diag=Math.sqrt(FW*FW+FH*FH);
+  place($('zbig'),L.bx,L.by-12);
+  place($('ztask'),L.bx,L.by+L.bh+12);
+  var rx=L.fx+L.wx,left=rx<130;
+  $('zcall').className='zcall fade'+(left?' l':'');
+  place($('zcall'),left?rx:Math.min(W-118,rx),L.fy-13);
+  place($('zout'),L.fx+FW+gap+gd,L.fy-12);
+  place($('zcap'),L.fx,L.fy+FH+11);
+  var v=$('zvoid');
+  if(z.voidTo){v.style.display='';v.style.left=L.fx+'px';v.style.top=L.fy+'px';
+    v.style.width=((z.voidTo>=z.cols?FW:cx(z.voidTo))-(z.voidTo>=z.cols?0:4))+'px';v.style.height=FH+'px'}
+  else v.style.display='none';
+  place($('zgoal'),L.gx-gd/2,L.gy-gd/2);
+}
+function zdraw(){
+  var z=Zc;if(!z)return;
+  var c=g,d=L.dpr;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,L.W,L.H);
+  var s=Math.exp(Math.log(L.s0)*(1-S.z));
+  var m=L.s0>1?(L.s0-s)/(L.s0-1):1;                 // a true zoom about one fixed point
+  var cy0=L.by+L.bh/2;
+  var px=L.W/2+(L.fx+L.wx-L.W/2)*m,py=cy0+(L.fy+L.wy-cy0)*m;
+  var ox=px-L.wx*s,oy=py-L.wy*s;
+  var wpx=L.cw*s,hpx=L.ch*s,gp=Math.max(1,Math.min(3,Math.min(wpx,hpx)*.07));
+  var fieldA=clamp((S.z-.05)/.6),f=z.focus;
+  for(var r=0;r<z.rows;r++){
+    var wy=L.ry(r),y=oy+wy*s;if(y>L.H||y+hpx<0)continue;
+    for(var q=0;q<z.cols;q++){
+      var wx=L.cx(q),x=ox+wx*s;if(x>L.W||x+wpx<0)continue;
+      var isF=r===f[1]&&q>=f[0]&&q<f[0]+f[2],a=1;
+      if(!isF){var ddx=wx+L.cw/2-L.wx,ddy=wy+L.ch/2-L.wy;
+        a=clamp(fieldA*2.2-Math.sqrt(ddx*ddx+ddy*ddy)/L.diag*1.3);if(a<=0)continue}
+      var base=COL[z.kind(q,r)],col=mix(base,base,0),dx=0,dy=0;
+      if(S.W>0){
+        var fate=z.fate(q,r);
+        if(fate!=='stay'){
+          var gx=L.gx-(L.fx+wx+L.cw/2),gy=L.gy-(L.fy+wy+L.ch/2),dn=Math.sqrt(gx*gx+gy*gy)/L.maxD;
+          var k=clamp((S.W*1.4-dn)/.4);
+          if(fate==='fill'){col=mix(base,COL.sun,clamp(k/.6))}
+          else{ if(k>=1)continue;
+            col=mix(base,COL.sun,clamp(k/.3));a*=1-clamp((k-.3)/.7);
+            var mv=k*k*9/(dn*L.maxD||1);dx=gx*mv;dy=gy*mv }
+        }
+      }
+      c.globalAlpha=a;c.fillStyle=col;c.fillRect(x+dx,y+dy,wpx-gp,hpx-gp);
+    }
+  }
+  c.globalAlpha=1;
+  if(S.co>0){                                       // point back at what the close-up showed
+    c.globalAlpha=S.co;c.strokeStyle=z.ring==='ink'?'#0E1220':'#EFE8DA';c.lineWidth=1.5;
+    var o=z.ring==='ink'?2.5:3;
+    c.strokeRect(L.fx+L.fwx-o,L.fy+L.fwy-o,L.fww+o*2-1.5,L.ch+o*2-1.5);c.globalAlpha=1;
+  }
+}
+function tween(c,target,ms,ease,tick){
+  var from={},p;for(p in target)from[p]=S[p];
+  if(c.skip){for(p in target)S[p]=target[p];if(tick)tick(1);zdraw();return Promise.resolve()}
+  return new Promise(function(res,rej){var t0=performance.now();(function f(t){
+    if(!c.alive())return rej(0);
+    var k=clamp((t-t0)/ms),e=(ease||io)(k);
+    for(var p in target)S[p]=from[p]+(target[p]-from[p])*e;
+    if(tick)tick(e);zdraw();
+    if(k<1)requestAnimationFrame(f);else res()})(t0)});
+}
+async function zoomOut(c,s){
+  var z=Zc=s.zoom;
+  zlayout(z);
+  ['zbig','ztask','zcall','zout','zvoid','zcap'].forEach(function(id){show(id,false)});
+  $('zgoal').className='zgoal';S.z=0;S.W=0;S.co=0;
+  $('zbig').textContent=z.big;$('ztask').textContent=z.task;$('zcall').textContent=z.call;
+  $('zout').textContent=z.out;$('zcap').textContent=z.cap;
+  $('zAl').textContent=z.la;$('zAp').innerHTML=z.a;$('zBp').textContent=z.b;$('zBr').textContent=z.br;
+  $('zA').className=$('zB').className='zrow pre';
+  if(z.voidTo){$('zn').textContent=z.n0;$('zw').textContent=z.w}
+  show('zbig');show('ztask');zdraw();
+  void root.offsetWidth;root.classList.remove('instant');
+
+  await c.wait(1500);
+  show('zbig',false);show('ztask',false);
+  await c.wait(250);
+  await tween(c,{z:1},3200,io);                      // pull back to the bigger picture
+  await c.wait(200);
+  show('zcap');show('zcall');await tween(c,{co:1},450,outE);
+  await c.wait(450);$('zA').classList.remove('pre');
+  await c.wait(2200);
+  show('zcall',false);await tween(c,{co:0},300,outE);
+  $('zgoal').classList.add('in');await c.wait(450);
+  $('zgoal').classList.add('lit');$('zgoal').classList.add('ring');show('zout');
+  await c.wait(1100);
+  show('zcap',false);
+  var zn=$('zn');
+  await tween(c,{W:1},2300,function(t){return t*t*(3-2*t)},z.count?function(e){zn.textContent=z.count(clamp((e-.12)/.88))}:null);
+  if(z.voidTo)show('zvoid');
+  if(z.cap2){$('zcap').innerHTML=z.cap2;await c.wait(350);show('zcap')}
+  await c.wait(450);$('zB').classList.remove('pre');
+  await c.wait(300);$('note').classList.remove('pre');
+}
+
+async function intro(c){
+  ['j1','j2','j3'].forEach(function(id){$(id).className='job'});$('lead').className='lead';
+  void root.offsetWidth;root.classList.remove('instant');
+  await c.wait(450);
+  for(var i=1;i<=3;i++){$('j'+i).classList.add('show');await c.wait(320)}
+  await c.wait(500);$('lead').classList.add('show');
+  await c.wait(500);
+}
+async function outro(c){
+  $('qA').className='q';$('qB').className='q back';$('dirA').className='dir';$('dirB').className='dir back';
+  void root.offsetWidth;root.classList.remove('instant');
+  await c.wait(450);$('qA').classList.add('show');await c.wait(350);$('dirA').classList.add('go');
+  await c.wait(1100);$('qB').classList.add('show');await c.wait(350);$('dirB').classList.add('go');
+  await c.wait(1300);
+}
+
+async function example(c,s,i){
+  var oa=build($('chA'),s.old,true);
+  var def=0;s.old.forEach(function(it,k){if(it[1])def=k});
+  var nb=build($('chB'),s.neu);
+  var fin=document.createElement('div');fin.className='fin';
+  fin.innerHTML='<span class="goal pre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span><span class="outl pre"></span>';
+  fin.lastChild.textContent=s.out;$('chB').appendChild(fin);
+  var goal=fin.firstChild,outl=fin.lastChild;
+  $('resB').textContent=s.rB;$('resB').className='res pre';
+  $('cmpB').className='cmp pre';
+  nb.forEach(function(b){b.classList.add('pre')});
+  function mark(k){
+    oa[k].classList.add('ai');oa[k].firstChild.textContent='AI';
+    $('hA').textContent='Adding AI';$('resA').textContent=k===def?s.rA:s.rAny;
+  }
+  var k;
+  if(c.skip){k=PICKS[i]==null?def:PICKS[i];mark(k)}
+  else{
+    // first the viewer's own guess: which step would they hand to AI?
+    $('hA').textContent='Where would you plug AI in?';
+    $('resA').innerHTML='<b>Pick a step.</b>';
+    $('chA').classList.add('pick');
+    void root.offsetWidth;root.classList.remove('instant');
+    k=await new Promise(function(res,rej){
+      var done=false;
+      function choose(n){if(done)return;done=true;awaiting=null;c.alive()?res(n):rej(0)}
+      awaiting=function(){choose(def)};
+      // each step carries what people typically said about it in 2026. A mouse or a keyboard shows it on hover or focus
+      // and picks with one click; a finger shows it on the first tap and picks on the second tap of the same step.
+      var armed=-1,touch=false,over=-1,focus=-1,shown=-1;
+      function quote(){
+        var n=armed>=0?armed:focus>=0?focus:over;
+        oa.forEach(function(el,m){el.classList.toggle('tip',m===n)});
+        if(n!==shown){shown=n;$('saidA').innerHTML=n>=0?'<span></span>':'';if(n>=0)$('saidA').firstChild.textContent='\u201c'+s.said[n]+'\u201d'}
+        $('resA').innerHTML=armed>=0?'<b>Tap again to pick it.</b>':'<b>Pick a step.</b>';
+        if(n>=0){var b=oa[n].lastChild;b.style.setProperty('--sx','0px');   // keep the bubble on the page
+          var r=b.getBoundingClientRect(),o=r.right-(document.documentElement.clientWidth-18);if(o>0)b.style.setProperty('--sx',-o+'px')}
+      }
+      oa.forEach(function(el,n){
+        var b=document.createElement('span');b.className='say';b.id='say'+n;b.textContent='\u201c'+s.said[n]+'\u201d';el.appendChild(b);
+        el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Plug AI in here: '+s.old[n][0]);el.setAttribute('aria-describedby','say'+n);
+        el.onpointerdown=function(e){touch=e.pointerType==='touch'||e.pointerType==='pen'};
+        el.ontouchstart=function(){touch=true};
+        el.onmouseenter=function(){over=n;quote()};
+        el.onmouseleave=function(){if(over===n)over=-1;quote()};
+        el.onfocus=function(){focus=n;quote()};
+        el.onblur=function(){if(focus===n)focus=-1;if(armed===n)armed=-1;quote()};
+        el.onclick=function(){
+          if(touch&&armed!==n){armed=n;quote();return}
+          choose(n)};
+        el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(n)}};
+      });
+      // a small ripple along the steps says they can be picked
+      (async function(){try{await c.wait(900);for(var n=0;n<oa.length&&!done;n++){oa[n].classList.add('nudge');await c.wait(130);oa[n].classList.remove('nudge')}}catch(e){}})();
+    });
+    PICKS[i]=k;
+    $('chA').classList.remove('pick');
+    oa.forEach(function(el){el.onclick=el.onkeydown=el.onpointerdown=el.ontouchstart=el.onmouseenter=el.onmouseleave=el.onfocus=el.onblur=null;
+      el.classList.remove('tip');el.removeAttribute('tabindex');el.removeAttribute('role');el.removeAttribute('aria-label');el.removeAttribute('aria-describedby');
+      if(el.lastChild.className==='say')el.removeChild(el.lastChild)});
+    $('saidA').innerHTML='';
+    mark(k);
+  }
+  void root.offsetWidth;root.classList.remove('instant');
+
+  // then the one motion that matters: the redesign building back from the outcome
+  await c.wait(1700);
+  $('cmpB').classList.remove('pre');
+  await c.wait(450);
+  goal.classList.remove('pre');goal.classList.add('lit');goal.classList.add('ring');
+  await c.wait(350);outl.classList.remove('pre');
+  await c.wait(900);
+  for(var i=nb.length-1;i>=0;i--){nb[i].classList.remove('pre');await c.wait(280)}
+  await c.wait(300);$('resB').classList.remove('pre');
+  await c.wait(300);$('note').classList.remove('pre');
+}
+
+function chrome(i){
+  $('pos').textContent=i+' of '+N;
+  [].forEach.call($('dots').children,function(d,k){d.setAttribute('aria-current',k===i-1?'true':'false')});
+  $('back').disabled=i===1&&!JOIN.prev;$('next').textContent=i===N&&!JOIN.next?'Start over':'Next';
+}
+function go(i,opts){
+  opts=opts||{};var skip=!!opts.skip||reduce;var changed=i!==scene;
+  scene=i;run++;var my=run;window.__done=false;chrome(i);
+  var s=SC[i-1],c=ctx(my,skip);
+  function body(){
+    if(my!==run)return;
+    root.classList.add('instant');root.dataset.scene=i;
+    if(s.zoom)root.dataset.zoom='1';else{delete root.dataset.zoom;Zc=null}
+    root.dataset.kind=s.kind||(s.zoom?'zoom':'ex');awaiting=null;$('chA').classList.remove('pick');$('saidA').innerHTML='';
+    if(s.hl){h1.innerHTML=s.h.replace(s.hl,'<b class="hl'+(skip?' go':'')+'" id="hlw">'+s.hl+'</b>');
+      if(!skip)setTimeout(function(){if(my===run&&$('hlw'))$('hlw').classList.add('go')},900)}
+    else h1.textContent=s.h;
+    $('note').textContent=s.src||'';$('note').className='note'+(s.src?' pre':'');
+    h1.classList.remove('out');
+    (s.kind==='intro'?intro(c):s.kind==='outro'?outro(c):s.zoom?zoomOut(c,s):example(c,s,i)).then(function(){if(my!==run)return;
+      if(skip){void root.offsetWidth;requestAnimationFrame(function(){root.classList.remove('instant')})}
+      window.__done=true}).catch(function(){});
+  }
+  if(changed&&!skip&&h1.textContent){h1.classList.add('out');setTimeout(body,300)}
+  else body();
+}
+// Next before a pick shows the usual choice, so nobody gets stuck
+$('next').onclick=function(){if(awaiting)return awaiting();if(scene===N&&JOIN.on)return JOIN.end();go(scene===N?1:scene+1)};
+$('back').onclick=function(){if(scene>1)go(scene-1);else if(JOIN.prev)JOIN.post('prev')};
+$('replay').onclick=function(){go(scene)};
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();if(awaiting)awaiting();else if(scene<N)go(scene+1);else if(JOIN.next)JOIN.post('next')}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();if(scene>1)go(scene-1);else if(JOIN.prev)JOIN.post('prev')}
+  else if(e.key==='r'||e.key==='R'){go(scene)}
+});
+var lastW=window.innerWidth,rz;
+window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rz);rz=setTimeout(function(){go(scene,{skip:true})},150)});
+window.__go=go;window.__S=S;window.__awaiting=function(){return !!awaiting};
+if(JOIN.last)go(N,{skip:true});else go(1);
+})();
+</script>
+</body>
+</html>

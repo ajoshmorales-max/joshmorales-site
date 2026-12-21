@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forget everything you knew: Learnings from 2026, and how to accelerate with AI in 2027 | Josh Morales</title>
+<meta name="description" content="A short visual essay by Josh Morales: why handing people AI tools did not change the numbers, and what redesigning the work looks like.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Josh Morales">
+<meta property="og:title" content="Forget everything you knew: Learnings from 2026, and how to accelerate with AI in 2027">
+<meta property="og:description" content="Why handing people AI tools did not change the numbers, and what redesigning the work looks like.">
+<meta property="og:url" content="https://joshmorales.ai/blog/forget-everything-you-knew/">
+<meta property="og:image" content="https://joshmorales.ai/blog/forget-everything-you-knew/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Forget everything you knew: Learnings from 2026, and how to accelerate with AI in 2027. A short visual essay by Josh Morales.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joshmorales.ai/blog/forget-everything-you-knew/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{--paper:#EFE8DA;--ink:#0E1220;--sun:#E6B52C;--ink-2:#565C6E;--line:#C9C0AE;--sans:"Inter",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif}
+body.night{--paper:#0E1220;--ink:#EFE8DA;--ink-2:#9BA0B0;--line:#2C3248}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;
+  display:flex;flex-direction:column;height:100vh;height:100dvh;transition:background-color .7s ease,color .7s ease}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.grain{position:relative;overflow:hidden}
+.grain::after{content:"";position:absolute;inset:-200px;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.strip{flex:none}
+.in{max-width:var(--mw,1180px);margin:0 auto;padding:0 44px}
+.bar{height:50px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);transition:border-color .7s}
+.where{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where b{font-weight:600;color:var(--ink);transition:color .7s}
+.segs{display:flex;gap:4px;flex:none}
+.segs button{width:26px;height:24px;display:grid;place-items:center}
+.segs button::before{content:"";width:100%;height:3px;border-radius:3px;background:var(--line);transition:background-color .3s}
+.segs button.seen::before{background:var(--ink);opacity:.38}
+.segs button[aria-current="true"]::before{background:var(--ink)}
+.view{flex:1;min-height:0;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent;transition:opacity .25s ease}
+/* the line that carries the reader from one part to the next */
+.bridge{position:absolute!important;inset:0;display:grid;place-items:center;padding:0 44px 9vh;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;cursor:pointer;outline:0}
+.bridge.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.bridge p{font-family:var(--serif);font-style:italic;font-size:clamp(25px,3.1vw,38px);line-height:1.22;letter-spacing:-.005em;max-width:19em;text-align:center;text-wrap:balance;transform:translateY(8px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.bridge.on p{transform:none}
+/* the lead-in to the timeline part: the mustard marker runs on under the sentence, across the page, to the finish-line circle.
+   The line and the circle sit exactly where the timeline and its outcome circle are about to appear. */
+.bridge .bl,.bridge .bg{display:none}
+.bridge.draw{display:block;padding:0;--x0:44px;--x1:calc(100% - 96px);--y:56%;--gs:52px;--gap:46px}
+.bridge.draw p{position:absolute;left:var(--x0);bottom:calc(100% - var(--y) + var(--gap));width:min(19em,calc(100% - var(--x0)*2));max-width:none;text-align:left}
+.bridge.draw .bl{display:block;position:absolute;left:var(--x0);top:var(--y);width:calc(var(--x1) - var(--x0));height:10px;margin-top:-5px}
+.bridge.draw .bl i{display:block;height:100%;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.5s cubic-bezier(.6,0,.2,1)}
+.bridge.draw .bl.go i{transform:scaleX(1)}
+.bridge.draw .bg{display:grid;place-items:center;position:absolute;left:var(--x1);top:var(--y);width:var(--gs);height:var(--gs);margin-top:calc(var(--gs)/-2);
+  border-radius:50%;border:2px dashed var(--ink);background:var(--paper);transition:background-color .45s,border-color .45s,opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.bridge .bg svg{width:46%;height:46%;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bridge .bg.pre{opacity:0;transform:scale(.6)}
+.bridge .bg.lit{background:var(--sun);border:2px solid var(--ink)}
+.bridge .bg::before,.bridge .bg::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--sun);opacity:0;pointer-events:none}
+.bridge .bg.ring::before{animation:ring 1.5s ease-out 1}
+.bridge .bg.ring::after{animation:ring 1.5s ease-out .4s 1}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(var(--ring,2.5))}}
+/* the lead-in that closes out the "why": one sentence in two breaths. The second half arrives with the mustard line that runs across the page */
+.bridge .big{display:none}
+.bridge.shift>p{display:none}
+.bridge.shift .big{display:block;position:relative;font-family:var(--serif);font-style:italic;font-size:clamp(35px,4.9vw,66px);line-height:1.1;letter-spacing:-.016em;max-width:15em;
+  text-align:center;text-wrap:balance;padding-bottom:.42em;opacity:0;transform:translateY(.16em) scale(.96);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.bridge.shift .big .late{opacity:0;transition:opacity .5s ease}
+.bridge.shift .big i{position:absolute;left:50%;bottom:0;width:100vw;margin-left:-50vw;height:10px;background:var(--sun);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .95s cubic-bezier(.65,0,.2,1)}
+.bridge.shift.b1 .big{opacity:1;transform:none}
+.bridge.shift.b2 .big .late{opacity:1}
+.bridge.shift.b2 .big i{transform:scaleX(1)}
+.bridge.still *{transition:none!important;animation:none!important}
+/* the lead-in to the close: the gap itself. Two lines leave one point; what AI can do curves away, businesses using it creeps along,
+   the space between them fills in, and the question lands under it. Same chart as "Keeping up with AI", without its numbers. */
+.bridge .gp{display:none}
+.bridge.gap{grid-template-rows:auto auto;align-content:center;row-gap:clamp(26px,5.5vh,48px)}
+.bridge.gap .gp{display:block;grid-row:1;position:relative;width:min(700px,100%);height:clamp(160px,32vh,270px);--gut:176px}
+.gp svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.gp .wedge{fill:#E4DCCB}
+.gp .base{stroke:var(--ink);stroke-width:1.5}
+.gp .can{fill:none;stroke:var(--sun);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.gp .use{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.gp .ec{fill:var(--sun);stroke:var(--ink);stroke-width:2}
+.gp .eu{fill:var(--ink)}
+.gp .lab{position:absolute;left:calc(100% - var(--gut) + 20px);transform:translateY(-50%);font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap;transition:opacity .6s ease}
+.gp .lab.pre{opacity:0}
+.bridge.gap p{grid-row:2;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.bridge.gap.q p{opacity:1;transform:none}
+@media (max-width:800px){
+  .bridge.gap .gp{--gut:114px;height:clamp(150px,27vh,230px)}
+  .gp .can{stroke-width:4}
+  .gp .use{stroke-width:2.5}
+  .gp .lab{left:calc(100% - var(--gut) + 13px);font-size:12.5px;white-space:normal;width:calc(var(--gut) - 13px);text-wrap:balance}
+  .bridge.draw{--x0:18px;--x1:calc(100% - 56px);--gs:38px;--gap:34px;--ring:1.8}
+  .bridge.draw .bl{height:8px;margin-top:-4px}
+  .bridge.shift .big i{height:8px}
+  .in{padding:0 18px}
+  .bar{height:38px}
+  .where{font-size:12px}
+  .segs{gap:3px}
+  .segs button{width:20px}
+  .bridge{padding:0 26px 12vh}
+}
+@media (max-width:440px){.segs button{width:16px}}
+</style>
+</head>
+<body>
+<div class="strip grain">
+  <div class="in" id="in"><div class="bar">
+    <span class="where"><b id="name"></b></span>
+    <nav class="segs" id="segs" aria-label="Parts"></nav>
+  </div></div>
+</div>
+<div class="view">
+  <iframe id="f" title="Forget everything you knew: Learnings from 2026, and how to accelerate with AI in 2027"></iframe>
+  <div class="bridge grain" id="bridge" tabindex="-1" aria-live="polite"><div class="gp" id="gp" aria-hidden="true"><svg id="gsvg"></svg><span class="lab pre" id="glC">Rate&nbsp;of&nbsp;AI advancement</span><span class="lab pre" id="glU">Rate&nbsp;of&nbsp;AI implementation</span></div><div class="big" id="big"><span id="bigt"></span><i aria-hidden="true"></i></div><p id="bp"></p>
+    <div class="bl" id="bl" aria-hidden="true"><i></i></div>
+    <div class="bg pre" id="bg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
+  </div>
+</div>
+<script>
+(function(){
+// file, name of the part, the part's own frame width (so the strip lines up with it), the line that leads into it,
+// how that line arrives ('draw', 'shift'), and for 'shift' the two halves of its one sentence
+var S=[
+ ['open?lo=1&hi=4','Learnings from 2026',1180,''],
+ ['s3','The 2026 results',1080,''],
+ ['open?lo=5&hi=5','Looking ahead to 2027',1180,''],
+ ['s1','One workflow, two ways',1180,'Rebuilding starts with seeing the work differently. Here\u2019s one way to start.','draw'],
+ ['s2','A whole year of it',1180,'Now picture a whole year of redesigning versus plugging in.'],
+ ['why','Keeping up with AI',1180,'So why hasn\u2019t everyone redesigned already?'],
+ ['s4','Plug-in versus redesign',1180,'','shift','Stuck on prompt tricks, most teams plugged AI into their old steps','and never redesigned the work.'],
+ ['s5','The human\u2019s side of it',1180,'Redesign the work, and the human\u2019s part of it changes too.'],
+ ['s6','Closing the gap',1180,'So who closes the gap?','gap']
+];
+var HOLD=2600;
+var $=function(id){return document.getElementById(id)};
+var f=$('f'),bridge=$('bridge'),cur=-1,first=true,tick=0,skipBridge=null;
+S.forEach(function(s,i){
+  var b=document.createElement('button');
+  b.setAttribute('aria-label','Part '+(i+1)+': '+s[1]);b.title=s[1];
+  b.onclick=function(){if(i!==cur)load(i)};$('segs').appendChild(b);
+});
+function reveal(){if(skipBridge)return;bridge.classList.remove('on');f.style.opacity=1;f.style.pointerEvents='';try{f.contentWindow.focus()}catch(e){}}
+function load(i,at,lead){
+  if(i<0||i>=S.length)return;
+  cur=i;var my=++tick;skipBridge=null;
+  $('name').textContent=S[i][1];
+  $('in').style.setProperty('--mw',S[i][2]+'px');
+  document.body.classList.remove('night');
+  [].forEach.call($('segs').children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false');b.classList.toggle('seen',k<i)});
+  try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  var url=S[i][0]+(S[i][0].indexOf('?')<0?'?':'&')+'i='+(i+1)+'&n='+S.length+(at?'&at=last':'');
+  function nav(){if(my!==tick)return;skipBridge=null;try{f.contentWindow.location.replace(url)}catch(e){f.src=url}}
+  if(first){first=false;f.style.opacity=0;f.src=url;return}
+  f.style.opacity=0;f.style.pointerEvents='none';
+  bridge.classList.remove('draw','shift','b1','b2','gap','q');gapDraw=null;
+  if(lead&&S[i][3]&&S[i][4]==='draw')drawIn(i,my,url);
+  else if(lead&&S[i][4]==='shift')shiftIn(i,my,nav);
+  else if(lead&&S[i][4]==='gap')gapIn(i,my,nav);
+  else if(lead&&S[i][3]){
+    // hold the lead-in line on an empty page, then open the part; a click or a key moves on sooner
+    var t;skipBridge=function(){clearTimeout(t);nav()};
+    $('bp').textContent=S[i][3];
+    setTimeout(function(){if(my!==tick)return;bridge.classList.add('on');try{bridge.focus()}catch(e){}},230);
+    t=setTimeout(function(){if(my===tick&&skipBridge)skipBridge()},230+Math.max(HOLD,S[i][3].length*45));   // a longer line holds longer
+  } else { bridge.classList.remove('on'); setTimeout(nav,230) }
+}
+// The lead-in in two breaths: the first half of the sentence, then the second half with the mustard line under it. A click or a key moves on sooner.
+function shiftIn(i,my,nav){
+  var T=[];
+  function later(fn,ms){T.push(setTimeout(function(){if(my===tick)fn()},ms))}
+  skipBridge=function(){T.forEach(clearTimeout);nav()};
+  $('bigt').textContent=S[i][5]+' ';$('bp').textContent='';
+  var late=document.createElement('span');late.className='late';late.textContent=S[i][6];$('bigt').appendChild(late);
+  bridge.classList.add('still','shift');void bridge.offsetWidth;bridge.classList.remove('still');
+  later(function(){bridge.classList.add('on');try{bridge.focus()}catch(e){}},230);
+  if(reduce){later(function(){bridge.classList.add('still','b1')},230);later(function(){bridge.classList.add('b2')},2600);later(function(){if(skipBridge)skipBridge()},5300);return}
+  later(function(){bridge.classList.add('b1')},330);
+  later(function(){bridge.classList.add('b2')},2300);
+  later(function(){if(skipBridge)skipBridge()},5400);
+}
+// The lead-in that shows which gap is meant. Both lines start together: what AI can do doubles about every 3.61 months (about 10 times in the year),
+// businesses using it goes from 17.3% to 25.0% in the year (the same figures as the earlier chart, not printed here).
+// The space between them fills in as they go; then the question lands. A click or a key moves on sooner.
+var gapDraw=null;
+function gapIn(i,my,nav){
+  var gp=$('gp'),svg=$('gsvg'),lc=$('glC'),lu=$('glU'),NS='http://www.w3.org/2000/svg',T=[],live=true,at=0,G;
+  var CAN=function(m){return Math.pow(2,m/3.61)},USE=function(m){return 1+(25.0/17.3-1)*m/12},TOP=CAN(12);
+  function later(fn,ms){T.push(setTimeout(function(){if(my===tick&&live)fn()},ms))}
+  function build(){
+    svg.innerHTML='';
+    var W=gp.clientWidth,H=gp.clientHeight,pw=W-(parseFloat(getComputedStyle(gp).getPropertyValue('--gut'))||170),top=12;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+    G={H:H,X:function(m){return m/12*pw},Y:function(v){return H-(v-1)/(TOP-1)*(H-top)},
+       wedge:el('path',{'class':'wedge'}),base:el('line',{'class':'base',x1:0,x2:pw,y1:H,y2:H}),
+       use:el('path',{'class':'use'}),can:el('path',{'class':'can'}),eu:el('circle',{'class':'eu',r:5}),ec:el('circle',{'class':'ec',r:7})};
+  }
+  function draw(m){
+    at=m;var X=G.X,Y=G.Y,n=Math.max(2,Math.ceil(m*8)),a=[],b=[];
+    for(var k=0;k<=n;k++){var t=m*k/n;a.push(X(t).toFixed(1)+' '+Y(CAN(t)).toFixed(1));b.push(X(t).toFixed(1)+' '+Y(USE(t)).toFixed(1))}
+    G.can.setAttribute('d','M'+a.join('L'));G.use.setAttribute('d','M'+b.join('L'));
+    G.wedge.setAttribute('d','M'+a.join('L')+'L'+b.reverse().join('L')+'Z');
+    G.ec.setAttribute('cx',X(m));G.ec.setAttribute('cy',Y(CAN(m)));G.eu.setAttribute('cx',X(m));G.eu.setAttribute('cy',Y(USE(m)));
+    // each label sits beside the end of its own line, and the two never touch
+    var yc=Math.max(lc.offsetHeight/2,Y(CAN(12))),yu=Math.min(Y(USE(12)),G.H-lu.offsetHeight/2+4);
+    lc.style.top=yc+'px';lu.style.top=yu+'px';
+  }
+  gapDraw=function(){if(live&&my===tick){build();draw(at)}};
+  skipBridge=function(){live=false;gapDraw=null;T.forEach(clearTimeout);nav()};
+  $('bp').textContent=S[i][3];lc.className=lu.className='lab pre';
+  bridge.classList.add('still','gap');build();draw(0);void bridge.offsetWidth;bridge.classList.remove('still');
+  later(function(){bridge.classList.add('on');try{bridge.focus()}catch(e){}},230);
+  if(reduce){draw(12);lc.className=lu.className='lab';later(function(){bridge.classList.add('still','q')},230);later(function(){if(skipBridge)skipBridge()},4800);return}
+  later(function(){
+    var MS=2300,t0=performance.now();
+    (function f(t){if(!live||my!==tick)return;var k=Math.min(1,Math.max(0,(t-t0)/MS));draw(12*k);
+      if(k<1)requestAnimationFrame(f);else{lc.classList.remove('pre');lu.classList.remove('pre')}})(t0);
+  },650);
+  later(function(){bridge.classList.add('q')},3350);
+  later(function(){if(skipBridge)skipBridge()},5900);
+}
+window.addEventListener('resize',function(){if(gapDraw)gapDraw()});
+// The lead-in that draws. The part loads behind the line, unseen, so the line and the circle can be laid over
+// the place where its timeline and outcome circle sit; then the line gives way to the timeline itself.
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawIn(i,my,url){
+  var bl=$('bl'),bg=$('bg'),loaded=false,wantOut=false,done=false,placed=false,T=[];
+  function later(fn,ms){T.push(setTimeout(function(){if(my===tick&&!done)fn()},ms))}
+  function place(){
+    // where the timeline row and its circle are, in the part that is waiting behind
+    try{
+      var d=f.contentWindow.document,row=d.getElementById('row'),g=row.querySelector('.goal'),r=row.getBoundingClientRect();
+      var y=r.top+r.height/2,gs=g.offsetWidth,x1=r.left+g.offsetLeft;
+      if(!(r.width>0)||y<140||y>bridge.clientHeight-40)return;
+      bridge.style.setProperty('--x0',r.left+'px');bridge.style.setProperty('--x1',x1+'px');
+      bridge.style.setProperty('--y',y+'px');bridge.style.setProperty('--gs',gs+'px');placed=true;
+    }catch(e){}
+  }
+  function finish(){
+    if(done||my!==tick)return;
+    if(!loaded){wantOut=true;return}
+    T.forEach(clearTimeout);done=true;skipBridge=null;
+    if(placed){try{var w=f.contentWindow;w.__go(1);w.document.querySelector('#row .goal').classList.remove('pre')}catch(e){}}
+    reveal();
+  }
+  ['--x0','--x1','--y','--gs'].forEach(function(k){bridge.style.removeProperty(k)});
+  bridge.classList.add('still');bl.className='bl';bg.className='bg pre';
+  $('bp').textContent=S[i][3];
+  skipBridge=finish;
+  var began=false;
+  function begin(){
+    if(began||my!==tick||done)return;began=true;
+    if(loaded)place();
+    bridge.classList.add('draw');void bridge.offsetWidth;bridge.classList.remove('still');
+    bridge.classList.add('on');try{bridge.focus()}catch(e){}
+    if(reduce){bridge.classList.add('still');bl.classList.add('go');bg.className='bg lit';later(finish,4800);return}
+    // the sentence gets a beat to itself, then the circle, then the line that runs to it
+    later(function(){bg.classList.remove('pre')},1500);
+    later(function(){bl.classList.add('go')},1900);
+    later(function(){bg.classList.add('lit');bg.classList.add('ring')},3350);
+    later(finish,4800);
+  }
+  f.addEventListener('load',function on(){f.removeEventListener('load',on);if(my!==tick)return;loaded=true;if(wantOut)finish();else begin()});
+  setTimeout(function(){
+    if(my!==tick)return;
+    try{f.contentWindow.location.replace(url)}catch(e){f.src=url}
+    setTimeout(begin,900);                      // a slow connection still gets its line, in a standard place
+  },230);
+}
+bridge.addEventListener('click',function(){if(skipBridge)skipBridge()});
+f.addEventListener('load',reveal);
+window.addEventListener('message',function(e){
+  if(e.source!==f.contentWindow||!e.data)return;
+  var m=e.data.join;
+  if(m==='ready')return reveal();
+  if(skipBridge)return;                       // the old part is still in the frame while a lead-in line shows
+  if(m==='next')load(cur+1,false,true);
+  else if(m==='prev')load(cur-1,true);
+  else if(m==='restart')load(0);
+  else if(m==='night')document.body.classList.add('night');
+  else if(m==='day')document.body.classList.remove('night');
+});
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(skipBridge){if(/^(ArrowRight|PageDown|Enter| )$/.test(e.key)){e.preventDefault();skipBridge()}return}
+  if(/^(ArrowRight|ArrowLeft|PageDown|PageUp)$/.test(e.key)){e.preventDefault();f.contentWindow.postMessage({join:'key',key:e.key},'*')}
+});
+window.__shell={load:load,cur:function(){return cur},bridging:function(){return !!skipBridge}};
+var h=parseInt(location.hash.slice(1),10);
+load(h>=1&&h<=S.length?h-1:0);
+})();
+</script>
+</body>
+</html>

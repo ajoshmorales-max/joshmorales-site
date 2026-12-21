@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI is moving faster than most people can keep up with</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="new.css">
+<style>
+/* One picture: two lines from the same starting point. What AI can do curves away upward;
+   how many businesses use it creeps along the floor. The space between them is the point. */
+.stage{padding-top:clamp(18px,4.5vh,44px)}
+.know{max-width:860px}
+.plot{position:relative;height:clamp(170px,calc(100vh - 452px),320px);--gut:214px}
+.plot svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.plot .gap{fill:var(--paper-2)}
+.plot .base{stroke:var(--ink);stroke-width:1.5}
+.plot .can{fill:none;stroke:var(--sun);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.plot .use{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.plot .end{transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:50% 50%}
+.plot .end.pre{opacity:0;transform:scale(.3)}
+.plot .end.c{fill:var(--sun);stroke:var(--ink);stroke-width:2}
+.plot .end.u{fill:var(--ink)}
+.plot .lab{position:absolute;left:calc(100% - var(--gut) + 22px);transform:translateY(-50%);transition:opacity .6s ease}
+.plot .lab.pre{opacity:0}
+.plot .lab b{display:block;font-family:var(--serif);font-weight:500;font-size:46px;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.plot .lab span{display:block;margin-top:5px;font-size:14px;font-weight:600;line-height:1.25}
+.plot .lab.u b{font-size:30px}
+.axis{display:flex;justify-content:space-between;margin-top:9px;padding-right:var(--gut,214px)}
+.know{--gut:214px}
+/* 2: one reader, one book, one year. The mustard book is the one that lands on the pile in "The human's side of it".
+   The reader goes through it a line at a time. Over their head a new model lands on a steady beat, one block for each
+   of the year's 29 releases, and the pile ends the year far bigger than the reader has pages behind them. */
+[data-scene="2"] .stage{padding-top:clamp(10px,2.4vh,26px)}
+.pile{position:relative;max-width:860px;height:var(--H);
+  --H:clamp(250px,calc(100vh - 446px),372px);--bw:150px;--bh:clamp(96px,calc(var(--H)*.34),108px);--gx:3px;--top:24px;
+  --pitch:calc((var(--H) - var(--bh) - var(--top))/10);
+  --kw:calc((var(--bw)*2 - var(--gx)*2)/3);--x0:calc(var(--kw)/4 + 4px);--n:0}
+.pile .floor{position:absolute;left:0;bottom:0;height:1.5px;width:calc(var(--bw)*2 + var(--x0)*2);background:var(--ink)}
+/* the pile: three blocks to a row, each row a quarter-block off the one under it, the way things get stacked in a hurry */
+.pile .mk{position:absolute;width:var(--kw);height:calc(var(--pitch) - var(--gx));background:var(--sun);
+  left:calc(var(--x0) + var(--c)*(var(--kw) + var(--gx)) + var(--s)*var(--kw)/4 + var(--j));
+  bottom:calc(var(--bh) + var(--row)*var(--pitch) + 1.5px);
+  --fall:calc(var(--H) - var(--bh) - (var(--row) + 1)*var(--pitch))}
+.pile .mk.pre{opacity:0}
+.pile .mk.drop{animation:drop .5s both}
+@keyframes drop{
+  0%{opacity:0;transform:translateY(calc(-1*var(--fall)));animation-timing-function:cubic-bezier(.5,0,1,.75)}
+  14%{opacity:1}
+  76%{transform:none;animation-timing-function:ease-out}
+  87%{transform:translateY(-3px);animation-timing-function:ease-in}
+  100%{transform:none}}
+/* the count rides beside the top of the pile, the way the labels ride the ends of the lines in the chart before */
+.pile .lab{position:absolute;left:calc(var(--x0) + var(--bw)*2 + var(--kw)/4 + 22px);
+  bottom:min(calc(var(--bh) + var(--n)*var(--pitch)/3),calc(var(--H) - 42px));transform:translateY(50%);
+  transition:opacity .6s ease,bottom .35s ease}
+.pile .lab.pre{opacity:0}
+.pile .lab b{display:block;font-family:var(--serif);font-weight:500;font-size:46px;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pile .lab span{display:block;margin-top:5px;font-size:14px;font-weight:600;line-height:1.25}
+/* the book. Shut, it is the same object as the one in the later pile: mustard, a hairline for the spine, its name low on the cover */
+.bk{position:absolute;left:var(--x0);bottom:1.5px;width:calc(var(--bw)*2);height:var(--bh)}
+.bk .half{position:absolute;top:0;width:var(--bw);height:100%;background:var(--sun);border:1.5px solid var(--ink)}
+.bk .half.L{left:0;border-right:0;transform-origin:100% 50%;transform:scaleX(0)}
+.bk .half.R{left:var(--bw);border-left:0;opacity:0}
+.bk.open .half.L{transform:none;transition:transform .42s cubic-bezier(0,.1,.35,1) .32s}
+.bk.open .half.R{opacity:1}
+.bk .pg{position:absolute;top:4px;bottom:4px;background:var(--paper);border:1.5px solid var(--ink);padding:10px 12px 0}
+.bk .L .pg{left:4px;right:0;border-right-width:.75px}
+.bk .R .pg{left:0;right:4px;border-left-width:.75px}
+.bk .pg b{display:block;font-size:11.5px;font-weight:600;line-height:1;white-space:nowrap;margin-bottom:8px}
+.bk .pg i{display:block;height:6px;background:var(--line);margin-bottom:7px;transition:background-color .35s}
+.bk .R .pg i:first-child{margin-top:1px}
+.bk .pg i.got{background:var(--ink)}
+.bk .pg em{position:absolute;bottom:6px;font-style:normal;font-size:10.5px;font-weight:600;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bk .L .pg em{left:12px}
+.bk .R .pg em{right:12px}
+/* a page on its way over: it closes on the spine from the right, then opens out from the spine on the left */
+.bk .leaf{visibility:hidden;transform:scaleX(0);z-index:1}
+.bk .R .leaf{transform-origin:0 50%}
+.bk .L .leaf{transform-origin:100% 50%}
+.bk .leaf.on{visibility:visible;transform:none}
+.bk .leaf.out{visibility:visible;transform:scaleX(0);transition:transform .45s cubic-bezier(.5,0,1,.85)}
+.bk .leaf.in{visibility:visible;transform:none;transition:transform .45s cubic-bezier(0,.15,.4,1)}
+.bk .cv{position:absolute;left:var(--bw);top:0;width:var(--bw);height:100%;z-index:2;background:var(--sun);color:var(--ink);border:1.5px solid var(--ink);
+  box-shadow:inset 5px 0 0 var(--sun),inset 6.5px 0 0 var(--ink);display:flex;align-items:flex-end;padding:0 0 9px 12px;font-size:11.5px;font-weight:600;line-height:1.25;
+  transform-origin:0 100%;transform:translateX(9px) rotate(3deg);transition:opacity .35s ease,transform .6s cubic-bezier(.3,1.45,.5,1)}
+.bk .cv.pre{opacity:0;transform:translate(9px,-30px) rotate(8deg)}
+.bk.open .cv{transform:scaleX(0);transition:transform .32s cubic-bezier(.5,0,1,.85)}
+/* the reader, sitting at the foot of the spine: the same small figure as everywhere else, legs folded */
+.rdr{position:absolute;left:calc(var(--x0) + var(--bw));bottom:1.5px;width:0;height:0;z-index:3;transform:scale(1.2);transform-origin:50% 100%}
+.rdr i{position:absolute;display:block;background:var(--ink)}
+.rdr .lg{left:-17px;bottom:0;width:34px;height:8px;border-radius:4px}
+.rdr .bd{left:-8.5px;bottom:5px;width:17px;height:22px;border-radius:8px 8px 3px 3px}
+.rdr .hd{left:-8.5px;bottom:29px;width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}
+/* on a desktop the pile stands beside the words at full height, instead of squeezing in under them */
+@media (min-width:1160px) and (min-height:740px){
+  #root{position:relative}
+  [data-scene="2"] .head{max-width:548px}
+  [data-scene="2"] h1{font-size:54px}
+  .pile{position:absolute;right:44px;bottom:104px;width:532px;max-width:none;
+    --H:clamp(500px,calc(100vh - 196px),660px);--bw:168px;--bh:148px;--gx:4px;--top:30px}
+  .pile .lab{width:112px}
+  .pile .lab b{font-size:60px}
+  .pile .lab span{font-size:15px}
+  .bk .pg{padding:14px 16px 0}
+  .bk .pg b{font-size:14px;margin-bottom:12px}
+  .bk .pg i{height:8px;margin-bottom:10px}
+  .bk .pg em{font-size:12px;bottom:8px}
+  .bk .cv{font-size:14px;padding:0 0 12px 16px}
+  .rdr{transform:scale(1.55)}
+}
+@media (max-width:760px){
+  [data-scene="2"] .stage{padding-top:14px}
+  .pile{--H:clamp(240px,calc(100vh - 384px),440px);--bw:96px;--bh:clamp(84px,calc(var(--H)*.34),108px);--gx:2.5px;--top:20px}
+  .rdr{transform:none}
+  .bk .cv{font-size:10.5px;padding-left:11px}
+  .bk .pg{padding:8px 9px 0}
+  .bk .pg b{font-size:9.5px;margin-bottom:8px}
+  .bk .pg i{height:5px;margin-bottom:6px}
+  .bk .pg em{font-size:9.5px;bottom:5px}
+  .bk .L .pg em{left:9px}
+  .bk .R .pg em{right:9px}
+  .pile .lab{left:calc(var(--x0) + var(--bw)*2 + var(--kw)/4 + 12px);right:0}
+  .pile .lab b{font-size:32px}
+  .pile .lab span{font-size:12px;margin-top:3px}
+  .know{--gut:114px}
+  .plot{--gut:114px;height:clamp(150px,calc(100vh - 500px),320px)}
+  .plot .can{stroke-width:4}
+  .plot .use{stroke-width:2.5}
+  .plot .lab{left:calc(100% - var(--gut) + 13px)}
+  .plot .lab b{font-size:32px}
+  .plot .lab.u b{font-size:23px}
+  .plot .lab span{font-size:12px;margin-top:3px}
+}
+</style>
+</head>
+<body>
+<div class="frame" id="root" data-scene="1">
+  <div class="top"><span><b>Keeping up with AI.</b> Why not everyone redesigns</span><span id="pos">1 of 2</span></div>
+
+  <header class="head">
+    <h1 class="swap" id="h1"></h1>
+    <p class="deck swap" id="deck"></p>
+  </header>
+
+  <main class="stage" aria-live="polite">
+    <div class="sc" data-s="1">
+      <div class="know">
+        <div class="plot" id="plot" role="img" aria-label="Two lines from the same starting point over one year. The rate of AI advancement curves up to about 10 times where it started. The rate of AI implementation, the share of businesses using AI, rises to about 1.4 times and stays close to the floor. The gap between them is wide and still widening.">
+          <svg id="svg" aria-hidden="true"></svg>
+          <div class="lab c" id="labC"><b><span id="nC" style="display:inline;font:inherit;margin:0">1.0</span>×</b><span>Rate&nbsp;of&nbsp;AI advancement</span></div>
+          <div class="lab u" id="labU"><b><span id="nU" style="display:inline;font:inherit;margin:0">1.0</span>×</b><span>Rate&nbsp;of&nbsp;AI implementation</span></div>
+        </div>
+        <div class="axis cap" data-a id="axis"><span>November 2025</span><span>November 2026</span></div>
+      </div>
+    </div>
+    <div class="sc" data-s="2">
+      <div class="pile" id="pile" role="img" aria-label="A person sits reading a book called How to prompt, a line at a time. Over their head, new AI models land one after another and pile up. By the end of the year the pile holds 29 new flagship models, and the reader is on pages 6 and 7.">
+        <div class="floor" aria-hidden="true"></div>
+        <div id="mks" aria-hidden="true"></div>
+        <div class="bk" id="bk" aria-hidden="true">
+          <div class="half L"><div class="pg" id="pgL"></div><div class="pg leaf" id="lfL"></div></div>
+          <div class="half R"><div class="pg" id="pgR"></div><div class="pg leaf" id="lfR"></div></div>
+          <div class="cv pre" id="cv">How to prompt</div>
+        </div>
+        <div class="rdr" aria-hidden="true"><i class="lg"></i><i class="bd"></i><i class="hd"></i></div>
+        <div class="lab pre" id="labM" aria-hidden="true"><b id="nM">0</b><span>New flagship models</span></div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Scenes">
+    <span class="note" id="note"></span>
+    <div class="dots" id="dots"></div>
+    <div class="btns">
+      <button class="btn ghost" id="replay">Replay</button>
+      <button class="btn" id="back">Back</button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+  </nav>
+</div>
+
+<script src="join.js"></script>
+<script src="new.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)},root=$('root');
+var plot=$('plot'),svg=$('svg'),NS='http://www.w3.org/2000/svg';
+// Both lines start at 1 and share one plain linear scale. What AI can do follows the measured trend: the length of task
+// it can finish doubles about every 3.61 months, so 2^(12/3.61), about 10 times, in the year.
+// Businesses using it runs straight between two survey readings a year apart: 17.3% and 25.0%.
+var DOUBLE=3.61,CAN=function(m){return Math.pow(2,m/DOUBLE)},USE_END=25.0/17.3,USE=function(m){return 1+(USE_END-1)*m/12},TOP=CAN(12);
+var G;
+function build(){
+  svg.innerHTML='';
+  var W=plot.clientWidth,H=plot.clientHeight,gut=parseFloat(getComputedStyle(plot).getPropertyValue('--gut'))||200,pw=W-gut,top=14;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+  G={pw:pw,X:function(m){return m/12*pw},Y:function(v){return H-(v-1)/(TOP-1)*(H-top)},H:H,
+     gap:el('path',{'class':'gap'}),base:el('line',{'class':'base',x1:0,x2:pw,y1:H,y2:H}),
+     use:el('path',{'class':'use'}),can:el('path',{'class':'can'}),
+     eu:el('circle',{'class':'end u pre',r:5}),ec:el('circle',{'class':'end c pre',r:7})};
+}
+// draw both lines, and the space between them, as far as month m
+function draw(m){
+  var X=G.X,Y=G.Y,n=Math.max(2,Math.ceil(m*8)),a=[],b=[];
+  for(var k=0;k<=n;k++){var t=m*k/n;a.push(X(t).toFixed(1)+' '+Y(CAN(t)).toFixed(1));b.push(X(t).toFixed(1)+' '+Y(USE(t)).toFixed(1))}
+  G.can.setAttribute('d','M'+a.join('L'));G.use.setAttribute('d','M'+b.join('L'));
+  G.gap.setAttribute('d','M'+a.join('L')+'L'+b.reverse().join('L')+'Z');
+  G.ec.setAttribute('cx',X(m));G.ec.setAttribute('cy',Y(CAN(m)));G.eu.setAttribute('cx',X(m));G.eu.setAttribute('cy',Y(USE(m)));
+  $('nC').textContent=CAN(m)>=9.95?'10':CAN(m).toFixed(1);$('nU').textContent=USE(m).toFixed(1);
+  // the two labels ride beside the ends of their lines, and never sit on top of each other
+  var yc=Math.max(30,Y(CAN(m))),yu=Y(USE(m)),lc=$('labC'),lu=$('labU'),min=(lc.offsetHeight+lu.offsetHeight)/2+10;
+  yu=Math.min(yu,G.H-lu.offsetHeight/2+4);if(yu-yc<min)yc=yu-min;
+  lc.style.top=yc+'px';lu.style.top=yu+'px';
+}
+
+// 2: the book and the pile. 29 new flagship model versions came out in 2026 (through December 15), one block each.
+// The source gives counts and no dated list, so the blocks carry no names or dates and land on one even beat.
+var N=29,BEAT=250,pile=$('pile'),bk=$('bk'),cv=$('cv'),pgL=$('pgL'),pgR=$('pgR'),lfL=$('lfL'),lfR=$('lfR'),labM=$('labM'),mks=[];
+(function(){var J=[1,-2,2,0,-1,2,-2,1,0,2,-1,-2,1,0,2,-1,1,-2,0,2,-2,1,-1,0,2,-2,1,0,-1];
+  for(var k=0;k<N;k++){var m=document.createElement('i'),r=Math.floor(k/3);m.className='mk pre';
+    m.style.setProperty('--row',r);m.style.setProperty('--c',k%3);m.style.setProperty('--s',r%2?1:-1);m.style.setProperty('--j',J[r]*1.5+'px');
+    $('mks').appendChild(m);mks.push(m)}})();
+// the picture takes the room the page really has under the words, so nothing is pushed off a short or narrow screen
+function fit(){
+  if(root.dataset.scene!=='2')return;
+  pile.style.removeProperty('--H');
+  var want=pile.offsetHeight;
+    var spare=window.innerHeight-root.getBoundingClientRect().bottom;   // the frame is at least a screen tall; more means it overflows
+  if(spare<0)pile.style.setProperty('--H',Math.max(190,want+spare)+'px');
+}
+window.addEventListener('resize',fit);
+function count(n){pile.style.setProperty('--n',n);$('nM').textContent=n}
+// the pages the reader gets to in the year; a left page has three lines under its running head, a right page four
+var PG=[[2,3],[4,5],[6,7]],END=4;
+function page(n,left,read){var w=left?[80,58,70]:[84,66,78,52],h=left?'<b>How to prompt</b>':'';
+  for(var k=0;k<w.length;k++)h+='<i'+(k<read?' class="got"':'')+' style="width:'+w[k]+'%"></i>';return h+'<em>'+n+'</em>'}
+function spread(s,read){pgL.innerHTML=page(PG[s][0],true,Math.min(3,read));pgR.innerHTML=page(PG[s][1],false,Math.max(0,read-3))}
+function line(k){var l=k<3?pgL.querySelectorAll('i')[k]:pgR.querySelectorAll('i')[k-3];if(l)l.classList.add('got')}
+async function turn(c,s){
+  lfR.innerHTML=page(PG[s][1],false,4);lfR.className='pg leaf on';pgR.innerHTML=page(PG[s+1][1],false,0);
+  void lfR.offsetWidth;lfR.className='pg leaf out';
+  await c.wait(460);
+  lfR.className='pg leaf';lfL.innerHTML=page(PG[s+1][0],true,0);void lfL.offsetWidth;lfL.className='pg leaf in';
+  await c.wait(470);
+  pgL.innerHTML=page(PG[s+1][0],true,0);lfL.className='pg leaf';
+}
+// the reader's pace: a line about every quarter second, a page turned when both pages are done
+async function reading(c){
+  for(var s=0;s<PG.length;s++){
+    var last=s===PG.length-1,n=last?END:7;
+    for(var k=0;k<n;k++){await c.wait(last?330:265);line(k)}
+    if(!last){await c.wait(240);await turn(c,s);await c.wait(120)}
+  }
+}
+// the frontier's pace: one new model on every beat
+async function landing(c){
+  for(var k=0;k<N;k++){
+    mks[k].className='mk drop';
+    (function(k){c.wait(380).then(function(){count(k+1)},function(){})})(k);
+    await c.wait(BEAT);
+  }
+  await c.wait(420);
+}
+
+Scenes([
+ {h:'AI is moving faster than most people can keep up with.',
+  d:'New tools and abilities show up every few weeks. Most people know the few they\u2019ve tried, so they force every new problem to fit those. Seeing a new way to do the work takes knowing what AI can do today.',
+  note:'AI advancement: trend from METR, Q4 2026 capability update, task length doubling roughly every 3.61 months. AI implementation: US Census Bureau, Business Trends and Outlook Survey, 17.3% to 25.0% of US businesses in a year.',
+  play:async function(c){
+    build();
+    if(c.skip){draw(12);G.ec.classList.remove('pre');G.eu.classList.remove('pre');$('labC').classList.remove('pre');$('labU').classList.remove('pre');c.settle();c.show('axis');return}
+    $('labC').classList.add('pre');$('labU').classList.add('pre');
+    draw(0);
+    c.settle();
+    await c.wait(500);c.show('axis');
+    await c.wait(500);
+    G.ec.classList.remove('pre');G.eu.classList.remove('pre');$('labC').classList.remove('pre');$('labU').classList.remove('pre');
+    await c.wait(900);
+    // a year passes, at an even pace: the two lines leave the same point and the space between them opens
+    var MS=4200;
+    await new Promise(function(res,rej){var t0=performance.now();(function f(t){
+      if(!c.alive())return rej(0);var k=Math.min(1,(t-t0)/MS);draw(12*k);if(k<1)requestAnimationFrame(f);else res()})(t0)});
+    await c.wait(500);
+  }},
+ {h:'While most people were still learning prompt tricks, new flagship models came out every 12 days and made those tricks unnecessary.',
+  d:'Handing everyone a copilot was a start, but few people have time to keep up with the frontier on top of their job.',
+  note:'29 new flagship model versions from six labs in 2026, through December 15. DEV.co, AI Model Release Timeline.',
+  play:async function(c){
+    lfL.className=lfR.className='pg leaf';fit();
+    if(c.skip){ // the end of the year: 29 on the pile, the reader part-way down page 7
+      bk.className='bk open';cv.className='cv';spread(PG.length-1,END);
+      mks.forEach(function(m){m.className='mk'});count(N);labM.className='lab';c.settle();return}
+    bk.className='bk';cv.className='cv pre';spread(0,0);mks.forEach(function(m){m.className='mk pre'});count(0);labM.className='lab pre';
+    c.settle();
+    await c.wait(650);cv.classList.remove('pre');        // the book lands beside the reader, as it does on the later pile
+    await c.wait(1350);bk.classList.add('open');           // and they open it
+    await c.wait(1050);labM.classList.remove('pre');
+    await c.wait(300);
+    await Promise.all([landing(c),reading(c)]);            // the year: the two paces side by side
+    await c.wait(600);
+  }}
+]);
+})();
+</script>
+</body>
+</html>

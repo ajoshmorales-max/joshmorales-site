@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forget everything you knew: Learnings from 2026, and how to accelerate with AI in 2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="new.css">
+<style>
+/* 1: everything people picked up in 2026 fills the page, the title lands on it, and one mustard sweep clears it down to the 2027 dot */
+/* one title, one size, set in the middle of the page with the dot right under it */
+[data-scene="1"].frame{display:flex;flex-direction:column}
+[data-scene="1"] .head{margin-top:auto;padding-top:20px}
+[data-scene="1"] .stage{align-self:stretch;margin-bottom:auto;padding:clamp(20px,4.4vh,38px) 0 20px}
+[data-scene="1"] h1{font-size:clamp(46px,min(7vw,11.4vh),88px);line-height:1.02;letter-spacing:-.022em;max-width:none;text-wrap:balance}
+h1 .tt{display:block;transition:opacity .1s linear,transform .24s cubic-bezier(.2,1.2,.4,1);transform-origin:0 30%}
+h1 .tt.pre{opacity:0;transform:scale(1.14)}
+h1 .t2 i{font-style:normal;transition:opacity .3s ease}
+h1 .t2 i.pre{opacity:0}
+[data-scene="1"] .head{position:relative;z-index:3}
+.years{max-width:860px}
+.years .row{margin-left:-10px}
+.years .goal{z-index:2}
+.junk,.flood{position:fixed;left:0;right:0;top:0;bottom:var(--nb,70px);overflow:hidden;pointer-events:none}
+.junk{z-index:1}
+.junk .ln{position:absolute;left:50%;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.junk .it{flex:none;font-size:16px;line-height:1.25;padding:13px 18px;transition:opacity .08s linear,transform .2s cubic-bezier(.3,1.5,.5,1)}
+.junk .it.pre{opacity:0;transform:scale(.6)}
+.junk .me{background:var(--ink);color:var(--paper);border-radius:18px 18px 4px 18px}
+.junk .bot{background:var(--paper-2);border-radius:18px 18px 18px 4px}
+.junk .tip{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink);font-family:var(--serif);font-style:italic;font-size:18px;padding:11px 18px 12px}
+.junk .tab{background:var(--line);font-size:14px;font-weight:600;padding:14px 16px;border-radius:11px 11px 0 0}
+.junk .tab::after{content:"\00d7";margin-left:14px;font-weight:400}
+/* the title lands on a clear patch of the page, and the sweep takes the patch along with the rest */
+.junk .patch{position:absolute;background:var(--paper)}
+.flood{z-index:2;background:var(--sun);visibility:hidden}
+.years #y27 em{position:absolute;left:100%;top:50%;margin:-.6em 0 0 14px;font-style:normal;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;transition:opacity .35s ease}
+.years #y27 em.pre{opacity:0}
+.by{margin-top:22px;font-size:14px;color:var(--ink-2)}
+.by b{color:var(--ink);font-weight:600}
+
+/* 2: everyone gets a chatbot */
+.crowd{max-width:760px}
+.crowd .ppl{display:flex;justify-content:space-between;align-items:flex-end;height:96px;border-bottom:1.5px solid var(--ink);padding:0 3%}
+.crowd .p{position:relative;width:18px;height:42px;flex:none}
+.crowd .p .walker{left:9px;bottom:0;opacity:1}
+.crowd .p u{position:absolute;left:10px;bottom:50px;width:30px;height:24px;background:var(--sun);border-radius:9px 9px 9px 2px;
+  opacity:0;transform:translateY(-22px);transition:opacity .35s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.crowd .p u.in{opacity:1;transform:none}
+.crowd .hand{display:block;margin-top:16px}
+
+/* 3: the two numbers */
+.two{max-width:860px}
+.stat{display:grid;grid-template-columns:190px 1fr;gap:6px 28px;align-items:end;padding:22px 0 24px;border-top:1px solid var(--line)}
+.stat:last-child{border-bottom:1px solid var(--line)}
+.stat .n{font-family:var(--serif);font-size:84px;line-height:.86;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.5em;letter-spacing:0;margin-left:2px}
+.stat p{font-family:var(--serif);font-size:25px;line-height:1.16;text-wrap:balance;padding-bottom:4px}
+.stat .track{grid-column:1/-1;position:relative;height:14px;margin-top:12px}
+.stat .track::before{content:"";position:absolute;inset:0;border:1.5px dashed var(--line)}
+.stat .track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--sun);transition:width 1.3s cubic-bezier(.6,0,.2,1)}
+.stat.co .track i{background:var(--ink)}
+
+/* 4 and 5: a plain line of steps, and the person carrying the work along it */
+.road{max-width:760px}
+.road .above{position:relative;height:104px}
+.road .row .blk{flex:1;transition:background-color .6s,box-shadow .6s,opacity .6s}
+.road .row .blk.ghost{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.carrier{position:absolute;left:0;bottom:3px;width:0;height:0;will-change:transform}
+.carrier .walker{left:0;bottom:0;opacity:1}
+.carrier .pk{position:absolute;left:-13px;width:26px;height:22px;display:grid;place-items:center;font-size:10px;font-weight:600;letter-spacing:.02em;
+  transition:opacity .3s,transform .55s cubic-bezier(.3,1.5,.5,1)}
+.carrier .pk.w{bottom:49px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.carrier .pk.a{bottom:74px;background:var(--sun);color:var(--ink)}
+.carrier .pk.a.pre{opacity:0;transform:translateY(-34px)}
+.road .hand{display:block;margin-top:16px}
+
+/* 5: the same row of steps with AI sat on top, taken apart and rebuilt as a different, smaller shape with the mustard through its middle */
+.re{position:relative;max-width:760px;--rg:10px;height:calc(var(--bar)*2 + var(--rg))}
+.re i{position:absolute;display:block}
+.re .rb{background:var(--ink);transition:left 1.25s cubic-bezier(.65,0,.2,1),top 1.25s cubic-bezier(.65,0,.2,1),width 1.25s cubic-bezier(.65,0,.2,1),opacity .7s ease}
+.re.up .rb{transition:top 1s cubic-bezier(.4,0,.3,1)}
+.re .rc{background:var(--sun);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.02em;
+  transition:left 1.25s cubic-bezier(.65,0,.2,1),top 1.25s cubic-bezier(.65,0,.2,1),opacity .35s ease .95s}
+.re.up .rc{transition:top 1s cubic-bezier(.4,0,.3,1)}
+.re .rm{background:var(--sun);transform:scale(0);transition:transform .7s cubic-bezier(.6,0,.2,1) 1s}
+.re .rm.h{transform:scaleX(0)}
+.re .rm.v{transform:scaleY(0)}
+.re.new .rm{transform:none}
+
+/* 5: the headline itself. A mustard marker behind the new answer, a line through the old one */
+h1 .strike .w{position:relative;white-space:nowrap}
+h1 .strike .w::after{content:"";position:absolute;left:-.05em;right:-.05em;top:56%;height:max(3px,.06em);background:var(--ink);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .22s linear;transition-delay:calc(var(--i)*.2s)}
+h1 .strike .w.sp::after{right:-.3em}
+h1 .strike.go .w::after{transform:scaleX(1)}
+h1 .then{transition:opacity .8s ease}
+h1 .then.pre{opacity:0}
+h1 .hl{font-weight:700;padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/0% .66em;transition:background-size .85s cubic-bezier(.6,0,.2,1)}
+h1 .hl.go{background-size:100% .66em}
+
+@media (max-width:760px){
+  [data-scene="1"] h1{font-size:min(12.3vw,6.4vh,54px)}
+  .years #y27 em{font-size:14px;margin-left:11px}
+  .by{margin-top:18px;font-size:13px}
+  .junk .ln{gap:8px}
+  .junk .it{font-size:14px;padding:11px 14px}
+  .junk .tip{font-size:16px;padding:9px 14px 10px}
+  .junk .tab{font-size:12.5px;padding:12px 13px}
+  .crowd .ppl{height:84px;padding:0 2%}
+  .crowd .p u{width:24px;height:19px;left:8px;bottom:48px}
+  .stat{grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 0 18px}
+  .stat .n{font-size:56px}
+  .stat p{font-size:19px;padding-bottom:1px}
+  .stat .track{height:12px;margin-top:10px}
+  .road .above{height:98px}
+  .re{--rg:8px}
+}
+</style>
+</head>
+<body>
+<div class="frame" id="root" data-scene="1">
+  <div class="top"><span><b>Learnings from 2026 on AI</b></span><span id="pos">1 of 5</span></div>
+
+  <header class="head">
+    <h1 class="swap" id="h1"></h1>
+    <p class="deck swap" id="deck"></p>
+  </header>
+
+  <main class="stage" aria-live="polite">
+    <div class="sc" data-s="1">
+      <div class="years">
+        <div class="junk" id="junk" aria-hidden="true"></div>
+        <div class="flood" id="flood" aria-hidden="true"></div>
+        <div class="row" id="row1" role="img" aria-label="Chat bubbles, prompt tips and browser tabs from 2026 fill the page, then a mustard sweep clears it, leaving the 2027 dot">
+          <div class="goal" id="y27"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><em id="y27l">2027</em></div>
+        </div>
+        <p class="by" data-a id="by">A short visual essay by <b>Josh Morales</b></p>
+      </div>
+    </div>
+
+    <div class="sc" data-s="2">
+      <div class="crowd">
+        <div class="ppl" id="ppl" aria-label="A row of people, each handed a chatbot"></div>
+        <span class="hand" data-a id="hope">Everybody waited for the results to follow.</span>
+      </div>
+    </div>
+
+    <div class="sc" data-s="4">
+      <div class="two">
+        <div class="stat" data-a id="stA">
+          <div class="n"><span id="nA">0</span><small>%</small></div>
+          <p>of people surveyed say AI improved their own productivity.</p>
+          <div class="track"><i id="tA"></i></div>
+        </div>
+        <div class="stat co" data-a id="stB">
+          <div class="n"><span id="nB">0</span><small>%</small></div>
+          <p>of companies see any profit impact from it.</p>
+          <div class="track"><i id="tB"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc" data-s="3">
+      <div class="road" id="road4">
+        <div class="above">
+          <div class="carrier" id="car">
+            <span class="pk a pre" id="pka">AI</span><span class="pk w"></span>
+            <div class="walker" id="cw"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div>
+          </div>
+        </div>
+        <div class="row" id="row4"></div>
+        <span class="hand" data-a id="carry">Same steps. One more thing to carry.</span>
+      </div>
+    </div>
+
+    <div class="sc" data-s="5">
+      <div class="re" id="re" role="img" aria-label="The row of steps with AI sat on top comes apart and is rebuilt as a smaller, different shape with AI running through the middle of it"></div>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Scenes">
+    <span class="note" id="note"></span>
+    <div class="dots" id="dots"></div>
+    <div class="btns">
+      <button class="btn ghost" id="replay">Replay</button>
+      <button class="btn" id="back">Back</button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+  </nav>
+</div>
+
+<script src="join.js"></script>
+<script src="new.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+var WALK='<div class="walker"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div>';
+
+// 2: nine people
+var chips=[];
+for(var i=0;i<9;i++){var p=document.createElement('div');p.className='p';p.innerHTML=WALK+'<u></u>';$('ppl').appendChild(p);chips.push(p.lastChild)}
+
+// 4 and 5: six plain steps and the outcome
+function road(id){var r=$(id),b=[];for(var i=0;i<6;i++){var d=document.createElement('div');d.className='blk';r.appendChild(d);b.push(d)}
+  var g=document.createElement('div');g.className='goal';g.innerHTML=CHECK;g.setAttribute('aria-label','The outcome');r.appendChild(g);return{b:b,g:g}}
+var R4=road('row4');
+// 1: what 2026 left on the screen, laid in rows that run off both sides of the page. m: what you typed, b: what came back, t: a tip, w: a tab
+var JUNK=[['w','New chat (14)'],['m','Act as a world-class marketer'],['t','Prompt tip #7: Be specific'],['b','Great question!'],['w','Copilot training'],['m','Make it shorter'],
+ ['t','50 prompts to try today'],['b','Here\u2019s a revised version'],['m','Think step by step'],['w','Untitled chat'],['t','Always give it a role'],['m','No, shorter'],['w','AI tools list'],
+ ['b','You\u2019re absolutely right'],['t','The perfect prompt formula'],['m','Try again'],['w','Prompt library'],['b','Certainly!'],['m','You are an expert analyst'],['t','Prompt tip #23: Say please'],['w','New chat (15)']];
+var CLS={m:'me',b:'bot',t:'tip',w:'tab'},junk=$('junk'),flood=$('flood');
+function litter(pre){
+  var W=innerWidth,small=W<=760,rh=small?52:64,H=innerHeight-Math.round(innerHeight-document.querySelector('.nav').getBoundingClientRect().top),n=Math.ceil(H/rh),all=[],q=0;
+  junk.parentNode.style.setProperty('--nb',(innerHeight-H)+'px');junk.innerHTML='';
+  for(var r=0;r<n;r++){
+    var l=document.createElement('div'),w=0;l.className='ln';l.style.top=(r*rh+(H-n*rh)/2)+'px';l.style.height=rh+'px';junk.appendChild(l);
+    var k=r*8%JUNK.length;
+    while(l.offsetWidth<W+(small?190:260)&&w<24){var j=JUNK[(k+w)%JUNK.length],e=document.createElement('span');e.className='it '+CLS[j[0]];e.textContent=j[1];l.appendChild(e);w++}
+    l.style.marginLeft=(-l.offsetWidth/2+(r%2?1:-1)*(small?34:52))+'px';
+    [].forEach.call(l.children,function(e){var b=e.getBoundingClientRect();if(b.right>0&&b.left<W)all.push(e)});
+  }
+  // they arrive in no particular order, the same way every time
+  all.sort(function(a,b){return (a.o=a.o||(q=(q*73+41)%997))-(b.o=b.o||(q=(q*73+41)%997))});
+  if(pre)all.forEach(function(e){e.classList.add('pre')});
+  return all;
+}
+// 5: six steps and the AI box, then the four that are left, built around the mustard
+var re=$('re'),RB=[],RC,RH,RV;
+(function(){function mk(c,t){var e=document.createElement('i');e.className=c;if(t)e.textContent=t;re.appendChild(e);return e}
+  RH=mk('rm h');RV=mk('rm v');for(var i=0;i<6;i++)RB.push(mk('rb'));RC=mk('rc','AI')})();
+var LIFT=[.5,.18,.92,.34,.74,.08],SLOT=[0,-1,1,2,-1,3];   // how far each step lifts; which corner it lands in (-1: it is not needed any more)
+function rebuild(st){
+  var W=re.clientWidth,H=re.clientHeight,g=parseFloat(getComputedStyle(re).getPropertyValue('--rg'))||10,bar=(H-g)/2,y0=H-bar,gap=W<500?2:3,bw=(W-gap*5)/6;
+  var cw=26,ch=22,S=H,mid=(S-g)/2;
+  re.classList.toggle('up',st===1);re.classList.toggle('new',st===2);
+  function put(e,l,t,w,h,o){e.style.left=l+'px';e.style.top=t+'px';if(w!=null)e.style.width=w+'px';if(h!=null)e.style.height=h+'px';e.style.opacity=o==null?1:o}
+  RB.forEach(function(b,i){
+    var x=i*(bw+gap);
+    if(st===0)put(b,x,y0,bw,bar);
+    else if(st===1)put(b,x,y0-LIFT[i]*y0,bw,bar);
+    else if(SLOT[i]<0)put(b,mid/2,mid/2+g/2,bar,bar,0);
+    else put(b,(SLOT[i]%2)*(bar+g),(SLOT[i]>>1)*(bar+g),bar,bar);
+  });
+  var cx=bw+gap+(bw-cw)/2;
+  if(st===0)put(RC,cx,y0-ch,cw,ch);
+  else if(st===1)put(RC,cx,y0-LIFT[1]*y0-ch-9,cw,ch);
+  else put(RC,(S-cw)/2,(S-ch)/2,cw,ch,0);
+  put(RH,0,mid,S,g);put(RV,mid,0,g,S);
+}
+var car=$('car'),cw=$('cw');
+function xOf(el,f){var r=el.getBoundingClientRect(),o=$('road4').getBoundingClientRect();return r.left-o.left+r.width*f}
+async function walkTo(c,x,ms){
+  if(c.skip){car.style.transition='none';car.style.transform='translateX('+x+'px)';return}
+  cw.classList.add('walking');car.style.transition='transform '+ms+'ms linear';car.style.transform='translateX('+x+'px)';
+  await c.wait(ms);cw.classList.remove('walking');
+}
+function count(c,el,to,ms){
+  if(c.skip){el.textContent=to;return}
+  var t0=performance.now();(function f(t){if(!c.alive())return;var k=Math.min(1,(t-t0)/ms);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(f)})(t0);
+}
+
+function fixStrike(){var x=document.getElementById('h5x');if(!x)return;var ws=x.querySelectorAll('.w');
+  for(var k=0;k<ws.length-1;k++){ws[k].classList.toggle('sp',ws[k+1].offsetTop===ws[k].offsetTop)}}
+addEventListener('resize',fixStrike);if(document.fonts)document.fonts.ready.then(fixStrike);
+
+Scenes([
+ {h:'Forget everything you knew: Learnings from 2026, and how to accelerate with AI in 2027',
+  d:'',
+  note:'Use Next to move through it.',
+  play:async function(c){
+    var g=$('y27'),lab=$('y27l'),end=c.skip;
+    // one title. Its first four words land on the clutter; the rest of the same line reads on once the page is clear
+    $('h1').innerHTML='<span class="tt'+(end?'':' pre')+'" id="tt"><span id="t1">Forget everything you knew:</span> <span class="t2" id="t2">'+
+      'Learnings from 2026, and how to accelerate with AI in 2027'.split(' ').map(function(w){return '<i'+(end?'':' class="pre"')+'>'+w+'</i>'}).join(' ')+'</span></span>';
+    g.className='goal'+(end?' lit':' pre');lab.className=end?'':'pre';
+    flood.style.cssText='';junk.innerHTML='';
+    if(end)return c.show('by');
+    // about three and a half seconds from the first bubble to the last word: quicker than any other scene
+    var all=litter(true),n=all.length;
+    c.settle();
+    await c.wait(150);
+    for(var i=0;i<12;i++){all.slice(Math.floor(i*n/12),Math.floor((i+1)*n/12)).forEach(function(e){e.classList.remove('pre')});await c.wait(48)}
+    await c.wait(170);
+    var tt=$('tt'),jt=junk.getBoundingClientRect();tt.style.transition='none';tt.style.transform='none';
+    [].forEach.call($('t1').getClientRects(),function(q){var e=document.createElement('div'),x=Math.round(q.height*.1);e.className='patch';
+      e.style.cssText='left:'+(q.left-x)+'px;top:'+(q.top-jt.top)+'px;width:'+(q.width+x*2)+'px;height:'+q.height+'px';junk.appendChild(e)});
+    tt.style.transform='';void tt.offsetWidth;tt.style.transition='';tt.classList.remove('pre');
+    await c.wait(720);
+    // the sweep: mustard runs across the page and takes everything but the title with it
+    var fl=flood.getBoundingClientRect(),d=g.getBoundingClientRect(),cx=d.left+g.offsetWidth/2-fl.left,cy=d.top+d.height/2-fl.top;
+    flood.style.visibility='visible';flood.style.clipPath='inset(0 100% 0 0)';void flood.offsetWidth;
+    flood.style.transition='clip-path .4s cubic-bezier(.6,0,.3,1)';flood.style.clipPath='inset(0 0 0 0)';
+    await c.wait(430);
+    // and closes down to the one dot
+    junk.innerHTML='';
+    var R=Math.ceil(Math.hypot(Math.max(cx,fl.width-cx),Math.max(cy,fl.height-cy)));
+    flood.style.transition='none';flood.style.clipPath='circle('+R+'px at '+cx+'px '+cy+'px)';void flood.offsetWidth;
+    flood.style.transition='clip-path .55s cubic-bezier(.5,0,.15,1)';flood.style.clipPath='circle('+(g.offsetWidth/2)+'px at '+cx+'px '+cy+'px)';
+    await c.wait(560);
+    g.style.transition='none';g.className='goal lit ring';void g.offsetWidth;flood.style.visibility='hidden';g.style.transition='';
+    lab.className='';
+    var ws=$('t2').children;for(var k=0;k<ws.length;k++){ws[k].className='';await c.wait(34)}
+    await c.wait(60);c.show('by');
+    await c.wait(450);
+  }},
+ {h:'In 2026, every employee got handed a chatbot and was urged to learn how to prompt.',
+  d:'Everywhere you looked, from small businesses to large enterprises, users were given AI tools and prompt training. Business leaders learned to use chatbots and figured they could accelerate their business productivity by learning and implementing AI tools quickly.',
+  play:async function(c){
+    chips.forEach(function(u){u.className=''});
+    c.settle();
+    await c.wait(700);
+    for(var i=0;i<chips.length;i++){chips[i].className='in';await c.wait(170)}
+    await c.wait(700);c.show('hope');
+    await c.wait(500);
+  }},
+ {h:'AI became a digital transformation initiative that handed people one more thing to learn and manage.',
+  d:'It felt like the technology was adapting to them. In reality, it was one more tool to learn and fit into the day, and people still carried the work from step to step.',
+  play:async function(c){
+    $('pka').className='pk a pre';R4.g.className='goal';
+    car.style.transition='none';car.style.transform='translateX('+xOf(R4.b[0],0)+'px)';
+    c.settle();
+    await c.wait(900);
+    await walkTo(c,xOf(R4.b[1],1),1500);
+    await c.wait(250);$('pka').className='pk a';
+    await c.wait(1000);
+    await walkTo(c,xOf(R4.b[5],1),3400);
+    await walkTo(c,xOf(R4.g,.5),300);
+    R4.g.classList.add('lit');
+    await c.wait(500);c.show('carry');
+    await c.wait(500);
+  }},
+ {h:'AI got plugged in. People got faster. Most companies never saw it.',
+  d:'',
+  note:'McKinsey, The state of AI in 2026.',
+  play:async function(c){
+    $('tA').style.width=$('tB').style.width='0';$('nA').textContent=$('nB').textContent='0';
+    c.settle();
+    await c.wait(500);c.show('stA');
+    await c.wait(350);$('tA').style.width='80%';count(c,$('nA'),80,1300);
+    await c.wait(1900);c.show('stB');
+    await c.wait(350);$('tB').style.width='37%';count(c,$('nB'),37,1300);
+    await c.wait(1500);
+  }},
+ {h:'In 2027, companies that rebuild their work around AI will pull ahead of those still adding it on top.',
+  d:'',
+  play:async function(c){
+    rebuild(0);
+    // the headline plays first: the old answer is struck out word by word, then "rebuild" is marked
+    var on=c.skip?' go':'';
+    $('h1').innerHTML='In 2027, companies that <b class="hl'+on+'" id="h5m">rebuild</b> their work around AI will pull ahead of those still <span class="strike'+on+'" id="h5x">'+
+      'adding it on top'.split(' ').map(function(w,i,a){return '<span class="w'+(i<a.length-1?' sp':'')+'" style="--i:'+i+'">'+w+'</span>'}).join(' ')+'</span>.';
+    fixStrike();
+    c.settle();
+    await c.wait(2100);$('h5x').classList.add('go');
+    // the steps lift apart once the old answer is gone, and come back as a different shape as "rebuild" is marked
+    await c.wait(1500);rebuild(1);
+    await c.wait(1000);$('h5m').classList.add('go');
+    await c.wait(450);rebuild(2);
+    await c.wait(2100);
+  }}
+]);
+})();
+</script>
+</body>
+</html>

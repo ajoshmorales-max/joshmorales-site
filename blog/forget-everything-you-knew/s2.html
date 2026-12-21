@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom out: what a redesign gives back</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --paper:#EFE8DA; --paper-2:#E4DCCB; --ink:#0E1220; --ink-2:#565C6E; --line:#C9C0AE;
+  --sun:#E6B52C;
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --step:clamp(27px,4.7vh,40px);
+  --ease:cubic-bezier(.7,0,.15,1);
+}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .5s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+ol,ul{list-style:none}
+
+
+.frame{min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:28px 44px 24px;display:grid;grid-template-rows:auto auto 1fr auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-2);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top b{font-weight:600;color:var(--ink)}
+
+.head{padding-top:40px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+/* the same mustard marker as "redesigning" in the opening's 2027 scene */
+h1 .hl{font-weight:700;padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/0% .66em;transition:background-size .85s cubic-bezier(.6,0,.2,1)}
+h1 .hl.go{background-size:100% .66em}
+.swap{transition:opacity .35s ease,transform .35s ease}
+.swap.out{opacity:0;transform:translateY(6px)}
+
+.stage{align-self:center;display:grid;grid-template-columns:270px 1fr;gap:40px;align-items:center;padding:18px 0 18px;min-width:0}
+.side{min-width:0}
+.side h2{font-family:var(--serif);font-weight:500;font-size:29px;line-height:1.14;letter-spacing:-.005em;text-wrap:balance;transition:opacity .6s,transform .6s}
+.side p{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:10px;text-wrap:pretty;transition:opacity .6s,transform .6s}
+.side .pre{opacity:0;transform:translateY(6px)}
+.key{display:inline-block;width:.6em;height:.6em;margin-right:.32em;background:var(--sun);vertical-align:.04em}
+.key.k2{background:var(--ink)}
+
+.view{position:relative;min-width:0}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view>*{position:absolute}
+.fade{opacity:0;transition:opacity .45s}
+.fade.show{opacity:1}
+
+/* close-up labels */
+.hrs{font-family:var(--serif);font-size:46px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;transform:translateY(-100%)}
+.task{font-size:14px;font-weight:600;white-space:nowrap}
+.gain{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;transform:translateX(-100%);padding:0 .22em;margin-left:.22em;background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/100% .66em}
+.bubble{transform:translate(-100%,-100%) translateY(6px) scale(.92);transform-origin:100% 100%;background:var(--sun);color:var(--ink);font-size:13px;font-weight:600;padding:7px 11px;border-radius:12px 12px 3px 12px;white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s}
+.bubble.show{opacity:1;transform:translate(-100%,-100%)}
+
+/* the year */
+.callout{font-family:var(--serif);font-style:italic;font-size:17px;white-space:nowrap;transform:translate(-50%,-100%)}
+.callout::after{content:"";position:absolute;left:50%;bottom:-11px;width:1.5px;height:8px;background:var(--ink)}
+.startnote{font-family:var(--serif);font-style:italic;font-size:17px;white-space:nowrap;transform:translate(-100%,-100%)}
+.cap{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.cap .key{width:.7em;height:.7em}
+.void{border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;transition:opacity .7s}
+.void .n{font-family:var(--serif);font-size:clamp(58px,7.4vw,92px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.void .w{font-family:var(--serif);font-style:italic;font-size:21px;margin-top:10px}
+.goal{width:52px;height:52px;border-radius:50%;border:2px dashed var(--ink);display:grid;place-items:center;background:var(--paper);opacity:0;transform:scale(.6);transition:background-color .45s,opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.goal svg{width:46%;height:46%;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.goal.in{opacity:1;transform:none}
+.goal.lit{background:var(--sun);border-style:solid}
+.goal::before,.goal::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--sun);opacity:0;pointer-events:none}
+.goal.ring::before{animation:ring 1.5s ease-out 2}
+.goal.ring::after{animation:ring 1.5s ease-out .4s 2}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.5)}}
+
+/* last scene */
+.duo{display:none;grid-column:1/-1;max-width:820px}
+[data-scene="4"] .duo{display:block}
+[data-scene="4"] .side,[data-scene="4"] .view{display:none}
+.q{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:24px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q.show{opacity:1;transform:none}
+.q canvas{display:block;width:176px;height:112px}
+.q small{display:block;font-size:14px;font-weight:600}
+.q p{font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin-top:6px}
+.q .cap2{font-size:14px;color:var(--ink-2);margin-top:8px}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.nav .note{font-size:12.5px;line-height:1.4;color:var(--ink-2);flex:1}
+.dots{display:flex;gap:4px;align-items:center}
+.dots button{width:22px;height:28px;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:8px;background:var(--line);transition:width .3s,background-color .3s}
+.dots button[aria-current="true"]::before{width:22px;background:var(--ink)}
+.btns{display:flex;gap:8px;flex:1;justify-content:flex-end}
+.btn{font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background-color .2s,color .2s,opacity .2s}
+.btn:hover{background:var(--paper-2)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:#3d3541}
+.btn:disabled{opacity:.3;cursor:default}
+.btn.ghost{box-shadow:none;color:var(--ink-2);padding:11px 12px}
+
+.instant *, .instant *::before, .instant *::after{transition:none!important;animation:none!important}
+
+@media (max-width:760px){
+  .frame{padding:16px 18px 14px}
+  .top{font-size:12px;padding-bottom:10px}
+  .head{padding-top:20px}
+  h1{font-size:31px;min-height:2.12em}
+  .stage{grid-template-columns:1fr;gap:14px;align-self:start;padding:14px 0 12px}
+  .view{order:1}.side{order:2;min-height:96px}
+  .side h2{font-size:23px}
+  .side p{font-size:14.5px;margin-top:6px}
+  .hrs{font-size:36px}
+  .task,.gain{font-size:13px}
+  .callout,.startnote{font-size:15px}
+  .cap{font-size:12px}
+  .void .n{font-size:58px}
+  .void .w{font-size:18px;margin-top:6px}
+  .goal{width:40px;height:40px}
+  .q{padding:18px 0}
+  .q{gap:14px}
+  .q canvas{width:88px;height:80px}
+  .q p{font-size:24px}
+  .q small{font-size:13px}
+  .q .cap2{font-size:13px;margin-top:6px}
+  .nav{flex-wrap:wrap;padding-top:10px;gap:8px}
+  .nav .note{order:3;flex-basis:100%;text-align:center;font-size:11.5px}
+  .btns{flex:none}
+  .btn{padding:10px 16px;font-size:14px}
+  .btn.ghost{padding:10px 8px}
+}
+@media (max-height:700px) and (min-width:761px){.head{padding-top:22px}}
+</style>
+</head>
+<body>
+<div class="frame" id="root" data-scene="1">
+  <div class="top"><span><b>Zoom out.</b> What each approach gives back in a year</span><span id="pos">1 of 4</span></div>
+
+  <header class="head">
+    <h1 class="swap" id="h1"></h1>
+  </header>
+
+  <main class="stage" aria-live="polite">
+    <div class="side">
+      <h2 id="sh"></h2>
+      <p id="sp"></p>
+    </div>
+    <div class="view" id="view">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="hrs fade" id="hrs"><span id="hnum">5</span> hours</div>
+      <div class="bubble" id="bubble">a chatbot helps</div>
+      <div class="task fade" id="task">Write the quote</div>
+      <div class="gain fade" id="gain">3.5 hours back</div>
+      <div class="callout fade" id="callout">The task you were just looking at</div>
+      <div class="startnote fade" id="startnote">Start from the outcome</div>
+      <div class="void fade" id="void"><div><div class="n" id="vnum">0</div><div class="w">hours a year, given back</div></div></div>
+      <div class="goal" id="goal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
+      <div class="cap fade" id="cap"></div>
+    </div>
+    <div class="duo">
+      <div class="q" id="qA"><canvas id="tA" aria-hidden="true"></canvas><div><small>Plugging AI in</small><p>About 280 hours back.</p><div class="cap2">Most of the year is still there.</div></div></div>
+      <div class="q" id="qB"><canvas id="tB" aria-hidden="true"></canvas><div><small>Redesigning for the outcome</small><p>About 1,900 hours back.</p><div class="cap2">About one full&#8209;time person&rsquo;s year.</div></div></div>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Scenes">
+    <span class="note">Sample numbers, same workflow as before.</span>
+    <div class="dots" id="dots"></div>
+    <div class="btns">
+      <button class="btn ghost" id="replay">Replay</button>
+      <button class="btn" id="back">Back</button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+  </nav>
+</div>
+
+<script src="join.js"></script>
+<script>
+(function(){
+// the sample workflow from the opening section: 8 steps, 40 working hours per request.
+// h = hours, p = hours once a chatbot helps. 50 requests a year = 2,000 hours.
+var STEPS=[{h:3},{h:6},{h:5,p:4},{h:6},{h:5,p:1.5},{h:7},{h:6,p:5},{h:2}];
+var ROWS=50,HOURS=40,FI=4,FR=4;               // the close-up: step 5 of one request
+(function(){var x=0;STEPS.forEach(function(s){s.x=x;x+=s.h})})();
+var INK=[14,18,32],SUN=[230,181,44],PAPER='#EFE8DA',LINE='#C9C0AE';
+var COPY=[
+ {h:'Up close, handing off work to a chatbot looks like a big win for a task.'},
+ {h:'Now zoom out to the whole year.'},
+ {h:'Redesign the work, and the year opens up.',hl:'Redesign'},
+ {h:'Same work. Same AI. A very different year.'}
+];
+var N=4;
+var $=function(id){return document.getElementById(id)};
+var root=$('root'),h1=$('h1'),view=$('view'),cv=$('cv'),g=cv.getContext('2d');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var scene=0,run=0;
+var L={};                                       // layout, in CSS px
+var S={z:0,k:0,W:0,co:0};                       // z: 0 close-up .. 1 whole year; k: chatbot shave; W: clearing wave; co: callout
+
+for(var i=0;i<N;i++){(function(i){var d=document.createElement('button');d.setAttribute('aria-label','Scene '+(i+1));d.onclick=function(){go(i+1)};$('dots').appendChild(d)})(i)}
+
+function clamp(v){return v<0?0:v>1?1:v}
+function mix(a,b,t){return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'}
+function io(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function out(t){return 1-Math.pow(1-t,3)}
+
+function layout(){
+  var phone=window.innerWidth<=760;
+  var W=view.parentNode.clientWidth-(phone?0:310);
+  var gd=phone?40:52,gap=phone?10:16,top=phone?30:36,bot=phone?28:32;
+  var FH=phone?Math.max(230,Math.min(360,window.innerHeight-480)):Math.max(250,Math.min(380,window.innerHeight-452));
+  var FW=Math.min(phone?W-gd-gap:540,W-gd-gap);
+  var H=top+FH+bot;
+  view.style.height=H+'px';
+  W=view.clientWidth;
+  var dpr=Math.min(window.devicePixelRatio||1,2.5);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  L={W:W,H:H,dpr:dpr,FW:FW,FH:FH,hw:FW/HOURS,rh:FH/ROWS,gd:gd,
+     fx:Math.round((W-(FW+gap+gd))/2),fy:top,phone:phone};
+  L.gx=L.fx+FW+gap+gd/2;L.gy=L.fy+FH/2;
+  // close-up: the one task, centred
+  var bw=Math.min(W*(phone?.76:.8),620);
+  L.s0=bw/(STEPS[FI].h*L.hw);
+  L.bw=bw;L.bh=L.rh*L.s0;L.bx=(W-bw)/2;L.by=(H-L.bh)/2+6;
+  // where that task sits once the camera is all the way out
+  L.rx=L.fx+(STEPS[FI].x+STEPS[FI].h/2)*L.hw;L.ry=L.fy+(FR+.5)*L.rh;
+  place($('hrs'),L.bx,L.by-12);
+  place($('bubble'),L.bx+bw,L.by-14);
+  place($('task'),L.bx,L.by+L.bh+12);
+  place($('gain'),L.bx+bw,L.by+L.bh+12);
+  place($('callout'),Math.max(118,Math.min(W-118,L.rx)),L.fy-13);
+  place($('startnote'),L.fx+FW+gap+gd,L.fy-12);
+  place($('cap'),L.fx,L.fy+FH+11);
+  var v=$('void');v.style.left=L.fx+'px';v.style.top=L.fy+'px';v.style.width=(STEPS[7].x*L.hw-4)+'px';v.style.height=FH+'px';
+  place($('goal'),L.gx-gd/2,L.gy-gd/2);
+}
+function place(el,x,y){el.style.left=x+'px';el.style.top=y+'px'}
+
+// one drawing routine for the big view and the two small ones in the last scene
+function field(c,o,st){
+  var hw=o.hw,rh=o.rh,s=o.s,ox=o.ox,oy=o.oy;   // screen = world*s + offset
+  var rowPx=rh*s,gap=o.gap!=null?o.gap:Math.max(1,Math.min(3,rowPx*.055));
+  var rowA=clamp(st.z/.22),fieldA=clamp((st.z-.06)/.62);
+  var maxD=Math.sqrt(Math.pow(o.gx-o.x0,2)+Math.pow(o.FH/2,2));
+  for(var r=0;r<ROWS;r++){
+    var y=oy+r*rh*s;if(y>o.vh||y+rowPx<0)continue;
+    var dr=Math.abs(r-FR)/(ROWS-FR);
+    var ra=r===FR?1:clamp(fieldA*2.2-dr*1.2);
+    if(ra<=0)continue;
+    for(var i=0;i<8;i++){
+      var sp=STEPS[i],a=ra,k=1;
+      if(r===FR){ if(i===FI)k=st.k; else a=clamp(rowA*2-Math.abs(i-FI)/4) }
+      if(a<=0)continue;
+      var x=ox+sp.x*hw*s,w=sp.h*hw*s;if(x>o.vw||x+w<0)continue;
+      var dark=sp.p?(sp.h-(sp.h-sp.p)*k)/sp.h*w:w,col=mix(INK,INK,0),dx=0,dy=0;
+      if(st.W>0&&i<7){
+        var cx=o.x0+(sp.x+sp.h/2)*hw,cy=o.y0+(r+.5)*rh;
+        var ddx=o.gx-cx,ddy=o.gy-cy,d=Math.sqrt(ddx*ddx+ddy*ddy)/maxD;
+        var q=clamp((st.W*1.4-d)/.4);
+        if(q>=1)continue;
+        col=mix(INK,SUN,clamp(q/.3));a*=1-clamp((q-.3)/.7);
+        var m=q*q*9/(d*maxD||1);dx=ddx*m;dy=ddy*m;
+      }
+      c.globalAlpha=a;
+      c.fillStyle=col;c.fillRect(x+dx,y+dy,Math.max(.6,dark-(dark<w-.5?0:gap)),rowPx-gap);
+      if(dark<w-.5){c.fillStyle='rgb(230,181,44)';c.fillRect(x+dark+dx,y+dy,w-dark-gap,rowPx-gap)}
+    }
+  }
+  c.globalAlpha=1;
+}
+function draw(){
+  var c=g,d=L.dpr;
+  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,L.W,L.H);
+  var s=Math.exp(Math.log(L.s0)*(1-S.z));
+  var m=L.s0>1?(L.s0-s)/(L.s0-1):1;             // a true zoom about one fixed point
+  var px=L.W/2+(L.rx-L.W/2)*m,py=(L.by+L.bh/2)+(L.ry-(L.by+L.bh/2))*m;
+  var wx=(STEPS[FI].x+STEPS[FI].h/2)*L.hw,wy=(FR+.5)*L.rh;
+  field(c,{hw:L.hw,rh:L.rh,s:s,ox:px-wx*s,oy:py-wy*s,vw:L.W,vh:L.H,x0:L.fx,y0:L.fy,FH:L.FH,gx:L.gx,gy:L.gy},S);
+  if(S.co>0){                                   // point back at the task from the close-up
+    var bx=L.fx+STEPS[FI].x*L.hw,by=L.fy+FR*L.rh,bw=STEPS[FI].h*L.hw;
+    c.globalAlpha=S.co;c.strokeStyle=PAPER;c.lineWidth=1.5;
+    c.beginPath();c.moveTo(L.rx,L.fy-1);c.lineTo(L.rx,by-3);c.stroke();
+    c.strokeRect(bx-3,by-3,bw+4.5,L.rh+4.5);c.globalAlpha=1;
+  }
+}
+function thumb(el,cleared){
+  var r=el.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2.5),c=el.getContext('2d');
+  if(!r.width)return;
+  el.width=Math.round(r.width*d);el.height=Math.round(r.height*d);c.setTransform(d,0,0,d,0,0);
+  var gd=Math.round(r.height*.26),gap=6,FW=r.width-gd-gap-2,FH=r.height-2,hw=FW/HOURS,rh=FH/ROWS;
+  var gx=1+FW+gap+gd/2,gy=1+FH/2;
+  c.fillStyle='#0E1220';
+  if(cleared)c.fillRect(1+STEPS[7].x*hw,1,STEPS[7].h*hw,FH);
+  else{c.fillRect(1,1,FW,FH);c.fillStyle='rgb(230,181,44)';
+    STEPS.forEach(function(sp){if(sp.p)c.fillRect(1+(sp.x+sp.p)*hw,1,(sp.h-sp.p)*hw,FH)})}
+  if(cleared){
+    c.strokeStyle=LINE;c.lineWidth=1.2;c.setLineDash([4,3]);c.strokeRect(1.5,1.5,STEPS[7].x*hw-4,FH-1);c.setLineDash([]);
+    c.fillStyle='rgb(230,181,44)';c.strokeStyle='#0E1220';c.lineWidth=1.5;
+    c.beginPath();c.arc(gx,gy,gd/2-1,0,7);c.fill();c.stroke();
+    var u=gd/24*.46;c.lineWidth=1.6;c.lineCap='round';c.lineJoin='round';c.beginPath();
+    c.moveTo(gx+(4-12)*u,gy+(12.5-12)*u);c.lineTo(gx+(9.5-12)*u,gy+(18-12)*u);c.lineTo(gx+(20-12)*u,gy+(6.5-12)*u);c.stroke();
+  }
+}
+
+function ctx(my,skip){
+  var c={skip:skip,alive:function(){return my===run},
+    wait:function(ms){return new Promise(function(res,rej){if(skip)return res();setTimeout(function(){my===run?res():rej(0)},ms)})},
+    to:function(target,ms,ease,tick){
+      var from={},p;for(p in target)from[p]=S[p];
+      if(skip){for(p in target)S[p]=target[p];if(tick)tick(1);draw();return Promise.resolve()}
+      return new Promise(function(res,rej){var t0=performance.now();(function f(t){
+        if(my!==run)return rej(0);
+        var k=clamp((t-t0)/ms),e=(ease||io)(k);
+        for(var p in target)S[p]=from[p]+(target[p]-from[p])*e;
+        if(tick)tick(e);draw();
+        if(k<1)requestAnimationFrame(f);else res()})(t0)})}
+  };return c;
+}
+function show(id,on){$(id).classList.toggle('show',on!==false)}
+function side(h,p,hPre,pPre){$('sh').innerHTML=h;$('sp').innerHTML=p||'&nbsp;';$('sh').className=hPre?'pre':'';$('sp').className=pPre?'pre':''}
+function fmt(v){return Math.round(v).toLocaleString('en-US')}
+function settle(){void root.offsetWidth;root.classList.remove('instant')}
+function clearView(){
+  ['hrs','task','gain','callout','startnote','void','cap'].forEach(function(id){show(id,false)});
+  $('bubble').className='bubble';$('goal').className='goal';$('hnum').textContent='5';$('vnum').textContent='0';
+  S.z=0;S.k=0;S.W=0;S.co=0;
+}
+var YEAR='One year of this workflow, about 2,000 working hours';
+
+var PLAY={
+ 1:async function(c){
+   side('One task: writing a quote.','A chatbot cut it from 5 hours to an hour and a half.',false,true);
+   show('hrs');show('task');draw();settle();
+   await c.wait(1300);
+   $('bubble').classList.add('show');await c.wait(950);
+   await c.to({k:1},900,io,function(e){$('hnum').textContent=(Math.round((5-3.5*e)*10)/10).toString()});
+   $('hnum').textContent='1.5';
+   $('bubble').classList.remove('show');show('gain');
+   await c.wait(500);$('sp').className='';
+ },
+ 2:async function(c){
+   side('<span class="key"></span>About 280 hours back.','That is 14% of the year. Most of the work is still there.',true,true);
+   S.k=1;$('hnum').textContent='1.5';$('cap').textContent=YEAR;
+   show('hrs');show('task');show('gain');draw();settle();
+   await c.wait(900);
+   show('hrs',false);show('task',false);show('gain',false);
+   await c.wait(250);
+   await c.to({z:1},3400,io);
+   await c.wait(250);
+   show('cap');show('callout');await c.to({co:1},450,out);
+   await c.wait(500);$('sh').className='';
+   await c.wait(450);$('sp').className='';
+ },
+ 3:async function(c){
+   side('That&rsquo;s about one full&#8209;time person&rsquo;s year.','',true,true);
+   S.z=1;S.k=1;$('cap').textContent=YEAR;show('cap');draw();settle();
+   await c.wait(800);
+   $('goal').classList.add('in');await c.wait(450);
+   $('goal').classList.add('lit');$('goal').classList.add('ring');show('startnote');
+   await c.wait(1100);
+   show('cap',false);
+   var vn=$('vnum');
+   await c.to({W:1},2300,function(t){return t*t*(3-2*t)},function(e){vn.textContent=fmt(1900*clamp((e-.12)/.88))});
+   vn.textContent='1,900';
+   show('void');
+   $('cap').innerHTML='<span class="key k2"></span>What&rsquo;s left: a person reviews and approves';
+   await c.wait(350);show('cap');
+   await c.wait(500);$('sh').className='';
+ },
+ 4:async function(c){
+   $('qA').className=$('qB').className='q';
+   thumb($('tA'),false);thumb($('tB'),true);settle();
+   await c.wait(450);$('qA').classList.add('show');
+   await c.wait(900);$('qB').classList.add('show');
+   await c.wait(600);
+ }
+};
+
+function chrome(i){
+  $('pos').textContent=i+' of '+N;
+  [].forEach.call($('dots').children,function(d,k){d.setAttribute('aria-current',k===i-1?'true':'false')});
+  $('back').disabled=i===1&&!JOIN.prev;$('next').textContent=i===N&&!JOIN.next?'Start over':'Next';
+}
+function go(i,opts){
+  opts=opts||{};var skip=!!opts.skip||reduce;var changed=i!==scene;
+  scene=i;run++;var my=run;window.__done=false;chrome(i);
+  var c=ctx(my,skip);
+  function body(){
+    if(my!==run)return;
+    root.classList.add('instant');root.dataset.scene=i;
+    var cp=COPY[i-1];
+    if(cp.hl){h1.innerHTML=cp.h.replace(cp.hl,'<b class="hl'+(skip?' go':'')+'" id="hlw">'+cp.hl+'</b>');
+      if(!skip)setTimeout(function(){if(my===run&&$('hlw'))$('hlw').classList.add('go')},900)}
+    else h1.textContent=cp.h;
+    h1.classList.remove('out');
+    if(i<4){layout();clearView()}
+    PLAY[i](c).then(function(){if(my!==run)return;
+      if(skip){void root.offsetWidth;requestAnimationFrame(function(){root.classList.remove('instant')})}
+      window.__done=true}).catch(function(){});
+  }
+  if(changed&&!skip&&h1.textContent){h1.classList.add('out');setTimeout(body,300)}
+  else body();
+}
+$('next').onclick=function(){if(scene===N&&JOIN.on)return JOIN.end();go(scene===N?1:scene+1)};
+$('back').onclick=function(){if(scene>1)go(scene-1);else if(JOIN.prev)JOIN.post('prev')};
+$('replay').onclick=function(){go(scene)};
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();if(scene<N)go(scene+1);else if(JOIN.next)JOIN.post('next')}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();if(scene>1)go(scene-1);else if(JOIN.prev)JOIN.post('prev')}
+  else if(e.key==='r'||e.key==='R'){go(scene)}
+});
+var lastW=window.innerWidth,lastH=window.innerHeight,rz;
+window.addEventListener('resize',function(){if(window.innerWidth===lastW&&Math.abs(window.innerHeight-lastH)<120)return;lastW=window.innerWidth;lastH=window.innerHeight;clearTimeout(rz);rz=setTimeout(function(){go(scene,{skip:true})},150)});
+window.__go=go;window.__S=S;window.__draw=draw;
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(scene&&window.__done)go(scene,{skip:true})});
+if(JOIN.last)go(N,{skip:true});else go(1);
+})();
+</script>
+</body>
+</html>

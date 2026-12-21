@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The human's side of it</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="new.css">
+<style>
+/* 1: the redesigned line from the opening, with the person on it */
+.loop{max-width:760px;--hw:92px}
+.loop .above{position:relative;height:74px}
+.loop .walker{left:auto;right:calc(var(--g) + var(--hw)/2 - 9px);margin:0}
+.loop .pnote{position:absolute;right:calc(var(--g) + var(--hw)/2 + 30px);bottom:9px;text-align:right}
+.loop .blk.ai{flex:1;transform-origin:0 50%;font-size:12px}
+.loop .blk.ai[data-a]{transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.loop .blk.ai[data-a].pre{opacity:1;transform:scaleX(0)}
+.loop .blk.human{width:var(--hw);border-right:0}
+.loop .blk.human[data-a].pre{transform:none}
+.loop .under{display:flex;justify-content:space-between;margin-top:11px}
+
+/* 2: the person, running between everything the software asks of them */
+.desk{position:relative;max-width:700px;height:clamp(262px,40vh,318px)}
+@media (min-height:790px) and (min-width:761px){.desk{height:336px}}
+.win{position:absolute;background:var(--paper);border:1.5px solid var(--ink);transform:rotate(var(--r,0deg));transition:opacity .6s ease,transform .6s ease,box-shadow .3s,background-color .3s}
+.win[data-a].pre{transform:translateY(14px) rotate(var(--r,0deg)) scale(.97)}
+.win.on{box-shadow:0 0 0 2px var(--ink);background:var(--paper-2);z-index:2}
+.win b{display:block;font-size:11.5px;font-weight:600;padding:6px 9px;border-bottom:1.5px solid var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win i{display:block;height:6px;background:var(--line);margin:9px 9px 0;transition:background-color .3s}
+.win i.got{background:var(--ink)}
+.win.book{background:var(--ink);color:var(--paper);border-color:var(--ink);display:flex;align-items:flex-end;padding:0 0 9px 10px;font-size:11.5px;font-weight:600;box-shadow:inset 5px 0 0 var(--paper),inset 6.5px 0 0 var(--ink)}
+.win.book.on{box-shadow:inset 5px 0 0 var(--paper),inset 6.5px 0 0 var(--ink),0 0 0 2px var(--sun);background:var(--ink)}
+/* the newest chore on the pile: one more book, in the colour the piece gives to AI. It lands late, from above */
+.win.book.new{background:var(--sun);color:var(--ink);box-shadow:inset 5px 0 0 var(--sun),inset 6.5px 0 0 var(--ink);transition:opacity .35s ease,transform .6s cubic-bezier(.3,1.45,.5,1),box-shadow .3s}
+.win.book.new[data-a].pre{transform:translateY(-30px) rotate(calc(var(--r,0deg) + 5deg))}
+.win.book.new.on{background:var(--sun);box-shadow:inset 5px 0 0 var(--sun),inset 6.5px 0 0 var(--ink),0 0 0 2px var(--ink)}
+.runner{position:absolute;left:0;bottom:0;width:0;height:0;will-change:transform}
+.runner .walker{left:0;bottom:0;opacity:1}
+.runner .walker>div{transform:scale(1.7)}
+.runner .chip{position:absolute;left:-23px;bottom:60px;width:46px;text-align:center;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink);padding:3px 0;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s}
+.runner .chip.in{opacity:1;transform:none}
+.runner .say{position:absolute;left:18px;bottom:44px;opacity:0;transition:opacity .4s}
+.runner .say.in{opacity:1}
+.runner .say.flip{left:auto;right:18px;border-radius:12px 12px 3px 12px}
+
+/* 3: the flip. The quote comes to the person, and the two of them work it out */
+.duet{position:relative;max-width:760px}
+.sheet{position:relative;width:min(100%,540px);padding:4px 0 0;transform-origin:50% 50%;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s ease}
+.sheet.pre{opacity:0;transform:translateY(46px) scale(.97);filter:blur(7px)}
+/* as it rises, its lines settle one after another */
+.sheet.rise .sh-top,.sheet.rise .li,.sheet.rise .tot{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.sheet.rise .li:nth-of-type(2){transition-delay:.25s}.sheet.rise .li:nth-of-type(3){transition-delay:.4s}.sheet.rise .li:nth-of-type(4){transition-delay:.55s}.sheet.rise .tot{transition-delay:.8s}
+.sheet.pre .sh-top,.sheet.pre .li,.sheet.pre .tot{opacity:0;transform:translateY(14px)}
+.sheet.gone{opacity:0;transition:opacity .5s ease .45s,transform 1s cubic-bezier(.7,0,.25,1),filter .6s}
+.sheet::before{content:"";position:absolute;inset:-40px -50px;background:radial-gradient(closest-side,rgba(230,181,44,.11),rgba(230,181,44,0) 72%);pointer-events:none}
+.sh-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-2);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.li{position:relative;display:grid;grid-template-columns:132px 1fr 76px;gap:14px;align-items:center;padding:14px 0;font-size:16.5px;transition:opacity .6s,color .6s}
+.li .nm{white-space:nowrap}
+.li .bar{height:7px;position:relative}
+.li .bar i{position:absolute;left:0;top:0;bottom:0;width:calc(100% * var(--v));background:var(--ink);opacity:.5;border-radius:1px;transition:width .12s linear,background-color .6s,box-shadow .6s,opacity .6s}
+.li .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.sheet.ask .li:not(.hot){opacity:.32}
+.li.hot{color:var(--sun)}
+.li.hot .bar i{background:var(--sun);opacity:1;box-shadow:0 0 22px 2px rgba(230,181,44,.55)}
+.li .why{position:absolute;left:146px;top:calc(50% + 9px);font-size:12.5px;color:var(--sun);white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .5s,transform .5s}
+.li.hot .why.in{opacity:.9;transform:none}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.tot .t{font-family:var(--serif);font-size:66px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:color .5s,text-shadow .5s}
+.tot .t.live{color:var(--sun);text-shadow:0 0 28px rgba(230,181,44,.45)}
+.tot .ok{font-size:14px;font-weight:600;opacity:0;transform:translateY(5px);transition:opacity .6s,transform .6s;white-space:nowrap}
+.tot .ok.in{opacity:1;transform:none}
+.tot .ok .key{width:.7em;height:.7em;margin-right:.45em;vertical-align:-.03em}
+.lasso{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lasso path{fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(230,181,44,.7));transition:opacity .6s}
+.touch{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(239,232,218,.9);box-shadow:0 0 0 7px rgba(239,232,218,.14),0 0 26px 6px rgba(230,181,44,.5);opacity:0;transition:opacity .35s;pointer-events:none;z-index:3}
+.touch.in{opacity:1}
+.after{position:absolute;left:0;top:34%;margin:0;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+.after.in{opacity:1;transform:none}
+/* the person's voice, and where the finished quote goes */
+.talkrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;min-height:54px}
+.spk{display:flex;align-items:center;gap:14px;min-width:0}
+.spk .who{position:relative;width:18px;height:42px;flex:none}
+.spk .who .walker{left:9px;bottom:0;opacity:1}
+.wave{display:flex;align-items:center;gap:3px;height:22px;flex:none}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--ink);height:4px;transition:height .3s}
+.spk.talk .wave i{animation:wv .38s ease-in-out infinite alternate}
+.spk.talk .wave i:nth-child(1){height:9px}.spk.talk .wave i:nth-child(2){height:20px;animation-delay:-.2s}.spk.talk .wave i:nth-child(3){height:13px;animation-delay:-.31s}
+.spk.talk .wave i:nth-child(4){height:22px;animation-delay:-.1s}.spk.talk .wave i:nth-child(5){height:10px;animation-delay:-.27s}
+@keyframes wv{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.words{font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.15;white-space:nowrap;transition:opacity .5s}
+.words.out{opacity:0}
+.words span{opacity:0;transition:opacity .25s}
+.words span.in{opacity:1}
+.dest{display:flex;align-items:center;gap:12px;flex:none}
+.dest .hand{opacity:0;transition:opacity .6s;text-align:right}
+.dest .hand.in{opacity:1}
+.dest .goal{margin:0;background:transparent}
+.dest .goal svg{stroke:var(--ink)}
+.dest .goal.lit{background:var(--sun);border-color:var(--sun)}
+.dest .goal.lit svg{stroke:#0E1220}
+.deck .beat{opacity:.34;transition:opacity .6s,color .6s}
+.deck .beat.on{opacity:1;color:var(--ink)}
+
+/* 4: the chat and the crowded app let go of their boxes and become two lines, playing together */
+[data-scene="4"] .stage{align-self:stretch;display:flex;padding-top:clamp(8px,2vh,18px)}
+[data-scene="4"] .sc[data-s="4"]{display:flex;flex:1;min-width:0}
+[data-scene="4"] .head{position:relative;z-index:1}
+.play{display:flex;flex-direction:column;flex:1;min-width:0}
+.fig{position:relative;flex:1;min-height:210px}
+.fig canvas{position:absolute;left:0;top:0;display:block;pointer-events:none}
+.play .legend,.play .now,.play .more{position:relative;z-index:1}
+.play .legend{display:flex;gap:26px;margin-top:6px}
+.play .legend .key{width:.7em;height:.7em;margin-right:.45em;vertical-align:-.03em}
+/* 4: where it is already happening, and one line back to 2026 */
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;max-width:860px}
+.now b{font-weight:600;font-size:13px;color:var(--ink-2)}
+.now a{font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--sun)}
+.now a:hover{text-decoration-color:var(--ink)}
+.more{margin-top:16px;font-size:13.5px;line-height:1.5;max-width:44em}
+.more a{color:var(--ink-2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}
+.more a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+
+@media (max-width:760px){
+  .loop{--hw:64px}
+  .loop .above{height:66px}
+  .loop .pnote{right:calc(var(--g) + var(--hw)/2 + 24px)}
+  .desk{height:290px;margin:0 4px}
+  .win b{font-size:10.5px;padding:5px 7px}
+  .win i{height:5px;margin:7px 7px 0}
+  .win.book{font-size:10.5px}
+  .runner .walker>div{transform:scale(1.5)}
+  .runner .chip{bottom:52px}
+  .runner .say{bottom:38px}
+  [data-scene="3"] .stage{padding-top:20px}
+  .li{grid-template-columns:104px 1fr 64px;gap:10px;padding:11px 0;font-size:14.5px}
+  .li .why{left:114px;font-size:12px}
+  .tot .t{font-size:46px}
+  .tot .ok{font-size:13px}
+  .talkrow{margin-top:20px}
+  .words{font-size:21px}
+  .spk{gap:10px}
+  .dest .hand{display:none}
+  .play .legend{gap:18px}
+  .fig{min-height:230px}
+  .now{margin-top:12px;padding-top:11px;gap:7px 20px;font-size:14.5px}
+  .now b{flex-basis:100%;font-size:12.5px}
+  .more{margin-top:11px;font-size:13px}
+}
+@media (max-height:760px) and (min-width:761px){
+  .li{padding:10px 0}
+  .tot .t{font-size:54px}
+  .talkrow{margin-top:18px}
+}
+</style>
+</head>
+<body>
+<div class="frame" id="root" data-scene="1">
+  <div class="top"><span><b>The human&rsquo;s side of it.</b> Who adapts to whom</span><span id="pos">1 of 4</span></div>
+
+  <header class="head">
+    <h1 class="swap" id="h1"></h1>
+    <p class="deck swap" id="deck"></p>
+  </header>
+
+  <main class="stage" aria-live="polite">
+    <div class="sc" data-s="1">
+      <div class="loop">
+        <div class="above">
+          <div class="hand pnote" data-a id="pnote">A person approves the quote</div>
+          <div class="walker" id="w1"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div>
+        </div>
+        <div class="row">
+          <div class="blk ai" data-a id="ai1">AI</div>
+          <div class="blk human" data-a id="hu1"></div>
+          <div class="goal" id="goal1" aria-label="Outcome: a booked customer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
+        </div>
+        <div class="under cap" data-a id="under1"><span>AI runs the steps</span><span>A booked customer</span></div>
+      </div>
+    </div>
+
+    <div class="sc" data-s="2">
+      <div class="desk" id="desk" aria-label="A person running between four screens, a manual and a newer book called How to prompt, all to approve one quote">
+        <div class="win" data-a id="d1" style="--r:-3deg;left:0;top:2%;width:31%;height:44%"><b>Customer record</b><i style="width:70%"></i><i style="width:46%"></i><i style="width:60%"></i></div>
+        <div class="win" data-a id="d2" style="--r:2deg;left:24%;top:16%;width:30%;height:42%"><b>Pricing sheet</b><i style="width:82%"></i><i style="width:82%"></i><i style="width:55%"></i></div>
+        <div class="win" data-a id="d3" style="--r:-2deg;left:49%;top:0;width:29%;height:44%"><b>Quote tool</b><i style="width:50%"></i><i style="width:74%" id="qline"></i><i style="width:38%"></i></div>
+        <div class="win" data-a id="d5" style="--r:3deg;left:70%;top:20%;width:30%;height:38%"><b>Approval queue</b><i style="width:78%"></i><i style="width:78%"></i></div>
+        <div class="win book" data-a id="d6" style="--r:-4deg;left:8%;top:38%;width:17%;height:30%">The manual</div>
+        <div class="win book new" data-a id="d7" style="--r:3deg;left:27%;top:42%;width:17%;height:30%">How to prompt</div>
+        <div class="runner" id="runner">
+          <span class="chip" id="chip">$2,350</span>
+          <span class="say" id="say2">Which tab was it?</span>
+          <div class="walker" id="rw"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc" data-s="3">
+      <div class="duet" id="duet">
+        <div class="sheet" id="sheet" aria-label="A sample quote: materials, labor and permits">
+          <div class="sh-top"><span>Kitchen remodel</span><span>Acme Remodeling</span></div>
+          <div class="li" id="li1"><span class="nm">Materials</span><span class="bar"><i style="--v:.8"></i></span><span class="amt">$2,100</span></div>
+          <div class="li" id="li2"><span class="nm">Labor</span><span class="bar"><i id="lbar" style="--v:.9"></i></span><span class="amt" id="lamt">$2,350</span><span class="why" id="why">Three days on site</span></div>
+          <div class="li" id="li3"><span class="nm">Permits</span><span class="bar"><i style="--v:.15"></i></span><span class="amt">$400</span></div>
+          <div class="tot"><span class="ok" id="ok"><span class="key"></span>Still inside your margin</span><span class="t" id="tot">$4,850</span></div>
+          <svg class="lasso" id="lasso" aria-hidden="true"><path id="lpath"/></svg>
+          <i class="touch" id="touch"></i>
+        </div>
+        <p class="coda after" id="after">No tabs. No manual. No prompt to write.</p>
+        <div class="talkrow">
+          <div class="spk" id="spk">
+            <div class="who"><div class="walker"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div></div>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="words" id="words"></span>
+          </div>
+          <div class="dest"><span class="hand" id="sent">On its way to the customer</span><div class="goal" id="goal3" aria-label="Outcome: a booked customer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc" data-s="4">
+      <div class="play">
+        <div class="fig" id="fig"><canvas id="flow" role="img" aria-label="A chat window and a pile of crowded app windows, with their menus, tabs, buttons and tables, come apart. Their pieces lift out of their boxes and stretch into two long flowing lines, you and the technology, that weave around each other and take turns leading, like two musicians playing together."></canvas></div>
+        <div class="legend cap" data-a id="leg"><span><span class="key k2"></span>You</span><span><span class="key"></span>The technology</span></div>
+        <p class="now" data-a id="now"><b>Already happening</b>
+          <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI Skydive</a>
+          <a href="https://openai.com/index/how-we-built-intelligent-ui/" target="_blank" rel="noopener">OpenAI Intelligent UI</a>
+          <a href="https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/" target="_blank" rel="noopener">Google generative UI</a>
+        </p>
+        <p class="more" data-a id="more"><a href="https://joshmorales.ai/blog/stop-prompting-start-talking/" target="_blank" rel="noopener">In 2026, prompting got treated as a skill everyone had to learn, though you shouldn&rsquo;t have to.</a></p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Scenes">
+    <span class="note" id="note"></span>
+    <div class="dots" id="dots"></div>
+    <div class="btns">
+      <button class="btn ghost" id="replay">Replay</button>
+      <button class="btn" id="back">Back</button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+  </nav>
+</div>
+
+<script src="join.js"></script>
+<script src="new.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var money=function(v){return '$'+Math.round(v).toLocaleString('en-US')};
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+// run a tween that stops with its scene
+function tw(c,ms,fn,e){
+  if(c.skip){fn(1);return Promise.resolve()}
+  return new Promise(function(res,rej){var t0=performance.now();(function f(t){
+    if(!c.alive())return rej(0);var k=Math.min(1,Math.max(0,(t-t0)/ms));fn((e||ease)(k));if(k<1)requestAnimationFrame(f);else res()})(t0)});
+}
+
+// ---- 2: the run-around ----
+var runner=$('runner'),rw=$('rw');
+function under(id){var r=$(id).getBoundingClientRect(),o=$('desk').getBoundingClientRect();return r.left-o.left+r.width/2}
+async function runTo(c,x){
+  var from=runner._x||0,ms=Math.max(260,Math.abs(x-from)*2.6);runner._x=x;
+  if(c.skip){runner.style.transition='none';runner.style.transform='translateX('+x+'px)';return}
+  rw.classList.add('walking');runner.style.transition='transform '+ms+'ms cubic-bezier(.45,0,.55,1)';runner.style.transform='translateX('+x+'px)';
+  await c.wait(ms);rw.classList.remove('walking');
+}
+// back under the pricing sheet, a step clear of the new book so the question never sits on it
+function clearOf(id){var r=$(id).getBoundingClientRect(),o=$('desk').getBoundingClientRect();return Math.max(under('d2'),r.right-o.left+2)}
+function only(id){['d1','d2','d3','d5','d6','d7'].forEach(function(d){$(d).classList.toggle('on',d===id)})}
+
+// ---- 3: the duet ----
+var sheet=$('sheet'),touch=$('touch'),lpath=$('lpath'),LL=0;
+function lassoGeom(){
+  // a loose, hand-drawn loop around the labor line
+  var s=sheet.getBoundingClientRect(),r=$('li2').getBoundingClientRect();
+  var x0=-16,x1=s.width+16,y0=r.top-s.top-9,y1=r.bottom-s.top+10,cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2,ry=(y1-y0)/2;
+  var d='M'+(cx+rx*.92)+' '+(cy-ry*.55)
+    +' C'+(cx+rx*.5)+' '+(cy-ry*1.25)+' '+(cx-rx*.75)+' '+(cy-ry*1.2)+' '+(cx-rx)+' '+(cy-ry*.1)
+    +' C'+(cx-rx*1.03)+' '+(cy+ry*1.15)+' '+(cx+rx*.55)+' '+(cy+ry*1.3)+' '+(cx+rx*1.01)+' '+(cy+ry*.2)
+    +' C'+(cx+rx*1.06)+' '+(cy-ry*.5)+' '+(cx+rx*.8)+' '+(cy-ry*.95)+' '+(cx+rx*.62)+' '+(cy-ry*1.02);
+  lpath.setAttribute('d',d);LL=lpath.getTotalLength();
+  lpath.style.strokeDasharray=LL;lpath.style.strokeDashoffset=LL;lpath.style.opacity=1;
+}
+function touchAt(x,y){touch.style.transform='translate('+x+'px,'+y+'px)'}
+function amtPos(){var s=sheet.getBoundingClientRect(),r=$('lamt').getBoundingClientRect();return{x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2}}
+function setLabor(v){$('lamt').textContent=money(v);$('lbar').style.setProperty('--v',(v/2350*.9).toFixed(4));$('tot').textContent=money(2100+400+v)}
+async function speak(c,text){
+  var w=$('words');w.classList.remove('out');w.innerHTML='';
+  var parts=text.split(' ').map(function(t){var s=document.createElement('span');s.textContent=t+' ';w.appendChild(s);return s});
+  $('spk').classList.add('talk');
+  for(var i=0;i<parts.length;i++){parts[i].classList.add('in');await c.wait(190)}
+  await c.wait(350);$('spk').classList.remove('talk');
+}
+function beat(n){for(var i=1;i<=4;i++){var b=$('b'+i);if(b)b.classList.toggle('on',i<=n)}}
+
+// ---- 4: the known interfaces let go of their boxes and become the flow ----
+// Everything on the canvas is a short stroke. Each stroke starts as part of a chat window or an app window,
+// lifts off, and is stretched along one strand of one of two ribbons: "You" (ink) and "The technology" (mustard).
+var cv=$('flow'),g2=cv.getContext('2d'),FL={T1:3.15,tEnd:7.2},flowRun=0;
+var INK='#EFE8DA',SUN='#E6B52C',TAU=Math.PI*2;
+var noMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp01(v){return v<0?0:v>1?1:v}
+function smooth(v){v=clamp01(v);return v*v*(3-2*v)}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function flowFit(){
+  var fig=$('fig'),r=fig.getBoundingClientRect(),vw=document.documentElement.clientWidth;
+  var padT=vw<=760?52:70,padB=vw<=760?56:70,dpr=Math.min(2,window.devicePixelRatio||1);
+  var W=vw,H=Math.round(r.height+padT+padB);
+  cv.style.left=(-r.left)+'px';cv.style.top=(-padT)+'px';cv.style.width=W+'px';cv.style.height=H+'px';
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  return{W:W,H:H,dpr:dpr,fx:r.left,fy:padT,fw:r.width,fh:r.height,phone:vw<=760};
+}
+
+// the pile: one chat window and too much software, drawn as loose strokes
+function flowBuild(G){
+  var rnd=rng(7),wins=[],raw=[],cur=null,origin=null;
+  var cw=Math.min(G.fw,G.phone?G.fw:1040),ch=G.fh-4,cx0=G.fx+(G.fw-cw)/2,cy0=G.fy+2;
+  function S(x0,y0,x1,y1,lw,col,al,max){raw.push({w:cur,x0:x0,y0:y0,x1:x1,y1:y1,lw:lw||1.5,col:col||0,al:al==null?1:al,max:max||15})}
+  function R(x,y,w,h,lw,col,al){S(x,y,x+w,y,lw,col,al);S(x+w,y,x+w,y+h,lw,col,al);S(x+w,y+h,x,y+h,lw,col,al);S(x,y+h,x,y,lw,col,al)}
+  function bar(x,y,len,th,col,al){len=Math.max(len,th);S(x+th/2,y,x+len-th/2,y,th,col,al,999)}
+  function dot(x,y,r,col,al){S(x,y,x,y,r*2,col,al)}
+  function frame(w,h,tb){R(0,0,w,h);if(tb){S(0,tb,w,tb);bar(7,tb/2,Math.min(w*.3,58),3,0,.75);dot(w-9,tb/2,1.7,0,.8);dot(w-16,tb/2,1.7,0,.8)}}
+  function tbOf(h){return Math.max(11,Math.min(17,h*.1))}
+  var K={
+    chat:function(w,h){
+      var tb=tbOf(h);frame(w,h,tb);
+      var inH=Math.max(15,Math.min(24,h*.13)),pad=Math.max(7,w*.055),top=tb+pad*.9,bot=h-inH-pad*1.7;
+      var n=(bot-top)>120?5:4,gap=(bot-top)/n,th=Math.min(gap*.64,18),seq=[[0,.66],[1,.42],[0,.8],[1,.55],[0,.5]];
+      for(var i=0;i<n;i++){var y=top+gap*(i+.5),len=(w-2*pad)*seq[i][1];
+        if(seq[i][0])bar(w-pad-len,y,len,th,0,1);else bar(pad,y,len,th,1,1)}
+      var yi=h-inH-pad*.75;R(pad,yi,w-2*pad,inH);bar(pad+7,yi+inH/2,(w-2*pad)*.36,3,0,.42);
+      dot(w-pad-inH/2,yi+inH/2,inH*.3,1,1);origin=[w-pad-inH/2,yi+inH/2];
+    },
+    table:function(w,h){
+      var tb=tbOf(h);frame(w,h,tb);
+      var tabH=Math.max(10,Math.min(15,h*.09)),y0=tb+4,n=w>210?5:w>130?4:3,tw=(w*.74)/n;
+      for(var i=0;i<n;i++){var x=6+i*tw;S(x,y0+tabH,x,y0);S(x,y0,x+tw-4,y0);S(x+tw-4,y0,x+tw-4,y0+tabH);bar(x+5,y0+tabH/2,tw*.5,3,0,.42);if(i===1)S(x,y0,x+tw-4,y0,3,1,1)}
+      var yt=y0+tabH;S(0,yt,w,yt);
+      var sb=w>150?w*.23:0;
+      if(sb){S(sb,yt,sb,h);for(var y=yt+10,k=0;y<h-6;y+=12,k++)bar(7,y,sb-14-(k%3)*5,3,k===2?1:0,k===2?1:.42)}
+      var x0=sb+6,x1=w-6,rowH=Math.max(11,Math.min(17,(h-yt)/6)),rows=Math.max(2,Math.floor((h-yt-3)/rowH)),cols=(w-sb)>180?4:3,cwd=(x1-x0)/cols,hi=Math.min(rows-1,2);
+      for(var r=1;r<rows;r++)S(x0,yt+r*rowH,x1,yt+r*rowH,1.2,0,.55);
+      for(var c2=1;c2<cols;c2++)S(x0+c2*cwd,yt+4,x0+c2*cwd,yt+rows*rowH-3,1.2,0,.55);
+      for(r=0;r<rows;r++)for(c2=0;c2<cols;c2++)bar(x0+c2*cwd+5,yt+(r+.5)*rowH,cwd*(.3+.38*rnd()),3,r===hi?1:0,r===0?.85:r===hi?1:.42);
+    },
+    form:function(w,h){
+      var tb=tbOf(h);frame(w,h,tb);
+      var n=Math.min(7,Math.floor((w-14)/15));for(var i=0;i<n;i++){if(i===2)dot(13+i*15,tb+10,4.6,1,1);else R(8+i*15,tb+5,10,10,1.2,0,.8)}
+      S(0,tb+20,w,tb+20,1.2,0,.6);
+      var top=tb+27,lw=w>190?w*.55:w-16,fh=Math.max(11,Math.min(16,h*.09)),step=fh+13,m=Math.max(1,Math.min(4,Math.floor((h-top-fh-12)/step)));
+      for(i=0;i<m;i++){var y=top+i*step;bar(8,y,lw*(.28+.14*(i%2)),3,0,.42);R(8,y+5,lw,fh,1.3,i===1?1:0,i===1?1:.85)}
+      var by=h-fh-7;R(8,by,lw*.42,fh,1.3,0,.85);bar(8+lw*.5,by+fh/2,lw*.5,fh,1,1);
+      if(w>190){var bx=lw+24,base=h-10,bw=(w-10-bx)/5,hs=[.35,.62,.48,.86,.7];S(bx-6,base+3,w-8,base+3,1.2,0,.6);
+        for(i=0;i<5;i++)S(bx+bw*(i+.5)-2,base-3,bx+bw*(i+.5)-2,base-3-(base-top-6)*hs[i],Math.min(9,bw*.5),i%2?1:0,i%2?1:.6,999)}
+    },
+    list:function(w,h){
+      var tb=tbOf(h);frame(w,h,tb);R(7,tb+6,w-18,13,1.2,0,.8);dot(14,tb+12.5,2.2,0,.6);
+      var step=Math.max(20,Math.min(26,(h-tb-24)/4));
+      for(var y=tb+25,i=0;y+step<h+4;y+=step,i++){dot(15,y+8,4.6,i===1?1:0,i===1?1:.5);bar(26,y+5,(w-44)*(.5+.4*rnd()),3.5,0,.75);bar(26,y+12,(w-44)*(.3+.3*rnd()),3,0,.38);if(y+step<h-4)S(7,y+step-3,w-11,y+step-3,1,0,.4)}
+      S(w-5,tb+24,w-5,h-4,1,0,.4);S(w-5,tb+28,w-5,tb+28+h*.2,3,0,.8);
+    },
+    menu:function(w,h){
+      R(0,0,w,h);var n=Math.max(3,Math.floor((h-6)/13)),st=(h-6)/n;
+      for(var i=0;i<n;i++){var y=3+st*(i+.5);if(i===2)bar(4,y,w-8,Math.min(11,st*.8),1,1);else bar(9,y,(w-18)*(.45+.45*rnd()),3,0,.55);if(i===3&&n>4)S(4,y+st*.5,w-4,y+st*.5,1,0,.4)}
+    },
+    dialog:function(w,h){
+      var tb=tbOf(h);frame(w,h,tb);bar(10,tb+11,w*.72,3.5,0,.65);bar(10,tb+20,w*.5,3.5,0,.65);
+      var bh=Math.max(11,Math.min(15,h*.2)),bw=w*.3;R(w-10-2*bw-7,h-bh-8,bw,bh,1.3,0,.85);bar(w-10-bw,h-8-bh/2,bw,bh,1,1);
+    },
+    toast:function(w,h){R(0,0,w,h);dot(12,h/2,4.6,1,1);bar(22,h/2-4,w*.56,3.5,0,.8);bar(22,h/2+4,w*.36,3,0,.42)},
+    back:function(w,h){
+      var tb=tbOf(h);frame(w,h,tb);var n=w>200?4:3,tw=(w*.8)/n;
+      for(var i=0;i<n;i++){var x=6+i*tw;S(x,tb+16,x,tb+5);S(x,tb+5,x+tw-4,tb+5);S(x+tw-4,tb+5,x+tw-4,tb+16);bar(x+5,tb+11,tw*.45,3,0,.42)}
+      S(0,tb+16,w,tb+16);for(var y=tb+26;y<h-5;y+=10)bar(8,y,(w-16)*(.4+.55*rnd()),3,0,.42);
+    }
+  };
+  // kind, x, y, w, h (fractions of the pile), tilt in degrees, order of arrival. Later in the list sits on top.
+  var D=G.phone?[
+    ['back',.50,.00,.50,.40,2,4],
+    ['table',.22,.05,.60,.50,-1.5,1],
+    ['form',.46,.42,.54,.58,1.5,2],
+    ['chat',.00,.16,.47,.84,-2,0],
+    ['menu',.60,.20,.25,.38,1,5],
+    ['dialog',.33,.60,.42,.27,-1.5,6],
+    ['toast',.55,.01,.45,.11,0,7]
+  ]:[
+    ['back',.27,.00,.30,.66,-2,4],
+    ['table',.40,.10,.36,.90,1.2,1],
+    ['form',.71,.00,.29,.84,-1.4,2],
+    ['list',.19,.30,.22,.70,2,3],
+    ['chat',.00,.03,.235,.97,-1.6,0],
+    ['menu',.615,.27,.115,.6,1,5],
+    ['dialog',.335,.36,.2,.44,-1.2,6],
+    ['toast',.83,.72,.17,.2,1.5,7]
+  ];
+  D.forEach(function(d){
+    var w=d[3]*cw,h=d[4]*ch,r=d[5]*Math.PI/180;
+    cur=wins.length;wins.push({w:w,h:h,cx:cx0+d[1]*cw+w/2,cy:cy0+d[2]*ch+h/2,c:Math.cos(r),s:Math.sin(r),tIn:d[6]===7?1.95:.12+d[6]*.17});
+    var before=raw.length;K[d[0]](w,h);
+    var wn=wins[cur];
+    for(var i=before;i<raw.length;i++){var q=raw[i],a=toC(wn,q.x0,q.y0),b=toC(wn,q.x1,q.y1);q.x0=a[0];q.y0=a[1];q.x1=b[0];q.y1=b[1]}
+    if(d[0]==='chat'){origin=toC(wn,origin[0],origin[1])}
+  });
+  function toC(wn,x,y){var dx=x-wn.w/2,dy=y-wn.h/2;return[wn.cx+dx*wn.c-dy*wn.s,wn.cy+dx*wn.s+dy*wn.c]}
+  function cov(wi,x,y){var out=null;for(var k=wi+1;k<wins.length;k++){var wn=wins[k],dx=x-wn.cx,dy=y-wn.cy,lx=dx*wn.c+dy*wn.s,ly=-dx*wn.s+dy*wn.c;
+    if(Math.abs(lx)<=wn.w/2+2&&Math.abs(ly)<=wn.h/2+2)(out=out||[]).push(k)}return out}
+  // cut every stroke into short pieces; whatever another window covers stays hidden under it
+  var P=[],HID=[];
+  function put(q,ax,ay,bx,by){
+    var ca=cov(q.w,ax,ay),cb=cov(q.w,bx,by);
+    if(ca&&cb){HID.push(mk(q,ax,ay,bx,by,ca));return}
+    if(!ca&&!cb){P.push(mk(q,ax,ay,bx,by));return}
+    var lo=0,hi=1;for(var i=0;i<7;i++){var m=(lo+hi)/2,cm=cov(q.w,ax+(bx-ax)*m,ay+(by-ay)*m);if(!!cm===!!ca)lo=m;else hi=m}
+    var mx=ax+(bx-ax)*lo,my=ay+(by-ay)*lo;
+    if(ca){HID.push(mk(q,ax,ay,mx,my,ca));P.push(mk(q,mx,my,bx,by))}else{P.push(mk(q,ax,ay,mx,my));HID.push(mk(q,mx,my,bx,by,cb))}
+  }
+  function mk(q,ax,ay,bx,by,occ){return{w:q.w,ax:ax,ay:ay,bx:bx,by:by,lw:q.lw,col:q.col,al:q.al,occ:occ}}
+  raw.forEach(function(q){
+    var len=Math.hypot(q.x1-q.x0,q.y1-q.y0),n=Math.max(1,Math.ceil(len/q.max));
+    for(var i=0;i<n;i++)put(q,q.x0+(q.x1-q.x0)*i/n,q.y0+(q.y1-q.y0)*i/n,q.x0+(q.x1-q.x0)*(i+1)/n,q.y0+(q.y1-q.y0)*(i+1)/n);
+  });
+
+  // the flow these pieces are headed for
+  var f={G:G,wins:wins,P:P,HID:HID,origin:origin};
+  f.x0=-40;f.x1=G.W+40;f.len=f.x1-f.x0;f.cy=G.fy+G.fh/2;f.wv=G.phone?9:11;
+  f.A=Math.min(G.fh*.33,(G.fh/2+16)/1.81,G.phone?112:122);   // at its fullest it just clears the words above
+  f.f=f.len/Math.max(215,Math.min(430,G.W*.4));
+  f.S=G.phone?9:11;f.mid=(f.S-1)/2;f.dj=[];f.ws=[];f.as=[];
+  for(var j=0;j<f.S;j++){f.dj.push((j/(f.S-1)-.5)*2.3);f.ws.push(j===f.mid?2.7:1.15);f.as.push(j===f.mid?1:.34+.36*(1-Math.abs(j-f.mid)/f.mid))}
+  var T0=2.6,T1=3.15,SW=1.25,JD=1.2,maxD=1,tDone=0;
+  P.forEach(function(p){p.mx=(p.ax+p.bx)/2;p.my=(p.ay+p.by)/2;p.d=Math.hypot(p.mx-origin[0],p.my-origin[1]);if(p.d>maxD)maxD=p.d});
+  [0,1].forEach(function(b){
+    var L=P.filter(function(p){return p.col===b}).sort(function(a,c){return a.mx-c.mx});
+    var order=[];for(var j=0;j<f.S;j++)order.push(j);
+    // the boldest strand of each ribbon is filled first, so it is never left short
+    order.sort(function(a,c){return Math.abs(a-f.mid)-Math.abs(c-f.mid)});
+    var Sb=Math.min(f.S,L.length),cnt=[];for(j=0;j<Sb;j++)cnt.push(Math.ceil((L.length-j)/Sb));
+    L.forEach(function(p,i){var s=i%Sb,k=Math.floor(i/Sb);p.b=b;p.j=order[s];p.uc=(k+.5)/cnt[s];p.hu1=.5/cnt[s]+.6/f.len});
+    f['n'+b]=Sb;f['ord'+b]=order.slice(0,Sb);
+  });
+  P.forEach(function(p){
+    var dx=p.bx-p.ax,dy=p.by-p.ay,wn=wins[p.w];if(dx<0){dx=-dx;dy=-dy}
+    p.hl=Math.hypot(dx,dy)/2;p.an=Math.atan2(dy,dx);p.ux=(p.mx-f.x0)/f.len;p.hu0=p.hl/f.len;
+    // lift off: away from the middle of its window, a little upward, with a slow turn
+    var ox=p.mx-wn.cx,oy=p.my-wn.cy,ol=Math.hypot(ox,oy)||1,mag=5+11*rnd();
+    p.dx=ox/ol*mag*.8+(rnd()-.5)*10;p.dy=oy/ol*mag*.6-5-9*rnd();p.spin=(rnd()-.5)*(p.lw>6?.5:.9)/(1+p.hl/14);
+    p.sw=(rnd()-.5)*.5;
+    p.tRel=T0+p.d/maxD*.72+rnd()*.07;
+    p.tJoin=Math.max(p.tRel+.38,T1+p.uc*SW+rnd()*.22);
+    if(p.tJoin+JD>tDone)tDone=p.tJoin+JD;
+  });
+  f.T0=T0;f.T1=T1;f.SW=SW;f.JD=JD;f.maxD=maxD;f.tDone=tDone;f.tPk=tDone+.1;f.tEnd=tDone+1.5;
+  return f;
+}
+
+// one point of one strand. b: whose ribbon, j: which strand of it, u: 0 to 1 across the screen
+var _o={x:0,y:0};
+function sp(f,b,j,u,t){
+  var th=u*TAU*f.f-t*1.2,turn=Math.sin(u*TAU*f.f*.3-t*.62+1.2),lead=b?(.5-.5*turn):(.5+.5*turn);
+  _o.x=f.x0+u*f.len;
+  _o.y=f.cy+Math.sin(th+(b?2.05:0))*f.A*(.34+.66*lead)*f.swell
+      +f.A*(.07+.37*lead)*f.open*Math.sin(th*.5+b*1.7+t*.42+f.dj[j]);
+}
+function strand(f,b,j,u0,u1,t,step){
+  var n=Math.max(2,Math.ceil((u1-u0)*f.len/step));g2.beginPath();
+  for(var i=0;i<=n;i++){sp(f,b,j,u0+(u1-u0)*i/n,t);if(i)g2.lineTo(_o.x,_o.y);else g2.moveTo(_o.x,_o.y)}
+  g2.stroke();
+}
+function comet(f,b,u,t,gain){
+  if(u<-.03||u>1.03)return;sp(f,b,f.mid,u,t);
+  g2.fillStyle=b?SUN:INK;
+  g2.globalAlpha=.16*gain;g2.beginPath();g2.arc(_o.x,_o.y,13,0,TAU);g2.fill();
+  g2.globalAlpha=.3*gain;g2.beginPath();g2.arc(_o.x,_o.y,7,0,TAU);g2.fill();
+  g2.globalAlpha=1;g2.beginPath();g2.arc(_o.x,_o.y,3.4,0,TAU);g2.fill();
+}
+
+function flowDraw(f,t){
+  var G=f.G,i,p,b,j;
+  g2.setTransform(G.dpr,0,0,G.dpr,0,0);g2.clearRect(0,0,G.W,G.H);g2.lineJoin='round';
+  // how full the flow is: it gathers, swells past itself once everything has joined, then settles and breathes
+  var up=smooth((t-f.tPk+1.1)/1.1),down=smooth((t-f.tPk)/1.5),breathe=1+.04*Math.sin(t*.5)*down;
+  f.swell=(.55+.67*up-.3*down)*breathe;f.open=(.4+.95*up-.4*down)*breathe;
+  var glow=.55+1.25*up-.8*down,pk=up*(1-down),tt=t+1.4*smooth((t-f.T1)/(f.tPk-f.T1));
+  var formed=t>=f.tDone;
+
+  if(!formed){
+    // the pile, as long as any of it is still on the page
+    if(t<f.T0+.4){for(i=0;i<f.HID.length;i++){p=f.HID[i];var a=wa(f,p.w,t);for(j=0;j<p.occ.length;j++)a*=1-wa(f,p.occ[j],t);if(a>.01)seg(p,a*p.al,(1-wa(f,p.w,t))*12)}}
+    for(i=0;i<f.P.length;i++){
+      p=f.P[i];var dr=t-p.tRel;
+      if(dr<=0){var a2=wa(f,p.w,t);if(a2>.01)seg(p,a2*p.al,(1-a2)*12);continue}
+      var ef=1-Math.pow(1-Math.min(1,dr/1.1),3),d=ef+dr*.07,cb=smooth(dr/(p.tJoin-p.tRel+f.JD*.35)),thp=p.ux*TAU*f.f-tt*1.2+(p.b?2.05:0);
+      var mx=p.mx+p.dx*d,my=p.my+p.dy*d+Math.sin(thp)*f.wv*cb,an=p.an+p.spin*d,tg=Math.atan(Math.cos(thp)*f.A*f.swell*.67*TAU*f.f/f.len),da=tg-an;
+      da-=Math.PI*Math.round(da/Math.PI);an+=da*cb*.9;var ca=Math.cos(an),sa=Math.sin(an);
+      var k=(t-p.tJoin)/f.JD;
+      g2.strokeStyle=p.col?SUN:INK;
+      if(k<=0){g2.globalAlpha=p.al;g2.lineWidth=p.lw;g2.lineCap='round';g2.beginPath();g2.moveTo(mx-ca*p.hl,my-sa*p.hl);g2.lineTo(mx+ca*p.hl+.01,my+sa*p.hl);g2.stroke();continue}
+      if(k>1)k=1;
+      var e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,se=smooth((k-.42)/.58),hu=p.hu0+(p.hu1-p.hu0)*se;
+      var n=Math.max(3,Math.min(22,Math.ceil(hu*2*f.len/(G.phone?5:7))));
+      sp(f,p.b,p.j,p.uc,tt);var vx=_o.x-mx,vy=_o.y-my,arc=p.sw*Math.sin(Math.PI*e),nx=-vy*arc,ny=vx*arc;
+      g2.globalAlpha=p.al+(f.as[p.j]-p.al)*e;g2.lineWidth=p.lw+(f.ws[p.j]-p.lw)*e;g2.lineCap=k>=1?'butt':'round';
+      g2.beginPath();
+      for(var q=0;q<=n;q++){var s=q/n*2-1;sp(f,p.b,p.j,p.uc+hu*s,tt);
+        var fx=mx+ca*p.hl*s,fy=my+sa*p.hl*s,x=fx+(_o.x-fx)*e+nx,y=fy+(_o.y-fy)*e+ny;
+        if(q)g2.lineTo(x,y);else g2.moveTo(x,y)}
+      if(n<4&&hu*f.len<.6)g2.lineTo(x+.01,y);
+      g2.stroke();
+    }
+    // the touch that sets it off, from the chat's send button
+    var rt=(t-f.T0+.05)/.85;
+    if(rt>0&&rt<1){g2.strokeStyle=SUN;g2.lineWidth=1.6;g2.globalAlpha=(1-rt)*.9;g2.beginPath();g2.arc(f.origin[0],f.origin[1],6+f.maxD*1.02*(1-Math.pow(1-rt,2)),0,TAU);g2.stroke()}
+    var pt=(t-f.T0+.45)/.5;
+    if(pt>0&&pt<1){g2.fillStyle=SUN;g2.globalAlpha=.35*Math.sin(Math.PI*pt);g2.beginPath();g2.arc(f.origin[0],f.origin[1],5+9*pt,0,TAU);g2.fill()}
+  }
+
+  // the light under each ribbon, as far as it has formed
+  var uF=formed?1:clamp01((t-f.T1-.95)/f.SW);
+  if(uF>0){
+    g2.lineCap='round';
+    for(b=0;b<2;b++){g2.strokeStyle=b?SUN:INK;
+      g2.globalAlpha=(b?.034:.024)*glow;
+      for(i=0;i<4;i++){g2.lineWidth=f.A*(.36-.085*i);strand(f,b,f.mid,0,uF,tt,20)}
+      if(pk>.02){g2.globalAlpha=(b?.03:.02)*pk;g2.lineWidth=f.A*.62;strand(f,b,f.mid,0,uF,tt,22);g2.lineWidth=f.A*.48;strand(f,b,f.mid,0,uF,tt,22)}}
+  }
+  if(formed){
+    g2.lineCap='butt';
+    for(b=0;b<2;b++){g2.strokeStyle=b?SUN:INK;var ord=f['ord'+b];
+      for(i=ord.length-1;i>=0;i--){j=ord[i];g2.globalAlpha=f.as[j];g2.lineWidth=f.ws[j];strand(f,b,j,0,1,tt,G.phone?5:7)}}
+  }
+  // two notes running through it: one calls, the other answers
+  var c0=(t-f.T1-.72)/f.SW;
+  if(c0<=1.03){comet(f,0,c0,tt,1);comet(f,1,c0-.07,tt,1)}
+  else{var per=5.2,ph=(t-f.T1-.72-f.SW*1.03-.5)/per;if(ph>0){comet(f,0,(ph%1)*1.2-.1,tt,1);comet(f,1,((ph+.5)%1)*1.2-.1,tt,1)}}
+  g2.globalAlpha=1;
+}
+function wa(f,wi,t){return smooth((t-f.wins[wi].tIn)/.42)}
+function seg(p,a,dy){g2.strokeStyle=p.col?SUN:INK;g2.globalAlpha=a;g2.lineWidth=p.lw;g2.lineCap=p.lw<2&&p.al<1?'butt':'round';g2.beginPath();g2.moveTo(p.ax,p.ay+dy);g2.lineTo(p.bx+.01,p.by+dy);g2.stroke()}
+
+var flowRO=null,STAT=window.__flow={get f(){return FL},frames:0,cost:0,max:0,running:false};
+function flowStart(c,finished){
+  var my=++flowRun,f=flowBuild(flowFit());FL=f;
+  // finished: land on the living flow. Reduced motion: one still frame of it.
+  var t0=performance.now(),base=finished?f.tEnd+6.4:0;
+  if(noMotion){flowDraw(f,f.tEnd+6.4);STAT.running=false;watch();return}
+  STAT.frames=0;STAT.cost=0;STAT.max=0;STAT.running=true;
+  (function frame(now){
+    if(my!==flowRun)return;
+    if(!c.alive()||root.dataset.scene!=='4'){STAT.running=false;return}
+    var a=performance.now();flowDraw(f,base+(now-t0)/1000);a=performance.now()-a;STAT.frames++;STAT.cost+=a;if(a>STAT.max)STAT.max=a;STAT.t=base+(now-t0)/1000;
+    requestAnimationFrame(frame);
+  })(t0);
+  watch();
+  // if the figure's box changes (a phone's toolbar sliding away), refit without restarting the story
+  function watch(){
+    if(flowRO)flowRO.disconnect();if(!window.ResizeObserver)return;
+    var h0=$('fig').offsetHeight,w0=document.documentElement.clientWidth;
+    flowRO=new ResizeObserver(function(){
+      if(my!==flowRun||!c.alive())return flowRO.disconnect();
+      var h=$('fig').offsetHeight;if(Math.abs(h-h0)<2||document.documentElement.clientWidth!==w0)return;h0=h;
+      var nf=flowBuild(flowFit());f=nf;FL=nf;if(noMotion)flowDraw(f,f.tEnd+6.4);
+    });flowRO.observe($('fig'));
+  }
+}
+var root=$('root');
+
+Scenes([
+ {h:'Redesigned, a human is still in the work.',
+  d:'In the quote workflow from earlier, someone still approves the quote. What changes is who has to adapt.',
+  note:'Same sample workflow as before.',
+  play:async function(c){
+    $('w1').className='walker';$('goal1').className='goal';
+    c.settle();
+    await c.wait(450);c.show('ai1');
+    await c.wait(950);c.show('hu1');
+    await c.wait(500);$('w1').classList.add('show');c.show('pnote');
+    await c.wait(900);$('goal1').classList.add('lit');$('goal1').classList.add('ring');
+    await c.wait(400);c.show('under1');
+    await c.wait(500);
+  }},
+ {h:'Today, the human adapts to the software.',
+  d:'Switch tabs, copy the number, check the manual, and now learn to prompt, all to say yes to one quote.',
+  play:async function(c){
+    only('');$('chip').className='chip';$('say2').className='say';$('qline').className='';
+    runner._x=0;runner.style.transition='none';runner.style.transform='translateX('+under('d2')+'px)';runner._x=under('d2');
+    c.settle();
+    await c.wait(500);
+    for(var i=0;i<5;i++){c.show(['d1','d3','d2','d5','d6'][i]);await c.wait(240)}
+    await c.wait(500);
+    await runTo(c,under('d1'));only('d1');await c.wait(520);
+    await runTo(c,under('d2'));only('d2');await c.wait(380);$('chip').classList.add('in');await c.wait(420);
+    await runTo(c,under('d3'));only('d3');await c.wait(300);$('chip').classList.remove('in');$('qline').className='got';await c.wait(480);
+    await runTo(c,under('d6'));only('d6');await c.wait(650);
+    // and now one more thing to learn lands on the pile
+    c.show('d7');await c.wait(700);
+    await runTo(c,under('d7'));only('d7');await c.wait(800);
+    await runTo(c,under('d5'));only('d5');await c.wait(450);
+    await runTo(c,clearOf('d7'));only('');
+    if(runner._x>$('desk').offsetWidth*.55)$('say2').classList.add('flip');
+    await c.wait(250);$('say2').classList.add('in');
+    await c.wait(600);
+  }},
+ {h:'Redesigned, the technology adapts to the human.',
+  d:'<span class="beat" id="b1">Talk.</span> <span class="beat" id="b2">Point.</span> <span class="beat" id="b3">Adjust.</span> <span class="beat" id="b4">Done.</span>',
+  note:'A sample quote, for illustration only.',
+  night:true,
+  play:async function(c){
+    // reset
+    sheet.className='sheet pre rise';sheet.style.transform='';
+    $('li2').className='li';$('why').className='why';$('ok').className='ok';$('tot').className='t';
+    $('words').innerHTML='';$('spk').className='spk';touch.className='touch';
+    $('goal3').className='goal';$('sent').className='hand';$('after').className='coda after';
+    setLabor(2350);beat(0);
+    c.settle();lpath.style.opacity=0;
+    if(c.skip){ // the last frame: sent
+      setLabor(2100);beat(4);sheet.className='sheet gone';sheet.style.transform=flyTo();
+      $('goal3').className='goal lit';$('sent').className='hand in';$('after').className='coda after in';
+      $('words').innerHTML='<span class="in">\u201cSend it.\u201d</span>';
+      return;
+    }
+    // it comes to you
+    await c.wait(900);sheet.classList.remove('pre');
+    await c.wait(2300);sheet.classList.remove('rise');
+    // talk
+    beat(1);await speak(c,'\u201cWhy\u2019s this so high?\u201d');
+    await c.wait(250);sheet.classList.add('ask');$('li2').classList.add('hot');
+    await c.wait(500);$('why').classList.add('in');
+    await c.wait(1700);
+    // point
+    beat(2);$('words').classList.add('out');lassoGeom();var a=amtPos();
+    var p0=lpath.getPointAtLength(0);touchAt(p0.x,p0.y);touch.classList.add('in');
+    await c.wait(350);
+    await tw(c,1300,function(k){var p=lpath.getPointAtLength(LL*k);touchAt(p.x,p.y);lpath.style.strokeDashoffset=LL*(1-k)});
+    await c.wait(250);
+    // adjust: take hold of the number and pull it down a little
+    beat(3);
+    var p1=lpath.getPointAtLength(LL);
+    await tw(c,450,function(k){touchAt(p1.x+(a.x-p1.x)*k,p1.y+(a.y-p1.y)*k)});
+    $('why').classList.remove('in');$('tot').classList.add('live');
+    await c.wait(200);
+    await tw(c,1500,function(k){touchAt(a.x,a.y+20*k);setLabor(2350-250*k)});
+    await c.wait(300);touch.classList.remove('in');lpath.style.opacity=0;
+    await c.wait(450);$('ok').classList.add('in');
+    await c.wait(600);$('tot').classList.remove('live');sheet.classList.remove('ask');$('li2').classList.remove('hot');
+    await c.wait(1300);
+    // done
+    beat(4);await speak(c,'\u201cSend it.\u201d');
+    await c.wait(200);
+    sheet.style.transform=flyTo();sheet.classList.add('gone');
+    await c.wait(950);$('goal3').classList.add('lit');$('goal3').classList.add('ring');
+    await c.wait(500);$('sent').classList.add('in');
+    await c.wait(700);$('after').classList.add('in');
+    await c.wait(700);
+  }},
+ {h:'In 2027, AI will change how humans work with software.',
+  d:'The chatbot and the fixed app are on their way out. Interfaces will shape themselves around the person and the task, so humans stop adapting to software.',
+  night:true,
+  play:async function(c){
+    c.settle();
+    // the words are there from the start; the picture plays beside them
+    if(c.skip){c.show('leg','now','more');flowStart(c,true);return}
+    flowStart(c,false);
+    await c.wait(150);c.show('now');
+    await c.wait(150);c.show('more');
+    await c.wait((FL.T1+.9)*1000-300);c.show('leg');
+    await c.wait((FL.tEnd-FL.T1-.9)*1000);
+  }}
+]);
+// the finished quote folds up and travels to the outcome
+function flyTo(){
+  sheet.style.transform='';
+  var s=sheet.getBoundingClientRect(),g=$('goal3').getBoundingClientRect();
+  return 'translate('+(g.left+g.width/2-(s.left+s.width/2))+'px,'+(g.top+g.height/2-(s.top+s.height/2))+'px) scale(.05)';
+}
+})();
+</script>
+</body>
+</html>

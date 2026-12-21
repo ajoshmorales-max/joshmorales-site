@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing the gap</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="new.css">
+<style>
+/* 1: from inside the work you see the step you are on; then the view opens to the whole line */
+.inside{max-width:800px}
+.lens{position:relative;padding-top:78px;
+  -webkit-mask-image:radial-gradient(circle at var(--mx,30%) calc(100% - var(--bar) + 6px),#000 var(--r,70px),transparent calc(var(--r,70px) + 30px));
+          mask-image:radial-gradient(circle at var(--mx,30%) calc(100% - var(--bar) + 6px),#000 var(--r,70px),transparent calc(var(--r,70px) + 30px))}
+.lens.open{-webkit-mask-image:none;mask-image:none}
+.lens .walker{opacity:1;bottom:calc(var(--bar) + 3px)}
+.lens .row .blk{width:calc((100% - var(--g)) * var(--w))}
+.inside .caps{position:relative;height:24px;margin-top:14px}
+.inside .caps .hand{position:absolute;left:0;top:0;white-space:nowrap;transition:opacity .6s}
+.inside .caps .hand.pre{opacity:0}
+.inside .coda{margin-top:22px}
+
+/* 2: someone carries the model into the work */
+.carry{max-width:800px;--m:64px;--gap:64px}
+.carry .above{position:relative;height:60px}
+.carry .row .model{width:var(--m);border-right:0}
+.carry .row .gap{flex:none;width:var(--gap);height:0;border-top:1.5px dashed var(--line)}
+.carry .work{flex:1;display:flex;height:100%;min-width:0}
+.carry .work .blk{width:calc(100% * var(--w))}
+.carry .work .blk:last-child{border-right:0}
+.carry .under{position:relative;height:20px;margin-top:11px}
+.carry .under span{position:absolute;top:0;white-space:nowrap}
+.carry .under span+span{left:calc(var(--m) + var(--gap))}
+
+/* what the field already knows: three pieces to read, in the same dress as the links in the human section */
+.learned{display:flex;flex-direction:column;align-items:flex-start;gap:11px;margin-top:38px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.35}
+.learned b{font-weight:600;font-size:13px;color:var(--ink-2)}
+.learned a{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--sun)}
+.learned a:hover{text-decoration-color:var(--ink)}
+/* 3: the close, the opening played the other way round. The gap runs across the whole page and shuts, the one line it leaves
+   turns out to be the row of steps, the row folds into the outcome dot, and the dot opens up to fill the page. No numbers: a picture, not a forecast. */
+[data-scene="3"].frame{display:flex;flex-direction:column}
+[data-scene="3"] .head{margin-top:auto;padding-top:20px;position:relative;z-index:3}
+[data-scene="3"] .stage{align-self:stretch;margin-bottom:auto;padding:clamp(22px,4.6vh,40px) 0 20px}
+[data-scene="3"] h1{font-size:clamp(56px,min(10vw,17vh),124px);line-height:.98;letter-spacing:-.025em;max-width:none}
+[data-scene="3"] .deck{color:var(--ink);margin-top:clamp(16px,3vh,26px);font-size:20px}
+h1 .tt{display:block;transition:opacity .1s linear,transform .26s cubic-bezier(.2,1.2,.4,1);transform-origin:0 40%}
+h1 .tt.pre{opacity:0;transform:scale(1.14)}
+.dk{display:block;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.dk.pre{opacity:0;transform:translateY(10px)}
+.blend,.flood{position:fixed;left:0;right:0;top:0;bottom:var(--nb,70px);overflow:hidden;pointer-events:none}
+.blend{z-index:1;--bh:clamp(84px,17vh,140px)}
+.flood{z-index:2;background:var(--sun);visibility:hidden}
+.blend svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.blend .gap{fill:var(--paper-2);transition:opacity .25s}
+.blend .can{fill:none;stroke:var(--sun);stroke-width:9;stroke-linejoin:round;transition:opacity .25s}
+.blend .use{fill:none;stroke:var(--ink);stroke-width:6;stroke-linejoin:round;transition:opacity .2s}
+.blend .off{opacity:0}
+.blend .lab{position:absolute;font-size:18px;font-weight:600;line-height:1.2;white-space:nowrap;transition:opacity .25s}
+.blend .lab.pre{opacity:0}
+.blend .steps{position:absolute;left:0;right:0;top:calc(50% - var(--bh)/2);height:var(--bh);display:flex;transition:transform .42s cubic-bezier(.7,0,.3,1)}
+.blend .steps i{display:block;height:100%;width:calc(100% * var(--w));background:var(--ink);border-right:4px solid var(--paper);transform:scaleY(.045);transition:transform .3s cubic-bezier(.3,1.4,.5,1) calc(var(--k)*28ms),opacity .15s}
+.blend .steps i:last-child{border-right:0}
+.blend .steps.pre i{opacity:0}
+.blend .steps.up i{transform:none}
+.blend .steps.fold{transform:scale(0,.3)}
+.blend .goal{position:absolute;left:50%;top:50%;margin:calc((var(--g) - 10px)/-2) 0 0 calc((var(--g) - 10px)/-2);transition:opacity .15s,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.links{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:10px 34px;align-items:baseline;font-size:19px;font-weight:600}
+.links a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--ink)}
+.links a:hover{text-decoration-thickness:3px}
+.links a+a{font-weight:400}
+
+@media (max-width:760px){
+  .lens{padding-top:70px}
+  .inside .caps .hand{white-space:normal}
+  .inside .coda{margin-top:16px}
+  .carry{--m:46px;--gap:30px}
+  .carry .above{height:54px}
+  .learned{margin-top:28px;font-size:15px;gap:10px}
+  [data-scene="3"] h1{font-size:min(16.4vw,9.4vh,70px)}
+  [data-scene="3"] .deck{font-size:17px}
+  .blend{--bh:84px}
+  .blend .can{stroke-width:7}
+  .blend .use{stroke-width:5}
+  .blend .lab{font-size:15px}
+  .blend .steps i{border-right-width:3px}
+  .links{font-size:17px}
+}
+@media (max-height:860px) and (min-width:761px){.learned{margin-top:22px;padding-top:13px;gap:8px}}
+</style>
+</head>
+<body>
+<div class="frame" id="root" data-scene="1">
+  <div class="top"><span><b>Closing the gap.</b></span><span id="pos">1 of 3</span></div>
+
+  <header class="head">
+    <h1 class="swap" id="h1"></h1>
+    <p class="deck swap" id="deck"></p>
+  </header>
+
+  <main class="stage" aria-live="polite">
+    <div class="sc" data-s="1">
+      <div class="inside">
+        <div class="lens" id="lens" aria-label="A view of one step that opens up to show the whole workflow and its outcome">
+          <div class="walker" id="w1"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div>
+          <div class="row" id="row1"></div>
+        </div>
+        <div class="caps"><span class="hand" id="seeA">From inside, you see the step you&rsquo;re on.</span><span class="hand" id="seeB">From beside it, the whole shape.</span></div>
+        <p class="coda" data-a id="coda1">Redesign takes someone embedded in the work.</p>
+      </div>
+    </div>
+
+    <div class="sc" data-s="2">
+      <div class="carry" id="carry">
+        <div class="above"><div class="walker" id="w2"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div></div>
+        <div class="row">
+          <div class="blk ai model" id="model">AI</div>
+          <div class="gap"></div>
+          <div class="work" id="work"></div>
+          <div class="goal" id="goal2" aria-label="The outcome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
+        </div>
+        <div class="under cap"><span>The model</span><span>A customer&rsquo;s work</span></div>
+        <div class="learned" data-a id="learned"><b>What the field has learned so far</b>
+          <a href="https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">How Anthropic&rsquo;s engineers turn ideas into AI agents</a>
+          <a href="https://openai.com/index/forward-deployed-engineering-means/" target="_blank" rel="noopener">What FDE means at OpenAI</a>
+          <a href="https://latent.space/p/forward-deployed-engineer-best-practices" target="_blank" rel="noopener">The rise of the forward deployed engineer</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc" data-s="3">
+      <div class="blend" id="blend" role="img" aria-label="The gap between what AI can do and how many businesses use it closes. The line that is left becomes the row of steps, folds into one outcome dot, and the dot opens up to fill the page.">
+        <svg id="bsvg" aria-hidden="true"></svg>
+        <span class="lab" id="labC">Rate&nbsp;of&nbsp;AI advancement</span>
+        <span class="lab" id="labU">Rate&nbsp;of&nbsp;AI implementation</span>
+        <div class="steps pre" id="steps" aria-hidden="true"></div>
+        <div class="goal pre" id="goal5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
+      </div>
+      <div class="flood" id="flood" aria-hidden="true"></div>
+      <p class="links" data-a id="links">
+        <a href="https://cal.com/joshmorales-ai" target="_blank" rel="noopener">Book a call&nbsp;&rarr;</a>
+        <a href="https://joshmorales.ai/" target="_blank" rel="noopener">joshmorales.ai</a>
+      </p>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Scenes">
+    <span class="note" id="note"></span>
+    <div class="dots" id="dots"></div>
+    <div class="btns">
+      <button class="btn ghost" id="replay">Replay</button>
+      <button class="btn" id="back">Back</button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+  </nav>
+</div>
+
+<script src="join.js"></script>
+<script src="new.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+// the eight steps of the opening workflow, in hours; the sixth is the wait for approval
+var H=[3,6,5,6,5,7,6,2];
+var work=[],row1=[];
+H.forEach(function(h,i){
+  var b=document.createElement('div');b.className='blk'+(i===5?' wait':'');b.style.setProperty('--w',h/40);b.innerHTML='<span>'+(i+1)+'</span>';$('row1').appendChild(b);row1.push(b);
+  var w=document.createElement('div');w.style.setProperty('--w',h/40);$('work').appendChild(w);work.push(w);
+});
+var g1=document.createElement('div');g1.className='goal';g1.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';$('row1').appendChild(g1);
+
+function tw(c,ms,fn){
+  if(c.skip){fn(1);return Promise.resolve()}
+  return new Promise(function(res,rej){var t0=performance.now();(function f(t){
+    if(!c.alive())return rej(0);var k=Math.min(1,Math.max(0,(t-t0)/ms));fn(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);if(k<1)requestAnimationFrame(f);else res()})(t0)});
+}
+var walker=$('w2');
+function xOf(el,f){var r=el.getBoundingClientRect(),o=$('carry').getBoundingClientRect();return r.left-o.left+r.width*f}
+async function walkTo(c,x,ms){
+  if(c.skip){walker.style.transition='none';walker.style.transform='translateX('+x+'px)';return}
+  walker.classList.add('walking');walker.style.transition='transform '+ms+'ms linear,opacity .4s';walker.style.transform='translateX('+x+'px)';
+  await c.wait(ms);walker.classList.remove('walking');
+}
+
+// 3: the gap chart from "Keeping up with AI", drawn without its numbers, and the row of steps it resolves into
+var blend=$('blend'),bsvg=$('bsvg'),steps=$('steps'),NS='http://www.w3.org/2000/svg',B;
+H.forEach(function(h,k){var s=document.createElement('i');s.style.setProperty('--w',h/40);s.style.setProperty('--k',k);steps.appendChild(s)});
+var CAN=function(m){return Math.pow(2,m/3.61)},USE=function(m){return 1+(25.0/17.3-1)*m/12},TOP=CAN(12);
+function bbuild(){
+  bsvg.innerHTML='';
+  // the whole page, edge to edge; the two lines leave one point low on the left
+  var W=blend.clientWidth,Hh=blend.clientHeight,small=W<=760,base=Hh-(small?66:84),top=small?64:58;
+  bsvg.setAttribute('viewBox','0 0 '+W+' '+Hh);
+  function el(n,c){var e=document.createElementNS(NS,n);e.setAttribute('class',c);bsvg.appendChild(e);return e}
+  B={y0:Hh/2,X:function(m){return m/12*(W+8)-4},Y:function(v){return base-(v-1)/(TOP-1)*(base-top)},gap:el('path','gap'),can:el('path','can'),use:el('path','use')};
+  var lc=$('labC'),lu=$('labU'),pad=document.querySelector('.nav').getBoundingClientRect().left;
+  // the upper label stands clear of the curve on its left; the lower one sits under its own line
+  lc.style.left=pad+'px';lc.style.top=(top-lc.offsetHeight/2)+'px';
+  lu.style.left=pad+'px';lu.style.top=(base+16)+'px';
+}
+// m: how much of the year is drawn. k: how far the lower line has risen to the upper one. f: how far the one line has levelled out.
+function bdraw(m,k,f){
+  var n=Math.max(2,Math.ceil(m*6)),a=[],b=[];
+  for(var q=0;q<=n;q++){var t=m*q/n,yc=B.Y(CAN(t)),yu=B.Y(USE(t));yu+=(yc-yu)*k;yc+=(B.y0-yc)*f;yu+=(B.y0-yu)*f;
+    a.push(B.X(t).toFixed(1)+' '+yc.toFixed(1));b.push(B.X(t).toFixed(1)+' '+yu.toFixed(1))}
+  B.can.setAttribute('d','M'+a.join('L'));B.use.setAttribute('d','M'+b.join('L'));
+  B.gap.setAttribute('d','M'+a.join('L')+'L'+b.reverse().join('L')+'Z');
+}
+
+Scenes([
+ {h:'You can\u2019t see the shape of your own work from inside it.',
+  d:'',
+  play:async function(c){
+    var lens=$('lens'),w=$('w1');
+    // stand the person on the third step, and let them see only that far
+    var b=row1[2],x=b.offsetLeft+b.offsetWidth/2,R0=Math.max(50,b.offsetWidth*.62);
+    w.style.transform='translateX('+x+'px)';
+    lens.className='lens';lens.style.setProperty('--mx',x+'px');lens.style.setProperty('--r',R0+'px');
+    g1.className='goal';$('seeA').className='hand';$('seeB').className='hand pre';
+    c.settle();
+    await c.wait(2400);
+    $('seeA').classList.add('pre');
+    var far=lens.offsetWidth+60;
+    await tw(c,2600,function(k){lens.style.setProperty('--r',(R0+(far-R0)*k)+'px')});
+    lens.classList.add('open');
+    await c.wait(200);
+    g1.classList.add('lit');g1.classList.add('ring');$('seeB').classList.remove('pre');
+    await c.wait(1100);c.show('coda1');
+    await c.wait(500);
+  }},
+ {h:'The companies building AI send their own people into their customers\u2019 businesses.',
+  d:'Anthropic and OpenAI hire forward deployed engineers who work inside their customers&rsquo; businesses.',
+  play:async function(c){
+    work.forEach(function(w,i){w.className='blk'+(i===5?' wait':'')});
+    $('goal2').className='goal';
+    walker.className='walker';walker.style.transition='none';walker.style.transform='translateX('+xOf($('model'),.5)+'px)';
+    c.settle();
+    await c.wait(300);c.show('learned');
+    await c.wait(400);walker.classList.add('show');
+    await c.wait(900);
+    await walkTo(c,xOf(work[0],0),620);
+    for(var i=0;i<8;i++){
+      work[i].className='blk '+(i===5?'human':'ai');
+      await walkTo(c,xOf(work[i],1),Math.max(240,H[i]*62));
+    }
+    await walkTo(c,xOf($('goal2'),.5),220);
+    walker.classList.remove('show');$('goal2').classList.add('lit');$('goal2').classList.add('ring');
+    await c.wait(900);
+  }},
+ {h:'In 2027, start from the outcome.',
+  d:'Bring in someone who knows what AI can do today and can see your work with fresh eyes.',
+  play:async function(c){
+    var goal=$('goal5'),lc=$('labC'),lu=$('labU'),flood=$('flood'),sc=blend.parentNode,end=c.skip;
+    sc.style.setProperty('--nb',Math.round(innerHeight-document.querySelector('.nav').getBoundingClientRect().top)+'px');
+    $('h1').innerHTML='<span class="tt'+(end?'':' pre')+'" id="tt">'+$('h1').textContent+'</span>';
+    $('deck').innerHTML='<span class="dk'+(end?'':' pre')+'" id="dk">'+$('deck').innerHTML+'</span>';
+    steps.className='steps pre';goal.className='goal pre';lc.className=lu.className='lab pre';bsvg.innerHTML='';flood.style.cssText='';
+    if(end){flood.style.visibility='visible';c.settle();c.show('links');return}
+    bbuild();bdraw(0,0,0);
+    c.settle();
+    // about five seconds in all, at the pace of the opening. The gap opens across the whole page
+    await c.wait(120);
+    lc.classList.remove('pre');lu.classList.remove('pre');
+    await tw(c,850,function(k){bdraw(12*k,0,0)});
+    await c.wait(650);
+    // it shuts: the lower line comes up to meet the upper one
+    lu.classList.add('pre');lc.classList.add('pre');
+    await tw(c,560,function(k){bdraw(12,k,0)});
+    B.gap.classList.add('off');B.can.classList.add('off');
+    // the one line levels out and turns out to be the row of steps
+    await tw(c,420,function(k){bdraw(12,1,k)});
+    steps.classList.remove('pre');B.use.classList.add('off');void steps.offsetWidth;steps.classList.add('up');
+    await c.wait(620);
+    // the row folds into the outcome
+    steps.classList.add('fold');
+    await c.wait(330);goal.className='goal lit';
+    await c.wait(330);
+    // and the outcome opens up to fill the page
+    var W=blend.clientWidth,Hh=blend.clientHeight,at='px at '+W/2+'px '+Hh/2+'px)';
+    flood.style.visibility='visible';flood.style.clipPath='circle('+goal.offsetWidth/2+at;void flood.offsetWidth;
+    flood.style.transition='clip-path .5s cubic-bezier(.6,0,.3,1)';flood.style.clipPath='circle('+Math.ceil(Math.hypot(W,Hh)/2+2)+at;
+    await c.wait(400);$('tt').classList.remove('pre');
+    await c.wait(420);$('dk').classList.remove('pre');
+    await c.wait(260);c.show('links');
+    await c.wait(500);
+  }}
+]);
+})();
+</script>
+</body>
+</html>
