@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plug-in versus redesign: where would you plug AI in?</title>
+<title>How it played out: plugging AI in versus redesigning the work</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/700.css">
@@ -52,7 +52,9 @@ h1 .hl.go{background-size:100% .66em}
 [data-kind="intro"] .ex,[data-kind="outro"] .ex{display:none}
 [data-kind="outro"] .stage{padding-top:clamp(20px,4.5vh,44px)}
 [data-kind="outro"] .q{padding:20px 0 22px}
-[data-kind="outro"] .lead{margin-top:22px}
+[data-kind="outro"] .lead{margin-top:clamp(18px,3.4vh,30px);font-size:clamp(23px,2.5vw,30px);line-height:1.25}
+.mk{font-weight:500;background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/0% .62em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s cubic-bezier(.6,0,.2,1)}
+.mk.go{background-size:100% .62em}
 /* the opening: three everyday jobs, as they run today */
 .job{display:grid;grid-template-columns:250px 1fr;gap:36px;align-items:center;padding:22px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
 .job:last-of-type{border-bottom:1px solid var(--line)}
@@ -249,11 +251,13 @@ h1 .hl.go{background-size:100% .66em}
   .btn.ghost{padding:10px 6px}
 }
 @media (max-height:700px) and (min-width:761px){.head{padding-top:22px}.cmp{padding:20px 0 18px}}
+@media (max-height:760px) and (min-width:761px){[data-kind="outro"] .stage{padding:16px 0 12px}[data-kind="outro"] .q{padding:12px 0 13px}[data-kind="outro"] .q p{font-size:33px;margin-top:3px}[data-kind="outro"] .dir{margin-top:12px}[data-kind="outro"] .q .cap{margin-top:4px}[data-kind="outro"] .lead{margin-top:16px;font-size:23px}}
+@media (max-width:760px){[data-kind="outro"] .q p{font-size:min(29px,6.9vw)}}
 </style>
 </head>
 <body>
 <div class="frame" id="root" data-scene="1">
-  <div class="top"><span><b>Plug-in versus redesign.</b> Three everyday jobs</span><span id="pos">1 of 4</span></div>
+  <div class="top"><span><b>How it played out.</b> Three everyday jobs</span><span id="pos">1 of 4</span></div>
 
   <header class="head">
     <h1 class="swap" id="h1"></h1>
@@ -261,7 +265,7 @@ h1 .hl.go{background-size:100% .66em}
 
   <main class="stage" aria-live="polite">
     <div class="try">
-      <p class="lead" id="lead">Pick one job to see the difference.</p>
+      <p class="lead" id="lead">Pick one job to see plugging AI in versus redesigning the work.</p>
       <button type="button" class="job" id="j1"><span class="jt">Customer feedback</span><span class="mini"><i></i><i></i><i></i><i></i></span><span class="goarr" aria-hidden="true">&rarr;</span></button>
       <button type="button" class="job" id="j2"><span class="jt">Patient record reviews</span><span class="mini"><i></i><i></i><i></i><i></i></span><span class="goarr" aria-hidden="true">&rarr;</span></button>
       <button type="button" class="job" id="j3"><span class="jt">Sales pipeline</span><span class="mini"><i></i><i></i><i></i><i></i><i></i></span><span class="goarr" aria-hidden="true">&rarr;</span></button>
@@ -271,6 +275,7 @@ h1 .hl.go{background-size:100% .66em}
         <div class="dir" id="dirA"><i></i></div><div class="cap">Starts at step one</div></div>
       <div class="q back" id="qB"><small>Redesigning asks</small><p>What outcome do we actually need?</p>
         <div class="dir back" id="dirB"><i></i></div><div class="cap">Starts at the finish line</div></div>
+      <p class="lead" id="point">It takes knowing where to start, and a fresh perspective on <b class="mk">what’s actually possible.</b></p>
     </div>
     <div class="ex">
       <section class="cmp" id="cmpA">
@@ -317,7 +322,7 @@ h1 .hl.go{background-size:100% .66em}
 (function(){
 // step: [label, doneByAI, widthUnits]
 var SC=[
- {h:'Plug-in versus redesign.',kind:'intro'},
+ {h:'This is how it played out.',kind:'intro'},
  {h:'Customer feedback',
   old:[['Send a survey'],['A few people reply'],['Summarize the answers',1],['Read the report']],
   said:['Let\u2019s have AI write and send the surveys automatically.','AI can send reminders so more people answer.','We\u2019ll put a chatbot on the results so we can ask it questions.','AI can turn the report into a one-page summary.'],
@@ -558,11 +563,12 @@ function choose(n){if(picking||scene!==1)return;picking=true;setJob(n);PICKS={};
   setTimeout(function(){if(scene===1)go(2)},reduce?0:420)}
 ['j1','j2','j3'].forEach(function(id,n){$(id).onclick=function(){choose(n)}});
 async function outro(c){
-  $('qA').className='q';$('qB').className='q back';$('dirA').className='dir';$('dirB').className='dir back';
+  $('qA').className='q';$('qB').className='q back';$('dirA').className='dir';$('dirB').className='dir back';$('point').className='lead';var mk=$('point').querySelector('.mk');mk.classList.remove('go');
   void root.offsetWidth;root.classList.remove('instant');
   await c.wait(450);$('qA').classList.add('show');await c.wait(350);$('dirA').classList.add('go');
   await c.wait(1100);$('qB').classList.add('show');await c.wait(350);$('dirB').classList.add('go');
-  await c.wait(1300);
+  await c.wait(1100);$('point').classList.add('show');await c.wait(650);mk.classList.add('go');
+  await c.wait(900);
 }
 
 async function example(c,s,i){

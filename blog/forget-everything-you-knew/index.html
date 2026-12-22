@@ -83,11 +83,11 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
 .bridge.shift>p{display:none}
 .bridge.shift .big{display:block;position:relative;font-family:var(--serif);font-style:italic;font-size:clamp(35px,4.9vw,66px);line-height:1.1;letter-spacing:-.016em;max-width:15em;
   text-align:center;text-wrap:balance;padding-bottom:.42em;opacity:0;transform:translateY(.16em) scale(.96);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.bridge.shift .big .late{opacity:0;transition:opacity .5s ease}
+.bridge.shift .big .late{display:block;margin-top:.42em;text-wrap:balance;opacity:0;transform:translateY(.2em);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .bridge.shift .big i{position:absolute;left:50%;bottom:0;width:100vw;margin-left:-50vw;height:10px;background:var(--sun);
   transform:scaleX(0);transform-origin:0 50%;transition:transform .95s cubic-bezier(.65,0,.2,1)}
 .bridge.shift.b1 .big{opacity:1;transform:none}
-.bridge.shift.b2 .big .late{opacity:1}
+.bridge.shift.b2 .big .late{opacity:1;transform:none}
 .bridge.shift.b2 .big i{transform:scaleX(1)}
 .bridge.still *{transition:none!important;animation:none!important}
 /* the lead-in to the close: the gap itself. Two lines leave one point; what AI can do curves away, businesses using it creeps along,
@@ -156,7 +156,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
 <script>
 (function(){
 // file, name of the part, the part's own frame width (so the strip lines up with it), the line that leads into it,
-// how that line arrives ('draw', 'shift'), and for 'shift' the two halves of its one sentence
+// how that line arrives ('draw', 'shift'), and for 'shift' its two sentences
 var S=[
  ['open?lo=1&hi=4','Learnings from 2026',1180,''],
  ['s3','The 2026 results',1080,''],
@@ -164,7 +164,7 @@ var S=[
  ['s1','One workflow, two ways',1180,'Rebuilding starts with seeing the work differently. Here\u2019s one way to start.','draw'],
  ['s2','A whole year of it',1180,'Now picture a whole year of redesigning versus plugging in.'],
  ['why','Keeping up with AI',1180,'So why hasn\u2019t everyone redesigned already?'],
- ['s4','Plug-in versus redesign',1180,'','shift','Stuck on prompt tricks, most teams plugged AI into their old steps','and never redesigned the work.'],
+ ['s4','How it played out',1180,'','shift','Stuck on prompt tricks, most teams plugged AI in to automate the tasks in front of them.','They never redesigned the work itself.'],
  ['s5','The human\u2019s side of it',1180,'Redesign the work, and the human\u2019s part of it changes too.'],
  ['s6','Closing the gap',1180,'So who closes the gap?','gap']
 ];
@@ -212,8 +212,8 @@ function shiftIn(i,my,nav){
   later(function(){bridge.classList.add('on');try{bridge.focus()}catch(e){}},230);
   if(reduce){later(function(){bridge.classList.add('still','b1')},230);later(function(){bridge.classList.add('b2')},2600);later(function(){if(skipBridge)skipBridge()},5300);return}
   later(function(){bridge.classList.add('b1')},330);
-  later(function(){bridge.classList.add('b2')},2300);
-  later(function(){if(skipBridge)skipBridge()},5400);
+  later(function(){bridge.classList.add('b2')},2900);
+  later(function(){if(skipBridge)skipBridge()},6300);
 }
 // The lead-in that shows which gap is meant. Both lines start together: what AI can do doubles about every 3.61 months (about 10 times in the year),
 // businesses using it goes from 17.3% to 25.0% in the year (the same figures as the earlier chart, not printed here).
