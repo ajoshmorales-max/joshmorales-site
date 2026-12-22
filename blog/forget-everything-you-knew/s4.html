@@ -56,8 +56,21 @@ h1 .hl.go{background-size:100% .66em}
 /* the opening: three everyday jobs, as they run today */
 .job{display:grid;grid-template-columns:250px 1fr;gap:36px;align-items:center;padding:22px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
 .job:last-of-type{border-bottom:1px solid var(--line)}
+/* the jobs are choices: the whole row can be picked */
+.job{width:100%;text-align:left;cursor:pointer;grid-template-columns:250px 1fr 28px;-webkit-tap-highlight-color:transparent;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.job .mini i{transition:background-color .25s}
+.job .goarr{font-size:24px;line-height:1;transition:transform .25s}
+.job .jt{background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/0% .62em;justify-self:start;transition:background-size .3s cubic-bezier(.6,0,.2,1)}
+.job:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.job.on .jt,.job:focus-visible .jt{background-size:100% .62em}
+.job.on .mini i{background:var(--sun)}
+.job.on .goarr,.job:focus-visible .goarr{transform:translateX(6px)}
+.job.show.off{opacity:.25}
+.job.show.nudge{transform:translateX(6px)}
+@media (hover:hover){.job:hover .jt{background-size:100% .62em}.job:hover .mini i{background:var(--sun)}.job:hover .goarr{transform:translateX(6px)}}
+[data-kind="intro"] .lead{margin:0 0 22px}
 .job.show{opacity:1;transform:none}
-.job h2{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.15}
+.job .jt{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.15}
 .job .mini{display:flex;height:26px}
 .job .mini i{flex:0 0 calc(100% / 6);background:var(--ink);border-right:3px solid var(--paper)}
 .lead{font-family:var(--serif);font-size:23px;line-height:1.35;margin-top:26px;max-width:30em;text-wrap:pretty;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
@@ -181,8 +194,11 @@ h1 .hl.go{background-size:100% .66em}
   h1{font-size:31px}
   .stage{align-self:start;padding:18px 0 12px}
   .q,[data-kind="outro"] .q{padding:14px 0 16px}
-  .job{grid-template-columns:1fr;gap:9px;padding:14px 0 16px}
-  .job h2{font-size:21px}
+  .job{grid-template-columns:1fr 24px;gap:9px 12px;padding:16px 0 18px}
+  .job .mini{grid-row:2;grid-column:1/-1}
+  .job .goarr{grid-row:1;grid-column:2;font-size:21px}
+  [data-kind="intro"] .lead{margin:0 0 14px}
+  .job .jt{font-size:21px}
   .job .mini{height:20px}
   .job .mini i{border-right-width:2px}
   .lead{font-size:18.5px;margin-top:18px}
@@ -237,7 +253,7 @@ h1 .hl.go{background-size:100% .66em}
 </head>
 <body>
 <div class="frame" id="root" data-scene="1">
-  <div class="top"><span><b>Plug-in versus redesign.</b> Three everyday jobs</span><span id="pos">1 of 8</span></div>
+  <div class="top"><span><b>Plug-in versus redesign.</b> Three everyday jobs</span><span id="pos">1 of 4</span></div>
 
   <header class="head">
     <h1 class="swap" id="h1"></h1>
@@ -245,10 +261,10 @@ h1 .hl.go{background-size:100% .66em}
 
   <main class="stage" aria-live="polite">
     <div class="try">
-      <div class="job" id="j1"><h2>Customer feedback</h2><div class="mini"><i></i><i></i><i></i><i></i></div></div>
-      <div class="job" id="j2"><h2>Patient record reviews</h2><div class="mini"><i></i><i></i><i></i><i></i></div></div>
-      <div class="job" id="j3"><h2>Sales pipeline</h2><div class="mini"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <p class="lead" id="lead">For each job, pick the step where you would have plugged AI in during 2026.</p>
+      <p class="lead" id="lead">Pick one job to see the difference.</p>
+      <button type="button" class="job" id="j1"><span class="jt">Customer feedback</span><span class="mini"><i></i><i></i><i></i><i></i></span><span class="goarr" aria-hidden="true">&rarr;</span></button>
+      <button type="button" class="job" id="j2"><span class="jt">Patient record reviews</span><span class="mini"><i></i><i></i><i></i><i></i></span><span class="goarr" aria-hidden="true">&rarr;</span></button>
+      <button type="button" class="job" id="j3"><span class="jt">Sales pipeline</span><span class="mini"><i></i><i></i><i></i><i></i><i></i></span><span class="goarr" aria-hidden="true">&rarr;</span></button>
     </div>
     <div class="ask">
       <div class="q" id="qA"><small>Adding AI asks</small><p>Which step can AI help with?</p>
@@ -366,7 +382,10 @@ var SC=[
    count:function(p){return String(Math.round(100*p))}}},
  {h:'Redesign is primarily a perspective problem.',hl:'Redesign',kind:'outro'}
 ];
-var N=SC.length;
+// the reader follows one job of their choice: 1 choose, 2 that job, 3 the same job zoomed out, 4 the point of it
+var N=4,JOB=null;try{var jj=sessionStorage.getItem('job');if(jj!==null&&+jj>=0&&+jj<3)JOB=+jj}catch(e){}
+function at(i){var j=JOB||0;return i===1?0:i===2?1+j*2:i===3?2+j*2:SC.length-1}
+function setJob(n){JOB=n;try{sessionStorage.setItem('job',n)}catch(e){}}
 var $=function(id){return document.getElementById(id)};
 var root=$('root'),h1=$('h1');
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -524,13 +543,20 @@ async function zoomOut(c,s){
 }
 
 async function intro(c){
-  ['j1','j2','j3'].forEach(function(id){$(id).className='job'});$('lead').className='lead';
+  picking=false;['j1','j2','j3'].forEach(function(id,n){$(id).className='job'+(JOB===n?' was':'')});$('lead').className='lead';
   void root.offsetWidth;root.classList.remove('instant');
   await c.wait(450);
-  for(var i=1;i<=3;i++){$('j'+i).classList.add('show');await c.wait(320)}
-  await c.wait(500);$('lead').classList.add('show');
-  await c.wait(500);
+  $('lead').classList.add('show');await c.wait(300);
+  for(var i=1;i<=3;i++){$('j'+i).classList.add('show');await c.wait(200)}
+  await c.wait(700);
+  // a small ripple down the list says the jobs can be picked
+  for(var q=1;q<=3&&!picking;q++){$('j'+q).classList.add('nudge');await c.wait(170);$('j'+q).classList.remove('nudge')}
 }
+var picking=false;
+function choose(n){if(picking||scene!==1)return;picking=true;setJob(n);PICKS={};
+  ['j1','j2','j3'].forEach(function(id,k){$(id).classList.add('show');$(id).classList.remove('nudge','was');$(id).classList.add(k===n?'on':'off')});
+  setTimeout(function(){if(scene===1)go(2)},reduce?0:420)}
+['j1','j2','j3'].forEach(function(id,n){$(id).onclick=function(){choose(n)}});
 async function outro(c){
   $('qA').className='q';$('qB').className='q back';$('dirA').className='dir';$('dirB').className='dir back';
   void root.offsetWidth;root.classList.remove('instant');
@@ -624,7 +650,7 @@ function chrome(i){
 function go(i,opts){
   opts=opts||{};var skip=!!opts.skip||reduce;var changed=i!==scene;
   scene=i;run++;var my=run;window.__done=false;chrome(i);
-  var s=SC[i-1],c=ctx(my,skip);
+  var si=at(i),s=SC[si],c=ctx(my,skip);
   function body(){
     if(my!==run)return;
     root.classList.add('instant');root.dataset.scene=i;
@@ -635,7 +661,7 @@ function go(i,opts){
     else h1.textContent=s.h;
     $('note').textContent=s.src||'';$('note').className='note'+(s.src?' pre':'');
     h1.classList.remove('out');
-    (s.kind==='intro'?intro(c):s.kind==='outro'?outro(c):s.zoom?zoomOut(c,s):example(c,s,i)).then(function(){if(my!==run)return;
+    (s.kind==='intro'?intro(c):s.kind==='outro'?outro(c):s.zoom?zoomOut(c,s):example(c,s,si)).then(function(){if(my!==run)return;
       if(skip){void root.offsetWidth;requestAnimationFrame(function(){root.classList.remove('instant')})}
       window.__done=true}).catch(function(){});
   }
@@ -643,12 +669,12 @@ function go(i,opts){
   else body();
 }
 // Next before a pick shows the usual choice, so nobody gets stuck
-$('next').onclick=function(){if(awaiting)return awaiting();if(scene===N&&JOIN.on)return JOIN.end();go(scene===N?1:scene+1)};
+$('next').onclick=function(){if(awaiting)return awaiting();if(scene===1)return choose(JOB||0);if(scene===N&&JOIN.on)return JOIN.end();go(scene===N?1:scene+1)};
 $('back').onclick=function(){if(scene>1)go(scene-1);else if(JOIN.prev)JOIN.post('prev')};
 $('replay').onclick=function(){go(scene)};
 document.addEventListener('keydown',function(e){
   if(e.metaKey||e.ctrlKey||e.altKey)return;
-  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();if(awaiting)awaiting();else if(scene<N)go(scene+1);else if(JOIN.next)JOIN.post('next')}
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();if(awaiting)awaiting();else if(scene===1)choose(JOB||0);else if(scene<N)go(scene+1);else if(JOIN.next)JOIN.post('next')}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();if(scene>1)go(scene-1);else if(JOIN.prev)JOIN.post('prev')}
   else if(e.key==='r'||e.key==='R'){go(scene)}
 });
