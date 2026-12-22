@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://joshmorales.ai/blog/forget-everything-you-knew/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
 <style>
@@ -41,6 +42,18 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .segs button::before{content:"";width:100%;height:3px;border-radius:3px;background:var(--line);transition:background-color .3s}
 .segs button.seen::before{background:var(--ink);opacity:.38}
 .segs button[aria-current="true"]::before{background:var(--ink)}
+/* the site's own menu, so a reader can leave for the rest of the site from any slide. Same pills as the other pages */
+.site{max-width:1180px;margin:0 auto;padding:14px 44px 8px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.site a{--pill:#0E1220;color:#F4EEE2;background:var(--pill);border-radius:99px;text-decoration:none;white-space:nowrap;transition:background-color .3s,color .3s,padding .45s cubic-bezier(.2,1.2,.35,1)}
+.night .site a{--pill:rgba(244,238,226,.12)}
+.site nav{display:flex;gap:8px}
+.site nav a{font-size:14px;line-height:1.35;padding:7px 14px}
+.site nav a:hover,.site nav a[aria-current]{background:var(--sun);color:#0E1220}
+.site a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.site .name{display:inline-flex;align-items:center;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.35;padding:4px 15px}
+.site .pop{order:-1;flex:none;width:0;height:32px;margin:-4px 0;border-radius:50%;object-fit:cover;opacity:0;transform:scale(.3) rotate(-20deg);filter:saturate(.88) sepia(.08) contrast(1.03);
+  transition:width .45s cubic-bezier(.2,1.2,.35,1),margin .45s cubic-bezier(.2,1.2,.35,1),opacity .2s,transform .45s cubic-bezier(.2,1.3,.35,1)}
+@media (hover:hover){.site .name:hover .pop,.site .name:focus-visible .pop{width:32px;margin:-4px 9px -4px -9px;opacity:1;transform:none}}
 .view{flex:1;min-height:0;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent;transition:opacity .25s ease}
 /* the line that carries the reader from one part to the next */
@@ -102,17 +115,25 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
   .bridge.draw .bl{height:8px;margin-top:-4px}
   .bridge.shift .big i{height:8px}
   .in{padding:0 18px}
-  .bar{height:38px}
+  .site{padding:9px 18px 4px;gap:8px}
+  .site .name{font-size:16px;padding:4px 12px}
+  .site nav{gap:5px}
+  .site nav a{font-size:13px;padding:6px 11px}
+  .bar{height:32px}
   .where{font-size:12px}
   .segs{gap:3px}
   .segs button{width:20px}
   .bridge{padding:0 26px 12vh}
 }
-@media (max-width:440px){.segs button{width:16px}}
+@media (max-width:440px){.segs button{width:16px}.site .name{font-size:15px;padding:4px 11px}.site nav{gap:4px}.site nav a{font-size:12px;padding:6px 9px}}
 </style>
 </head>
 <body>
 <div class="strip grain">
+  <header class="site" id="site">
+    <a class="name" href="/">Josh Morales<img class="pop" src="/assets/josh.jpg" width="200" height="200" alt="" aria-hidden="true"></a>
+    <nav aria-label="Main"><a href="/portfolio/">Work</a><a href="/blog/" aria-current="true">Writing</a><a href="https://cal.com/joshmorales-ai">Book a call</a></nav>
+  </header>
   <div class="in" id="in"><div class="bar">
     <span class="where"><b id="name"></b></span>
     <nav class="segs" id="segs" aria-label="Parts"></nav>

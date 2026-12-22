@@ -75,6 +75,12 @@ h1 .tt.pre{opacity:0;transform:scale(1.14)}
 .links a:hover{text-decoration-thickness:3px}
 .links a+a{font-weight:400}
 
+/* the way on to the other article */
+.nextup{position:relative;z-index:3;max-width:560px;margin-top:clamp(20px,4vh,34px);padding-top:clamp(12px,2vh,16px);border-top:1.5px solid var(--ink);font-size:16px;line-height:1.4}
+.nextup span{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.nextup a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.nextup a:hover{text-decoration-thickness:3px}
+
 @media (max-width:760px){
   .lens{padding-top:70px}
   .inside .caps .hand{white-space:normal}
@@ -144,8 +150,9 @@ h1 .tt.pre{opacity:0;transform:scale(1.14)}
       <div class="flood" id="flood" aria-hidden="true"></div>
       <p class="links" data-a id="links">
         <a href="https://cal.com/joshmorales-ai" target="_blank" rel="noopener">Book a call&nbsp;&rarr;</a>
-        <a href="https://joshmorales.ai/" target="_blank" rel="noopener">joshmorales.ai</a>
+        <a href="/" target="_top">joshmorales.ai</a>
       </p>
+      <p class="nextup" data-a id="nextup"><span>Read next</span> <a href="/blog/stop-prompting-start-talking/" target="_top">How to talk to AI: you don&rsquo;t need to learn to prompt anymore</a></p>
     </div>
   </main>
 
@@ -260,7 +267,7 @@ Scenes([
     $('h1').innerHTML='<span class="tt'+(end?'':' pre')+'" id="tt">'+$('h1').textContent+'</span>';
     $('deck').innerHTML='<span class="dk'+(end?'':' pre')+'" id="dk">'+$('deck').innerHTML+'</span>';
     steps.className='steps pre';goal.className='goal pre';lc.className=lu.className='lab pre';bsvg.innerHTML='';flood.style.cssText='';
-    if(end){flood.style.visibility='visible';c.settle();c.show('links');return}
+    if(end){flood.style.visibility='visible';c.settle();c.show('links','nextup');return}
     bbuild();bdraw(0,0,0);
     c.settle();
     // about five seconds in all, at the pace of the opening. The gap opens across the whole page
@@ -286,7 +293,7 @@ Scenes([
     flood.style.transition='clip-path .5s cubic-bezier(.6,0,.3,1)';flood.style.clipPath='circle('+Math.ceil(Math.hypot(W,Hh)/2+2)+at;
     await c.wait(400);$('tt').classList.remove('pre');
     await c.wait(420);$('dk').classList.remove('pre');
-    await c.wait(260);c.show('links');
+    await c.wait(260);c.show('links','nextup');
     await c.wait(500);
   }}
 ]);
