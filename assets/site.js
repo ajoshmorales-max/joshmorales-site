@@ -71,9 +71,14 @@ if(!still&&'IntersectionObserver' in window){
 const scraps=[...document.querySelectorAll('.pscrap2')];
 let DY=-1;const drift=()=>{const y=scrollY;if(y===DY)return;DY=y;const v=[[-1,-.5],[1,-.4],[.6,.6]];scraps.forEach((s,i)=>{s.style.translate=`${v[i][0]*y*.08}px ${v[i][1]*y*.12}px`})};
 if(!still){
-  /* paper hangs loose: a slow, even sway; the headline strip holds still */
-  const SW=scraps.map(()=>[Math.random(),Math.random()]);const sway=t=>{if(scrollY>innerHeight)return;scraps.forEach((e,i)=>{e.style.rotate=(Math.sin(t/1000*(.45+SW[i][0]*.22)+SW[i][1]*6.28)*.5).toFixed(3)+'deg'})};
-  const go=()=>{let lenis=null;if(window.Lenis){lenis=new Lenis({lerp:.09})}const f=t=>{if(lenis)lenis.raf(t);drift();sway(t);requestAnimationFrame(f)};requestAnimationFrame(f)};
+  document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>');
+  /* stop motion, cleaned up: paper is nudged from pose to pose about twice a second, each piece on its own beat,
+     and eases into every pose instead of jumping. The nudges are bigger just after it lands, then settle. */
+  const SWS=new Map();const sway=(e,a,r,t)=>{let s=SWS.get(e);if(!s){const R=()=>Math.random()*2-1;s={b:430+Math.random()*190,o:Math.random()*900,p:[]};for(let i=0;i<9;i++){let q;do{q=[R(),R(),R()]}while(i&&Math.abs(q[2]-s.p[i-1][2])<.6);s.p.push(q)}SWS.set(e,s)}
+    const u=(t+s.o)/s.b,n=Math.floor(u),k=Math.min(1,(u-n)*s.b/270),q=k*k*(3-2*k),A=s.p[n%9],B=s.p[(n+1)%9],m=1+1.3*Math.exp(-Math.max(0,t-1300)/700);return[0,1,2].map(i=>(A[i]+(B[i]-A[i])*q)*m*(i<2?a:r))};
+  const t2=document.querySelector('.tear2'),tapes=[...document.querySelectorAll('.tape2')];let bn=0;setInterval(()=>{if(document.hidden)return;bn=(bn+1)%3;for(const e of tapes)e.dataset.b=bn},190);
+  const poses=t=>{if(scrollY>innerHeight)return;scraps.forEach(e=>{e.style.rotate=sway(e,0,.75,t)[2].toFixed(3)+'deg'});if(t2)t2.style.rotate=sway(t2,0,.14,t)[2].toFixed(3)+'deg'};
+  const go=()=>{let lenis=null;if(window.Lenis){lenis=new Lenis({lerp:.09})}const f=t=>{if(lenis)lenis.raf(t);drift();poses(t);requestAnimationFrame(f)};requestAnimationFrame(f)};
   const sc=document.createElement('script');sc.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';sc.onload=go;sc.onerror=go;document.head.appendChild(sc);
 }
 })();

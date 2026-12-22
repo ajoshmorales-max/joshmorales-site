@@ -110,7 +110,7 @@ footer{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;jus
 /* stop motion */
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
 /* grain motion: livelier noise grain, no dust */
-@keyframes grainLive{0.0%{transform:translate3d(0px,0px,0)}12.5%{transform:translate3d(-37px,81px,0)}25.0%{transform:translate3d(53px,-24px,0)}37.5%{transform:translate3d(-91px,-57px,0)}50.0%{transform:translate3d(29px,67px,0)}62.5%{transform:translate3d(-63px,12px,0)}75.0%{transform:translate3d(88px,-71px,0)}87.5%{transform:translate3d(-14px,-96px,0)}}
+@keyframes grainLive{0.0%{transform:translate3d(0px,0px,0);opacity:0.450}12.5%{transform:translate3d(-37px,81px,0);opacity:0.475}25.0%{transform:translate3d(53px,-24px,0);opacity:0.440}37.5%{transform:translate3d(-91px,-57px,0);opacity:0.480}50.0%{transform:translate3d(29px,67px,0);opacity:0.455}62.5%{transform:translate3d(-63px,12px,0);opacity:0.470}75.0%{transform:translate3d(88px,-71px,0);opacity:0.435}87.5%{transform:translate3d(-14px,-96px,0);opacity:0.475}}
 body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;background-image:url(/assets/grain-d.png);background-size:200px 200px;animation:grainLive .5s steps(1,end) infinite;opacity:0.46}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
 /* retro print: fine halftone screen + slight plate misregistration */
@@ -364,12 +364,15 @@ html.hold body *,html.hold body::after{animation-play-state:paused!important}
 @media(max-width:600px){.rx-grid{--cols:2!important}.lc{min-height:0}.dbar .pw,.dbar .back,.dbar .cl{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.sb .bar .fill{width:var(--w);transition:none}.lc .st,.lc .tags li{opacity:1!important;transition:none;transform:rotate(-8deg) scale(1)!important}.lc .tags li{transform:none!important}.lc .dots i{background:#C2391B}.day .dbar .pw{width:0}.day .dbar .back{opacity:1}}
 @media(max-width:600px){nav{gap:4px!important}nav .me{white-space:nowrap;font-size:16px;padding:4px 11px}nav .pill{font-size:12px;padding:5px 9px;white-space:nowrap}}
+.boil[data-b="0"]{filter:url(#boil0)}.boil[data-b="1"]{filter:url(#boil1)}.boil[data-b="2"]{filter:url(#boil2)}
+@media(prefers-reduced-motion:reduce){.boil{filter:none!important}}
 </style>
 <script>document.documentElement.classList.add("hold");setTimeout(function(){document.documentElement.classList.remove("hold")},3000)</script>
 
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="boil0" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="10"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter><filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="17"/><feDisplacementMap in="SourceGraphic" scale="2.8000000000000003"/></filter><filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="24"/><feDisplacementMap in="SourceGraphic" scale="3.1"/></filter></defs></svg>
 <nav class="g"><a class="me" href="/">Josh Morales<img class="pop" src="/assets/josh.jpg" width="200" height="200" alt="" aria-hidden="true"></a><a class="pill hide" href="/portfolio/">Work</a><a class="pill hide" href="/blog/">Writing</a><a class="pill call" href="https://cal.com/joshmorales-ai">Book a call</a></nav>
 
 <header class="hero" id="hero">
@@ -597,10 +600,15 @@ const settle=t=>{const y=scrollY;if(Math.abs(y-lastY)>.5){lastY=y;stillSince=t;r
     if(f==='auto'){if(h<=room-32)pts.push(top(e)+h/2-nh-room/2);else{const hd=e.firstElementChild||e;let o=0,n=hd;while(n){o+=n.offsetTop;n=n.offsetParent}const p=o-nh-28;pts.push(p);heads.add(Math.round(p))}}else pts.push(top(e)+(h-vh)*f)});
   let best=null,bd=1e9;for(const p0 of pts){if(heads.has(Math.round(p0))&&y>p0+4)continue;const p=Math.max(0,Math.min(max,p0)),d=Math.abs(p-y);if(d<bd){bd=d;best=p}}
   if(bd>6&&bd<vh*.2){snapping=true;if(lenis)lenis.scrollTo(best,{duration:.7,easing:x=>1-Math.pow(1-x,3)});else scrollTo({top:best,behavior:'smooth'})}};
-let lastP=0,lastQ=-1;/* paper hangs loose: a slow, even sway instead of poses */
-const SWS=new Map();const sway=(e,a,r,t)=>{let s=SWS.get(e);if(!s){s=[0,1,2,3].map(()=>Math.random());SWS.set(e,s)}const k=t/1000;return[Math.sin(k*(.55+s[0]*.25)+s[1]*6.28)*a,Math.sin(k*(.5+s[2]*.25)+s[3]*6.28)*a,Math.sin(k*(.42+s[3]*.2)+s[0]*6.28)*r]};
+let lastP=0,lastQ=-1;/* stop motion, cleaned up: paper is nudged from pose to pose about twice a second, each piece on its own beat,
+   and eases into every pose instead of jumping. The nudges are bigger just after it lands, then settle. */
+const SWS=new Map();const sway=(e,a,r,t)=>{let s=SWS.get(e);if(!s){const R=()=>Math.random()*2-1;s={b:430+Math.random()*190,o:Math.random()*900,p:[]};for(let i=0;i<9;i++){let q;do{q=[R(),R(),R()]}while(i&&Math.abs(q[2]-s.p[i-1][2])<.6);s.p.push(q)}SWS.set(e,s)}
+  const u=(t+s.o)/s.b,n=Math.floor(u),k=Math.min(1,(u-n)*s.b/270),q=k*k*(3-2*k),A=s.p[n%9],B=s.p[(n+1)%9],m=1+1.3*Math.exp(-Math.max(0,t-1300)/700);return[0,1,2].map(i=>(A[i]+(B[i]-A[i])*q)*m*(i<2?a:r))};
+/* the tape's edge wobbles, a touch slower than before */
+if(!still){let bn=0;const BT=[...document.querySelectorAll('.boil')];setInterval(()=>{if(document.hidden)return;bn=(bn+1)%3;for(const e of BT)e.dataset.b=bn},190)}
 let LPQ=-1;
-const frame=t=>{if(lenis)lenis.raf(t);settle(t);if(scrollY<innerHeight*2)shs.forEach(e=>J.set(e,sway(e,2.4,.45,t)));heroFrame();if(vis(queue)){const p=prog(queue);if(p!==LPQ){LPQ=p;paint(p)}}
+const loose=[...document.querySelectorAll('.cd,.ex,.lfig')];
+const frame=t=>{if(lenis)lenis.raf(t);loose.forEach(e=>{if(vis(e)&&!e.matches(':hover'))e.style.rotate=sway(e,0,.26,t)[2].toFixed(3)+'deg'});settle(t);if(scrollY<innerHeight*2)shs.forEach(e=>J.set(e,sway(e,1.7,.5,t)));heroFrame();if(vis(queue)){const p=prog(queue);if(p!==LPQ){LPQ=p;paint(p)}}
   if(vis(bgSec)){const q=clamp((innerHeight*.9-(geo(bgSec)[0]-scrollY))/(innerHeight*.55),0,1);if(q!==lastQ){lastQ=q;fillBars(q)}}
   requestAnimationFrame(frame)};
 if(!still)requestAnimationFrame(frame);else{paint(1);fillBars(1)}

@@ -168,7 +168,7 @@ html.lenis, html.lenis body { height: auto; }
 /* stop motion */
 @media (prefers-reduced-motion: reduce){body::after{animation:none}}
 /* grain motion: livelier noise grain, no dust */
-@keyframes grainLive{0.0%{transform:translate3d(0px,0px,0)}12.5%{transform:translate3d(-37px,81px,0)}25.0%{transform:translate3d(53px,-24px,0)}37.5%{transform:translate3d(-91px,-57px,0)}50.0%{transform:translate3d(29px,67px,0)}62.5%{transform:translate3d(-63px,12px,0)}75.0%{transform:translate3d(88px,-71px,0)}87.5%{transform:translate3d(-14px,-96px,0)}}
+@keyframes grainLive{0.0%{transform:translate3d(0px,0px,0);opacity:0.310}12.5%{transform:translate3d(-37px,81px,0);opacity:0.335}25.0%{transform:translate3d(53px,-24px,0);opacity:0.300}37.5%{transform:translate3d(-91px,-57px,0);opacity:0.340}50.0%{transform:translate3d(29px,67px,0);opacity:0.315}62.5%{transform:translate3d(-63px,12px,0);opacity:0.330}75.0%{transform:translate3d(88px,-71px,0);opacity:0.295}87.5%{transform:translate3d(-14px,-96px,0);opacity:0.335}}
 body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;background-image:url(/assets/grain-paper.png);background-size:200px 200px;animation:grainLive .5s steps(1,end) infinite;opacity:0.32}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
 /* retro print: fine halftone screen + slight plate misregistration */
@@ -184,3 +184,5 @@ h1,h2{text-shadow:-.016em .005em 0 rgba(47,75,219,.32),.012em -.004em 0 rgba(230
 /* headings break evenly; label-and-text tables stack on phones */
 h1,h2,h3{text-wrap:balance}
 @media(max-width:600px){.stack td{display:block;width:auto!important;padding-right:0}.stack td:first-child{border-bottom:0;padding-bottom:0}.stack td:last-child{padding-top:.25rem;padding-bottom:1rem}}
+.tape2[data-b="0"]{filter:url(#boil0)}.tape2[data-b="1"]{filter:url(#boil1)}.tape2[data-b="2"]{filter:url(#boil2)}
+@media(prefers-reduced-motion:reduce){.tape2{filter:none!important}}
