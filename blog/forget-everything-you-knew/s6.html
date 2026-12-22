@@ -25,7 +25,7 @@
 .inside .caps .hand.pre{opacity:0}
 .inside .coda{margin-top:22px}
 
-/* 2: someone carries the model into the work */
+/* 3: someone carries the model into the work */
 .carry{max-width:800px;--m:64px;--gap:64px}
 .carry .above{position:relative;height:60px}
 .carry .row .model{width:var(--m);border-right:0}
@@ -42,13 +42,33 @@
 .learned b{font-weight:600;font-size:13px;color:var(--ink-2)}
 .learned a{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--sun)}
 .learned a:hover{text-decoration-color:var(--ink)}
-/* 3: the close, the opening played the other way round. The gap runs across the whole page and shuts, the one line it leaves
+/* 2: what the specialist does */
+[data-scene="2"] h1{font-size:clamp(32px,min(3.7vw,6vh),50px);line-height:1.1;max-width:22em}
+h1 .mk{background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/0% .62em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s cubic-bezier(.6,0,.2,1)}
+h1 .mk.go{background-size:100% .62em}
+.does{max-width:640px}
+.job{display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:center;padding:17px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job p{font-family:var(--serif);font-size:25px;line-height:1.16;letter-spacing:-.005em;text-wrap:balance}
+.ico{display:flex;align-items:center;justify-content:flex-end;height:30px;gap:0}
+.ico u{display:block;height:20px;background:var(--ink);margin-left:2px;text-decoration:none}
+.ico u.s{background:var(--sun)}
+.ico u.v{flex:1;height:20px;background:none;border:1.5px dashed var(--line);margin:0}
+.ico .goal{width:30px;height:30px;margin:0;border-width:1.5px}
+.ico .wv{display:flex;align-items:center;gap:2.5px;margin-right:9px}
+.ico .wv i{display:block;width:2.5px;border-radius:2px;background:var(--sun);height:8px}
+.ico .wv i:nth-child(2){height:18px}.ico .wv i:nth-child(3){height:12px}.ico .wv i:nth-child(4){height:20px}
+.ico .p{position:relative;width:18px;height:28px;flex:none}
+.ico .p .walker{left:9px;bottom:0}
+.ico .p .walker>div{transform:scale(.9)}
+
+/* 4: the close, the opening played the other way round. The gap runs across the whole page and shuts, the one line it leaves
    turns out to be the row of steps, the row folds into the outcome dot, and the dot opens up to fill the page. No numbers: a picture, not a forecast. */
-[data-scene="3"].frame{display:flex;flex-direction:column}
-[data-scene="3"] .head{margin-top:auto;padding-top:20px;position:relative;z-index:3}
-[data-scene="3"] .stage{align-self:stretch;margin-bottom:auto;padding:clamp(22px,4.6vh,40px) 0 20px}
-[data-scene="3"] h1{font-size:clamp(56px,min(10vw,17vh),124px);line-height:.98;letter-spacing:-.025em;max-width:none}
-[data-scene="3"] .deck{color:var(--ink);margin-top:clamp(16px,3vh,26px);font-size:20px}
+[data-scene="4"].frame{display:flex;flex-direction:column}
+[data-scene="4"] .head{margin-top:auto;padding-top:20px;position:relative;z-index:3}
+[data-scene="4"] .stage{align-self:stretch;margin-bottom:auto;padding:clamp(22px,4.6vh,40px) 0 20px}
+[data-scene="4"] h1{font-size:clamp(56px,min(10vw,17vh),124px);line-height:.98;letter-spacing:-.025em;max-width:none}
+[data-scene="4"] .deck{color:var(--ink);margin-top:clamp(16px,3vh,26px);font-size:20px}
 h1 .tt{display:block;transition:opacity .1s linear,transform .26s cubic-bezier(.2,1.2,.4,1);transform-origin:0 40%}
 h1 .tt.pre{opacity:0;transform:scale(1.14)}
 .dk{display:block;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -88,8 +108,12 @@ h1 .tt.pre{opacity:0;transform:scale(1.14)}
   .carry{--m:46px;--gap:30px}
   .carry .above{height:54px}
   .learned{margin-top:28px;font-size:15px;gap:10px}
-  [data-scene="3"] h1{font-size:min(16.4vw,9.4vh,70px)}
-  [data-scene="3"] .deck{font-size:17px}
+  .job{grid-template-columns:62px 1fr;gap:14px;padding:13px 0}
+  [data-scene="2"] h1{font-size:min(27px,4.1vh)}
+  .job p{font-size:20px}
+  .ico{transform:scale(.82);transform-origin:100% 50%}
+  [data-scene="4"] h1{font-size:min(16.4vw,9.4vh,70px)}
+  [data-scene="4"] .deck{font-size:17px}
   .blend{--bh:84px}
   .blend .can{stroke-width:7}
   .blend .use{stroke-width:5}
@@ -97,12 +121,13 @@ h1 .tt.pre{opacity:0;transform:scale(1.14)}
   .blend .steps i{border-right-width:3px}
   .links{font-size:17px}
 }
+@media (max-height:760px) and (min-width:761px){.job{padding:12px 0}}
 @media (max-height:860px) and (min-width:761px){.learned{margin-top:22px;padding-top:13px;gap:8px}}
 </style>
 </head>
 <body>
 <div class="frame" id="root" data-scene="1">
-  <div class="top"><span><b>Closing the gap.</b></span><span id="pos">1 of 3</span></div>
+  <div class="top"><span><b>Closing the gap.</b></span><span id="pos">1 of 4</span></div>
 
   <header class="head">
     <h1 class="swap" id="h1"></h1>
@@ -121,7 +146,7 @@ h1 .tt.pre{opacity:0;transform:scale(1.14)}
       </div>
     </div>
 
-    <div class="sc" data-s="2">
+    <div class="sc" data-s="3">
       <div class="carry" id="carry">
         <div class="above"><div class="walker" id="w2"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div></div>
         <div class="row">
@@ -139,7 +164,16 @@ h1 .tt.pre{opacity:0;transform:scale(1.14)}
       </div>
     </div>
 
-    <div class="sc" data-s="3">
+    <div class="sc" data-s="2">
+      <div class="does">
+        <div class="job" data-a id="j1"><div class="ico" aria-hidden="true"><u style="width:9px"></u><u style="width:19px"></u><u style="width:13px"></u><u style="width:22px"></u><u style="width:7px"></u></div><p>Watch how the work really runs</p></div>
+        <div class="job" data-a id="j2"><div class="ico" aria-hidden="true"><span class="goal lit"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span></div><p>Start from the outcome</p></div>
+        <div class="job" data-a id="j3"><div class="ico" aria-hidden="true"><u class="v"></u><u class="s" style="width:18px"></u><u style="width:8px"></u></div><p>Redesign the work</p></div>
+        <div class="job" data-a id="j4"><div class="ico" aria-hidden="true"><span class="wv"><i></i><i></i><i></i><i></i></span><span class="p"><div class="walker show"><div><i class="hd"></i><i class="bd"></i><i class="l1"></i><i class="l2"></i></div></div></span></div><p>Build the human side around your people</p></div>
+      </div>
+    </div>
+
+    <div class="sc" data-s="4">
       <div class="blend" id="blend" role="img" aria-label="The gap between what AI can do and how many businesses use it closes. The line that is left becomes the row of steps, folds into one outcome dot, and the dot opens up to fill the page.">
         <svg id="bsvg" aria-hidden="true"></svg>
         <span class="lab" id="labC">Rate&nbsp;of&nbsp;AI advancement</span>
@@ -194,7 +228,7 @@ async function walkTo(c,x,ms){
   await c.wait(ms);walker.classList.remove('walking');
 }
 
-// 3: the gap chart from "Keeping up with AI", drawn without its numbers, and the row of steps it resolves into
+// 4: the gap chart from "Keeping up with AI", drawn without its numbers, and the row of steps it resolves into
 var blend=$('blend'),bsvg=$('bsvg'),steps=$('steps'),NS='http://www.w3.org/2000/svg',B;
 H.forEach(function(h,k){var s=document.createElement('i');s.style.setProperty('--w',h/40);s.style.setProperty('--k',k);steps.appendChild(s)});
 var CAN=function(m){return Math.pow(2,m/3.61)},USE=function(m){return 1+(25.0/17.3-1)*m/12},TOP=CAN(12);
@@ -239,6 +273,16 @@ Scenes([
     g1.classList.add('lit');g1.classList.add('ring');$('seeB').classList.remove('pre');
     await c.wait(1100);c.show('coda1');
     await c.wait(500);
+  }},
+ {h:'An embedded specialist watches how the work really runs, then rebuilds it from the outcome, with a fresh perspective on what is possible today.',
+  d:'',
+  play:async function(c){
+    $('h1').innerHTML=$('h1').textContent.replace(/a fresh perspective.*(?=\.)/,'<span class="mk'+(c.skip?' go':'')+'" id="mk">$&</span>');
+    c.settle();
+    await c.wait(500);
+    for(var i=1;i<=4;i++){c.show('j'+i);await c.wait(650)}
+    $('mk').classList.add('go');
+    await c.wait(400);
   }},
  {h:'The companies building AI send their own people into their customers\u2019 businesses.',
   d:'Anthropic and OpenAI hire forward deployed engineers who work inside their customers&rsquo; businesses.',
