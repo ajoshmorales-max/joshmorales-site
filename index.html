@@ -23,7 +23,7 @@ nav a{text-decoration:none}
 nav .me{display:inline-flex;align-items:center;transition:padding .45s cubic-bezier(.2,1.2,.35,1),background-color .3s}nav .me .pop{order:-1;flex:none;width:0;height:32px;margin:-4px 0;border-radius:50%;object-fit:cover;opacity:0;transform:scale(.3) rotate(-20deg);transition:width .45s cubic-bezier(.2,1.2,.35,1),margin .45s cubic-bezier(.2,1.2,.35,1),opacity .2s,transform .45s cubic-bezier(.2,1.3,.35,1);filter:saturate(.88) sepia(.08) contrast(1.03)}@media(hover:hover){nav .me:hover,nav .me:focus-visible{padding-left:5px;background-color:rgba(36,42,62,.95)}nav .me:hover .pop,nav .me:focus-visible .pop{width:32px;margin:-4px 10px -4px 0;opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){nav .me,nav .me .pop{transition:none}}
 nav .me{font-family:Newsreader,serif;font-size:19px;margin-right:auto;background:rgba(14,18,32,.9);color:var(--cream);border-radius:99px;padding:3px 14px;}
 nav .pill{background:rgba(14,18,32,.9);color:var(--cream);border:1px solid rgba(244,238,226,.14);border-radius:99px;padding:6px 14px;}
-nav .pill.call{background:var(--cream);color:var(--ink)}
+nav .pill.call{background:var(--cream);color:var(--ink);border-color:rgba(14,18,32,.28)}
 .hero{position:relative;height:170vh}
 .hs{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1A2033,var(--ink) 70%)}
 .scrap{position:absolute;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.4);will-change:transform}
@@ -164,6 +164,46 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
 @media(max-width:600px){nav{gap:4px!important}nav .me{white-space:nowrap;font-size:16px;padding:4px 11px}nav .pill{font-size:12px;padding:5px 9px;white-space:nowrap}}
 .hs .tape[data-b="0"]{filter:url(#boil0)}.hs .tape[data-b="1"]{filter:url(#boil1)}.hs .tape[data-b="2"]{filter:url(#boil2)}
 @media(prefers-reduced-motion:reduce){.hs .tape{filter:none!important}}
+/* the essay, right after the hero: its own opening, driven by the scroll. 2026 piles up, the title lands on it,
+   a torn mustard sheet wipes the page and shrinks to the dot that opens the essay */
+.essay{position:relative;background:var(--paper);color:var(--ink);--d:clamp(74px,8vw,112px)}
+.essay.live{height:330vh}
+.es{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center}
+.essay.live .es{position:sticky;top:0;height:100svh}
+.es .junk,.es .flood{position:absolute;inset:0;pointer-events:none}
+.es .junk{overflow:hidden}
+.es .ln{position:absolute;left:50%;display:flex;align-items:center;gap:12px;white-space:nowrap;will-change:transform}
+.es .it{flex:none;font-size:16px;line-height:1.25;padding:13px 18px;rotate:var(--r);transition:opacity .1s linear,scale .28s cubic-bezier(.3,1.6,.5,1)}
+.es .it.pre{opacity:0;scale:.55}
+.es .m{background:var(--ink);color:var(--paper);border-radius:18px 18px 4px 18px}
+.es .b{background:#DED5C1;border-radius:18px 18px 18px 4px}
+.es .t{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink);font-family:Newsreader,Georgia,serif;font-style:italic;font-size:18px;padding:11px 18px 12px}
+.es .w{background:#C9C0AE;font-size:14px;font-weight:600;padding:14px 16px;border-radius:11px 11px 0 0}
+.es .w::after{content:"\00d7";margin-left:14px;font-weight:400}
+.es .patch{position:absolute;background:var(--paper);opacity:0}
+.es .junk.hit .patch{opacity:1}
+.es .flood{background:var(--mus);visibility:hidden;will-change:clip-path}
+.es .fiber{background:#FBF5E6}
+.est{position:relative;z-index:2;display:block;width:100%;text-decoration:none;padding-top:56px}
+.est h2{font-weight:500;font-size:clamp(44px,min(7vw,11.2vh),116px);line-height:1;max-width:13.6em;text-wrap:balance;text-shadow:none!important;transform-origin:0 40%;transition:opacity .1s linear,transform .26s cubic-bezier(.2,1.25,.4,1)}
+.est h2.pre{opacity:0;transform:scale(1.16)}
+.est h2 i{font-style:normal;transition:opacity .3s ease}
+.est h2 i.pre{opacity:0}
+.go{display:flex;align-items:center;gap:clamp(16px,1.8vw,24px);margin-top:clamp(24px,5vh,48px)}
+.edot{flex:none;width:var(--d);height:var(--d);border-radius:50%;background:var(--mus);box-shadow:inset 0 0 0 3px var(--ink);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,1.4,.35,1),opacity .1s}
+.edot svg{width:40%;height:40%;overflow:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.edot.pre{opacity:0}
+.edot.bare svg{opacity:0;transform:translateX(-10px)}
+.gol{font-size:clamp(19px,1.7vw,24px);font-weight:600;line-height:1.3;transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.gol small{display:block;font-size:15px;font-weight:400;color:#4A443B;margin-top:2px}
+.gol.pre{opacity:0;transform:translateX(-10px)}
+.est:focus-visible{outline:none}.est:focus-visible .edot{outline:3px solid var(--org);outline-offset:4px}
+.essay.idle .edot{animation:edot 2.4s ease-in-out infinite}
+@keyframes edot{0%,60%,100%{transform:none}72%{transform:scale(1.07) rotate(-3deg)}84%{transform:scale(.98) rotate(2deg)}}
+@media(hover:hover){.est:hover .edot{transform:scale(1.1);animation:none}.est:hover .edot svg{transform:translateX(5px)}}
+.ecover{position:fixed;inset:0;z-index:60;background:var(--mus);visibility:hidden;pointer-events:none}
+@media(max-width:760px){.essay.live{height:290vh}.est h2{font-size:min(11.7vw,7vh,60px);line-height:1.03}.es .ln{gap:8px}.es .it{font-size:14px;padding:11px 14px}.es .t{font-size:16px;padding:9px 14px 10px}.es .w{font-size:12.5px;padding:12px 13px}}
+@media(prefers-reduced-motion:reduce){.edot,.edot svg{transition:none}.essay.idle .edot{animation:none}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -183,6 +223,19 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
     <p class="intro" id="intro">I'm Josh Morales. Most business leaders I talk to know they should be doing something with AI. My job is figuring out exactly what.</p>
   </div>
 </header>
+
+<section class="essay" id="essay" aria-labelledby="eh">
+  <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.getElementById("essay").classList.add("live")</script>
+  <div class="es" id="es">
+    <div class="junk" id="ejunk" aria-hidden="true"></div>
+    <div class="flood fiber" id="efib" aria-hidden="true"></div>
+    <div class="flood" id="eflood" aria-hidden="true"></div>
+    <a class="est g" id="elink" href="/blog/forget-everything-you-knew/">
+      <h2 class="serif" id="eh"><span id="e1">Forget everything you knew:</span> <span id="e2">Learnings from 2026, and how to accelerate with AI in 2027</span></h2>
+      <span class="go"><span class="edot" id="edot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5L20 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gol" id="egol">Click through it<small>A short visual essay</small></span></span>
+    </a>
+  </div>
+</section>
 
 <section class="marq" aria-hidden="true">
   <div class="band b1 serif tex" data-t="yellow"><div class="track" id="t1"></div></div>
@@ -250,6 +303,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
   <p class="mail">Or email me: <a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></p>
 </section>
 
+<div class="ecover" id="ecover" aria-hidden="true"></div>
 <footer class="g"><span>Josh Morales · joshmorales.ai</span><span>Pembroke Pines, Florida</span></footer>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -353,10 +407,55 @@ const SWS=new Map();const sway=(e,a,r,t)=>{let s=SWS.get(e);if(!s){const R=()=>M
 /* the tape's edge wobbles, a touch slower than before */
 if(!still){let bn=0;const BT=[...document.querySelectorAll('.hs .tape')];setInterval(()=>{if(document.hidden)return;bn=(bn+1)%3;for(const e of BT)e.dataset.b=bn},190)}
 let LPG=-1;
+/* the essay section */
+const E=id=>document.getElementById(id),essay=E('essay'),es=E('es'),ejunk=E('ejunk'),eflood=E('eflood'),eh=E('eh'),edot=E('edot'),egol=E('egol'),elink=E('elink'),ecover=E('ecover');
+const LIT=[['w','New chat (14)'],['m','Act as a world-class marketer'],['t','Prompt tip #7: Be specific'],['b','Great question!'],['w','Copilot training'],['m','Make it shorter'],['t','50 prompts to try today'],['b','Here\u2019s a revised version'],['m','Think step by step'],['w','Untitled chat'],['t','Always give it a role'],['m','No, shorter'],['w','AI tools list'],['b','You\u2019re absolutely right'],['t','The perfect prompt formula'],['m','Try again'],['w','Prompt library'],['b','Certainly!'],['m','You are an expert analyst'],['t','Prompt tip #23: Say please'],['w','New chat (15)']];
+let ELN=[],EIT=[],EW=0,EH=0,ED=null,EN=-1,EST='',EQ=-1;const EWS=[];
+if(!still){
+  E('e2').innerHTML=E('e2').textContent.split(' ').map(w=>`<i class="pre">${w}</i>`).join(' ');EWS.push(...E('e2').children);
+  eh.classList.add('pre');edot.classList.add('pre','bare');egol.classList.add('pre')}
+/* a torn edge for the mustard sheet, the same tear every time */
+seed=33;const JW=[rnd()*6,rnd()*6,rnd()*6],tearAt=(i,a)=>Math.sin(i*.31+JW[0])*.55+Math.sin(i*.83+JW[1])*.3+Math.sin(i*.13+JW[2])*.5+(rnd()-.5)*a,JAG=Array.from({length:91},(_,i)=>tearAt(i,.55)),JAF=Array.from({length:91},(_,i)=>JAG[i]+.25+rnd()*.55);
+const efib=E('efib'),torn=(J,x,j)=>`polygon(0 0,${J.map((v,i)=>`${(x+v*j).toFixed(1)}px ${(i/90*100).toFixed(2)}%`).join(',')},0 100%)`;
+const elay=()=>{EW=es.clientWidth;EH=es.clientHeight;const small=EW<=760,rh=small?54:68,n=Math.ceil(EH/rh);seed=11;ejunk.innerHTML='';ELN=[];EIT=[];
+  for(let r=0;r<n;r++){const l=document.createElement('div');l.className='ln';l.style.top=(r*rh+(EH-n*rh)/2)+'px';l.style.height=rh+'px';ejunk.appendChild(l);
+    let w=0;const k=r*8%LIT.length;while(l.offsetWidth<EW*1.35+260&&w<30){const j=LIT[(k+w)%LIT.length],e=document.createElement('span');e.className='it pre '+j[0];e.textContent=j[1];e.style.setProperty('--r',((rnd()-.5)*4).toFixed(2)+'deg');l.appendChild(e);w++}
+    ELN.push([l,l.offsetWidth/2,r%2?1:-1]);[...l.children].forEach(e=>EIT.push([rnd(),e]))}
+  EIT.sort((a,b)=>a[0]-b[0]);EN=0;
+  /* clear patches behind the words that land on the pile */
+  const tr=eh.style.transform,o=es.getBoundingClientRect();eh.style.transition='none';eh.style.transform='none';
+  for(const q of E('e1').getClientRects()){const x=q.height*.1,p=document.createElement('div');p.className='patch';p.style.cssText=`left:${q.left-o.left-x}px;top:${q.top-o.top}px;width:${q.width+x*2}px;height:${q.height}px`;ejunk.appendChild(p)}
+  const d=edot.getBoundingClientRect();ED={x:elink.offsetLeft+d.left-elink.getBoundingClientRect().left+edot.offsetWidth/2,y:d.top-o.top+edot.offsetHeight/2,r:edot.offsetWidth/2};
+  ED.R=Math.hypot(Math.max(ED.x,EW-ED.x),Math.max(ED.y,EH-ED.y))+4;eh.style.transform=tr;void eh.offsetWidth;eh.style.transition='';EST='';EQ=-1};
+const epaint=t=>{const top=geo(essay)[0]-scrollY,ent=clamp(1-top/innerHeight,0,1),p=prog(essay);
+  if(p<.63){for(const[l,h,d]of ELN)l.style.transform=`translate3d(${(-h+d*((ent*.35+p*1.5)*EW*.16)).toFixed(1)}px,0,0)`;
+    const want=Math.round(EIT.length*clamp(ent*.5+p/.2*.5,0,1));while(EN<want)EIT[EN++][1].classList.remove('pre');while(EN>want)EIT[--EN][1].classList.add('pre')}
+  if(p===EQ)return;EQ=p;
+  const hit=p>.23,sw=ease(clamp((p-.42)/.19,0,1)),sh=ease(clamp((p-.63)/.14,0,1)),dot=sh>=1;
+  if(sw<=0||dot){eflood.style.visibility='hidden'}else{eflood.style.visibility='visible';
+    if(sh<=0){const j=clamp(EW*.016,9,20),x=-j*2.2+sw*(EW+j*4.4);eflood.style.clipPath=torn(JAG,x,j);efib.style.clipPath=torn(JAF,x,j)}
+    else eflood.style.clipPath=`circle(${(ED.R+(ED.r-ED.R)*sh).toFixed(1)}px at ${ED.x}px ${ED.y}px)`}
+  efib.style.visibility=sw>0&&sh<=0?'visible':'hidden';
+  const wn=Math.round(EWS.length*clamp((p-.74)/.12,0,1)),st=[hit,sw>=1,dot,wn,p>.85].join();
+  if(st!==EST){EST=st;eh.classList.toggle('pre',!hit);ejunk.classList.toggle('hit',hit);ejunk.style.visibility=sw>=1?'hidden':'';edot.classList.toggle('pre',!dot);
+    EWS.forEach((e,i)=>e.classList.toggle('pre',i>=wn));edot.classList.toggle('bare',p<=.85);egol.classList.toggle('pre',p<=.85);essay.classList.toggle('idle',p>.9)}};
+if(!still){elay();let ew=innerWidth,eht=es.clientHeight;new ResizeObserver(()=>{if(innerWidth!==ew||Math.abs(es.clientHeight-eht)>2){ew=innerWidth;eht=es.clientHeight;elay()}}).observe(es);if(document.fonts)document.fonts.ready.then(elay)}
+/* pressing it: the dot opens up over the whole screen, and the essay picks up from there */
+const ELK=elink.href;
+elink.addEventListener('click',e=>{if(still||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();
+  const d=edot.getBoundingClientRect(),x=d.left+d.width/2,y=d.top+d.height/2,on=!edot.classList.contains('pre'),R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+4;
+  ecover.style.cssText=`visibility:visible;transition:none;clip-path:circle(${on?d.width/2:0}px at ${x}px ${y}px)`;void ecover.offsetWidth;
+  ecover.style.transition='clip-path .55s cubic-bezier(.6,0,.25,1)';ecover.style.clipPath=`circle(${R}px at ${x}px ${y}px)`;setTimeout(()=>{location.href=ELK+'?from=home'},540)});
+/* reached with the Tab key: go to where the title and button are showing */
+elink.addEventListener('focus',()=>{if(!still&&elink.matches(':focus-visible')&&prog(essay)<.9){const y=geo(essay)[0]+.96*(essay.offsetHeight-innerHeight);lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)}});
+addEventListener('pageshow',()=>{ecover.style.cssText=''});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(v=>{if(v.some(x=>x.isIntersecting)){io.disconnect();['','open?lo=1&hi=4&i=1&n=9','new.css','new.js','join.js'].forEach(u=>{const l=document.createElement('link');l.rel='prefetch';l.href=ELK+u;document.head.appendChild(l)})}});io.observe(essay)}
+
 const frame=t=>{if(lenis)lenis.raf(t);
   const hp=prog(hero);if(scrollY<innerHeight*2){scraps.forEach(e=>SJ.set(e,sway(e,1.7,.55,t)));TJ=sway(tear,0,.14,t)[2];const e2=ease(hp),hq=hp;scraps.forEach(e=>{const v=e.dataset.v.split(',').map(Number),j=SJ.get(e)||[0,0,0];setT(e,`translate(calc(${v[0]*e2*40}vw + ${j[0]}px),calc(${v[1]*e2*60}vh + ${j[1]}px)) rotate(${+e.dataset.r+v[2]*e2+j[2]}deg)`)});setT(tear,`rotate(${-1.6+hq*1.6+TJ}deg) scale(${1+hq*.06})`)}
   if(TW1===0){TW1=t1.scrollWidth/6||1;TW2=t2.scrollWidth/6||1}if(vis(t1.parentNode)){const sp=1.1+Math.min(12,Math.abs(vel)*.5);m1=(m1-sp)%TW1;m2=(m2+sp*.8)%TW2;
   t1.style.transform=`translate3d(${m1}px,0,0)`;t2.style.transform=`translate3d(${m2-TW2}px,0,0)`}
+  if(vis(essay))epaint(t);
   if(vis(audit)){const p=prog(audit);if(p!==LPG){LPG=p;paintGrid(p)}}
   if(innerWidth>900&&vis(work)){if(!TKW)TKW=track.scrollWidth;const x=prog(work)*Math.max(0,TKW-innerWidth+innerWidth*.05);setT(track,`translate3d(${(-x).toFixed(1)}px,0,0)`)}
   if(vis(bgSec)){const q=clamp((innerHeight*.9-(geo(bgSec)[0]-scrollY))/(innerHeight*.55),0,1);if(q!==LQ){LQ=q;fillBars(q)}}

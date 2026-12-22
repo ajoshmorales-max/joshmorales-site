@@ -127,8 +127,15 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
 }
 @media (max-width:440px){.segs button{width:16px}.site .name{font-size:15px;padding:4px 11px}.site nav{gap:4px}.site nav a{font-size:12px;padding:6px 9px}}
 </style>
+<script>if(/[?&]from=home/.test(location.search)&&!location.hash)document.documentElement.className='fromhome'</script>
+<style>
+/* coming from the home page: the page starts as the mustard its dot opened into, and closes back down to the dot in the title */
+#cover{position:fixed;inset:0;z-index:20;background:var(--sun);display:none;pointer-events:none}
+.fromhome #cover{display:block}
+</style>
 </head>
 <body>
+<div id="cover" aria-hidden="true"></div>
 <div class="strip grain">
   <header class="site" id="site">
     <a class="name" href="/">Josh Morales<img class="pop" src="/assets/josh.jpg" width="200" height="200" alt="" aria-hidden="true"></a>
@@ -316,6 +323,20 @@ document.addEventListener('keydown',function(e){
   if(/^(ArrowRight|ArrowLeft|PageDown|PageUp)$/.test(e.key)){e.preventDefault();f.contentWindow.postMessage({join:'key',key:e.key},'*')}
 });
 window.__shell={load:load,cur:function(){return cur},bridging:function(){return !!skipBridge}};
+// from the home page the title is already read, so it is simply there when the mustard closes down to its dot
+if(document.documentElement.className==='fromhome'){
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  var cov=$('cover'),shut=false;
+  var close=function(){if(shut)return;shut=true;
+    var x=innerWidth/2,y=innerHeight/2,r=0;
+    try{var w=f.contentWindow;w.__go(1,{skip:true});var g=w.document.getElementById('y27').getBoundingClientRect(),v=f.getBoundingClientRect();
+      if(g.width){x=v.left+g.left+g.width/2;y=v.top+g.top+g.height/2;r=g.width/2}}catch(e){}
+    cov.style.clipPath='circle('+Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+4)+'px at '+x+'px '+y+'px)';void cov.offsetWidth;
+    cov.style.transition='clip-path .7s cubic-bezier(.6,0,.15,1)';cov.style.clipPath='circle('+r+'px at '+x+'px '+y+'px)';
+    setTimeout(function(){document.documentElement.className=''},720)};
+  f.addEventListener('load',function(){setTimeout(close,130)},{once:true});
+  setTimeout(function(){if(!shut){shut=true;document.documentElement.className=''}},4000);
+}
 var h=parseInt(location.hash.slice(1),10);
 load(h>=1&&h<=S.length?h-1:0);
 })();
