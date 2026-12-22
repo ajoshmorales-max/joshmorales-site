@@ -167,7 +167,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
 /* the essay, right after the hero: its own opening, driven by the scroll. 2026 piles up, the title lands on it,
    a torn mustard sheet wipes the page and shrinks to the dot that opens the essay */
 .essay{position:relative;background:var(--paper);color:var(--ink);--d:clamp(74px,8vw,112px)}
-.essay.live{height:330vh}
+.essay.live{height:350vh}
 .es{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center}
 .essay.live .es{position:sticky;top:0;height:100svh}
 .es .junk,.es .flood{position:absolute;inset:0;pointer-events:none}
@@ -184,26 +184,37 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
 .es .junk.hit .patch{opacity:1}
 .es .flood{background:var(--mus);visibility:hidden;will-change:clip-path}
 .es .fiber{background:#FBF5E6}
-.est{position:relative;z-index:2;display:block;width:100%;text-decoration:none;padding-top:56px}
+.est{position:relative;z-index:2;width:100%;padding-top:56px}
+.essay.live h2{cursor:pointer}
 .est h2{font-weight:500;font-size:clamp(44px,min(7vw,11.2vh),116px);line-height:1;max-width:13.6em;text-wrap:balance;text-shadow:none!important;transform-origin:0 40%;transition:opacity .1s linear,transform .26s cubic-bezier(.2,1.25,.4,1)}
 .est h2.pre{opacity:0;transform:scale(1.16)}
 .est h2 i{font-style:normal;transition:opacity .3s ease}
 .est h2 i.pre{opacity:0}
-.go{display:flex;align-items:center;gap:clamp(16px,1.8vw,24px);margin-top:clamp(24px,5vh,48px)}
+.etag{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:clamp(16px,2.8vh,28px);transform-origin:0 50%;transition:opacity .1s linear,transform .26s cubic-bezier(.2,1.25,.4,1)}
+.etag b{display:block;background:var(--mus);box-shadow:inset 0 0 0 3px var(--ink);font-size:clamp(20px,1.9vw,28px);font-weight:600;line-height:1;padding:.5em .7em .54em;rotate:-1.6deg}
+.etag span{font-size:clamp(16px,1.25vw,19px);font-weight:600}
+.etag.pre{opacity:0;transform:scale(1.2) rotate(-3deg)}
+.gos{display:flex;flex-wrap:wrap;gap:16px clamp(36px,5vw,80px);margin-top:clamp(24px,5vh,48px)}
+.go{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);text-decoration:none}
+.skip{transition:opacity .4s ease .15s,transform .4s cubic-bezier(.2,.8,.2,1) .15s}
+.skip .edot{background:none}
+.skip.pre{opacity:0;transform:translateY(-12px);pointer-events:none}
 .edot{flex:none;width:var(--d);height:var(--d);border-radius:50%;background:var(--mus);box-shadow:inset 0 0 0 3px var(--ink);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,1.4,.35,1),opacity .1s}
 .edot svg{width:40%;height:40%;overflow:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .edot.pre{opacity:0}
 .edot.bare svg{opacity:0;transform:translateX(-10px)}
 .gol{font-size:clamp(19px,1.7vw,24px);font-weight:600;line-height:1.3;transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
-.gol small{display:block;font-size:15px;font-weight:400;color:#4A443B;margin-top:2px}
+.gol small{display:block;font-size:clamp(15px,1.2vw,18px);font-weight:400;color:#4A443B;margin-top:2px}
 .gol.pre{opacity:0;transform:translateX(-10px)}
-.est:focus-visible{outline:none}.est:focus-visible .edot{outline:3px solid var(--org);outline-offset:4px}
-.essay.idle .edot{animation:edot 2.4s ease-in-out infinite}
+.go:focus-visible{outline:none}.go:focus-visible .edot{outline:3px solid var(--org);outline-offset:4px}
+.essay.idle #edot{animation:edot 2.4s ease-in-out infinite}
+.essay.idle .skip svg{animation:edown 2.4s ease-in-out infinite}
+@keyframes edown{0%,55%,100%{transform:none}70%{transform:translateY(5px)}85%{transform:translateY(-1px)}}
 @keyframes edot{0%,60%,100%{transform:none}72%{transform:scale(1.07) rotate(-3deg)}84%{transform:scale(.98) rotate(2deg)}}
-@media(hover:hover){.est:hover .edot{transform:scale(1.1);animation:none}.est:hover .edot svg{transform:translateX(5px)}}
+@media(hover:hover){.essay #elink:hover .edot,.essay .skip:hover .edot{transform:scale(1.1);animation:none}#elink:hover svg{transform:translateX(5px)}}
 .ecover{position:fixed;inset:0;z-index:60;background:var(--mus);visibility:hidden;pointer-events:none}
-@media(max-width:760px){.essay.live{height:290vh}.est h2{font-size:min(11.7vw,7vh,60px);line-height:1.03}.es .ln{gap:8px}.es .it{font-size:14px;padding:11px 14px}.es .t{font-size:16px;padding:9px 14px 10px}.es .w{font-size:12.5px;padding:12px 13px}}
-@media(prefers-reduced-motion:reduce){.edot,.edot svg{transition:none}.essay.idle .edot{animation:none}}
+@media(max-width:760px){.essay{--d:62px}.essay.live{height:310vh}.gos{flex-direction:column;gap:14px;margin-top:clamp(18px,3.4vh,34px)}.etag{gap:8px 14px;margin-bottom:clamp(12px,2.2vh,24px)}.etag b{font-size:18px}.etag span{font-size:15px}.gol small{margin-top:0}.est h2{font-size:min(11.7vw,7vh,60px);line-height:1.03}.es .ln{gap:8px}.es .it{font-size:14px;padding:11px 14px}.es .t{font-size:16px;padding:9px 14px 10px}.es .w{font-size:12.5px;padding:12px 13px}}
+@media(prefers-reduced-motion:reduce){.edot,.edot svg{transition:none}.essay.idle #edot,.essay.idle .skip svg{animation:none}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -230,10 +241,14 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
     <div class="junk" id="ejunk" aria-hidden="true"></div>
     <div class="flood fiber" id="efib" aria-hidden="true"></div>
     <div class="flood" id="eflood" aria-hidden="true"></div>
-    <a class="est g" id="elink" href="/blog/forget-everything-you-knew/">
+    <div class="est g" id="est">
+      <span class="etag" id="etag"><b>Latest blog post</b><span id="edate">December 21, 2026</span></span>
       <h2 class="serif" id="eh"><span id="e1">Forget everything you knew:</span> <span id="e2">Learnings from 2026, and how to accelerate with AI in 2027</span></h2>
-      <span class="go"><span class="edot" id="edot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5L20 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gol" id="egol">Click through it<small>A short visual essay</small></span></span>
-    </a>
+      <div class="gos">
+        <a class="go" id="elink" href="/blog/forget-everything-you-knew/"><span class="edot" id="edot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5L20 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gol" id="egol">Read the blog post<small>Click through a visual essay</small></span></a>
+        <a class="go skip" id="eskip" href="#work"><span class="edot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5.5 13.5L12 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gol">Skip to my work<small>Or just keep scrolling</small></span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -413,7 +428,7 @@ const LIT=[['w','New chat (14)'],['m','Act as a world-class marketer'],['t','Pro
 let ELN=[],EIT=[],EW=0,EH=0,ED=null,EN=-1,EST='',EQ=-1;const EWS=[];
 if(!still){
   E('e2').innerHTML=E('e2').textContent.split(' ').map(w=>`<i class="pre">${w}</i>`).join(' ');EWS.push(...E('e2').children);
-  eh.classList.add('pre');edot.classList.add('pre','bare');egol.classList.add('pre')}
+  E('etag').classList.add('pre');eh.classList.add('pre');edot.classList.add('pre','bare');egol.classList.add('pre');E('eskip').classList.add('pre')}
 /* a torn edge for the mustard sheet, the same tear every time */
 seed=33;const JW=[rnd()*6,rnd()*6,rnd()*6],tearAt=(i,a)=>Math.sin(i*.31+JW[0])*.55+Math.sin(i*.83+JW[1])*.3+Math.sin(i*.13+JW[2])*.5+(rnd()-.5)*a,JAG=Array.from({length:91},(_,i)=>tearAt(i,.55)),JAF=Array.from({length:91},(_,i)=>JAG[i]+.25+rnd()*.55);
 const efib=E('efib'),torn=(J,x,j)=>`polygon(0 0,${J.map((v,i)=>`${(x+v*j).toFixed(1)}px ${(i/90*100).toFixed(2)}%`).join(',')},0 100%)`;
@@ -424,21 +439,21 @@ const elay=()=>{EW=es.clientWidth;EH=es.clientHeight;const small=EW<=760,rh=smal
   EIT.sort((a,b)=>a[0]-b[0]);EN=0;
   /* clear patches behind the words that land on the pile */
   const tr=eh.style.transform,o=es.getBoundingClientRect();eh.style.transition='none';eh.style.transform='none';
-  for(const q of E('e1').getClientRects()){const x=q.height*.1,p=document.createElement('div');p.className='patch';p.style.cssText=`left:${q.left-o.left-x}px;top:${q.top-o.top}px;width:${q.width+x*2}px;height:${q.height}px`;ejunk.appendChild(p)}
-  const d=edot.getBoundingClientRect();ED={x:elink.offsetLeft+d.left-elink.getBoundingClientRect().left+edot.offsetWidth/2,y:d.top-o.top+edot.offsetHeight/2,r:edot.offsetWidth/2};
+  for(const q of [...E('e1').getClientRects(),E('edate').getBoundingClientRect()]){const x=q.height*(q.height<40?.4:.1),p=document.createElement('div');p.className='patch';p.style.cssText=`left:${q.left-o.left-x}px;top:${q.top-o.top}px;width:${q.width+x*2}px;height:${q.height}px`;ejunk.appendChild(p)}
+  const d=edot.getBoundingClientRect();ED={x:d.left-o.left+edot.offsetWidth/2,y:d.top-o.top+edot.offsetHeight/2,r:edot.offsetWidth/2};
   ED.R=Math.hypot(Math.max(ED.x,EW-ED.x),Math.max(ED.y,EH-ED.y))+4;eh.style.transform=tr;void eh.offsetWidth;eh.style.transition='';EST='';EQ=-1};
 const epaint=t=>{const top=geo(essay)[0]-scrollY,ent=clamp(1-top/innerHeight,0,1),p=prog(essay);
-  if(p<.63){for(const[l,h,d]of ELN)l.style.transform=`translate3d(${(-h+d*((ent*.35+p*1.5)*EW*.16)).toFixed(1)}px,0,0)`;
+  if(p<.6){for(const[l,h,d]of ELN)l.style.transform=`translate3d(${(-h+d*((ent*.35+p*1.5)*EW*.16)).toFixed(1)}px,0,0)`;
     const want=Math.round(EIT.length*clamp(ent*.5+p/.2*.5,0,1));while(EN<want)EIT[EN++][1].classList.remove('pre');while(EN>want)EIT[--EN][1].classList.add('pre')}
   if(p===EQ)return;EQ=p;
-  const hit=p>.23,sw=ease(clamp((p-.42)/.19,0,1)),sh=ease(clamp((p-.63)/.14,0,1)),dot=sh>=1;
+  const hit=p>.23,sw=ease(clamp((p-.4)/.18,0,1)),sh=ease(clamp((p-.6)/.12,0,1)),dot=sh>=1;
   if(sw<=0||dot){eflood.style.visibility='hidden'}else{eflood.style.visibility='visible';
     if(sh<=0){const j=clamp(EW*.016,9,20),x=-j*2.2+sw*(EW+j*4.4);eflood.style.clipPath=torn(JAG,x,j);efib.style.clipPath=torn(JAF,x,j)}
     else eflood.style.clipPath=`circle(${(ED.R+(ED.r-ED.R)*sh).toFixed(1)}px at ${ED.x}px ${ED.y}px)`}
   efib.style.visibility=sw>0&&sh<=0?'visible':'hidden';
-  const wn=Math.round(EWS.length*clamp((p-.74)/.12,0,1)),st=[hit,sw>=1,dot,wn,p>.85].join();
-  if(st!==EST){EST=st;eh.classList.toggle('pre',!hit);ejunk.classList.toggle('hit',hit);ejunk.style.visibility=sw>=1?'hidden':'';edot.classList.toggle('pre',!dot);
-    EWS.forEach((e,i)=>e.classList.toggle('pre',i>=wn));edot.classList.toggle('bare',p<=.85);egol.classList.toggle('pre',p<=.85);essay.classList.toggle('idle',p>.9)}};
+  const wn=Math.round(EWS.length*clamp((p-.72)/.1,0,1)),st=[hit,sw>=1,dot,wn,p>.83].join();
+  if(st!==EST){EST=st;eh.classList.toggle('pre',!hit);E('etag').classList.toggle('pre',!hit);ejunk.classList.toggle('hit',hit);ejunk.style.visibility=sw>=1?'hidden':'';edot.classList.toggle('pre',!dot);
+    EWS.forEach((e,i)=>e.classList.toggle('pre',i>=wn));edot.classList.toggle('bare',p<=.83);egol.classList.toggle('pre',p<=.83);E('eskip').classList.toggle('pre',p<=.83);essay.classList.toggle('idle',p>.9)}};
 if(!still){elay();let ew=innerWidth,eht=es.clientHeight;new ResizeObserver(()=>{if(innerWidth!==ew||Math.abs(es.clientHeight-eht)>2){ew=innerWidth;eht=es.clientHeight;elay()}}).observe(es);if(document.fonts)document.fonts.ready.then(elay)}
 /* pressing it: the dot opens up over the whole screen, and the essay picks up from there */
 const ELK=elink.href;
@@ -446,6 +461,8 @@ elink.addEventListener('click',e=>{if(still||e.metaKey||e.ctrlKey||e.shiftKey||e
   const d=edot.getBoundingClientRect(),x=d.left+d.width/2,y=d.top+d.height/2,on=!edot.classList.contains('pre'),R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+4;
   ecover.style.cssText=`visibility:visible;transition:none;clip-path:circle(${on?d.width/2:0}px at ${x}px ${y}px)`;void ecover.offsetWidth;
   ecover.style.transition='clip-path .55s cubic-bezier(.6,0,.25,1)';ecover.style.clipPath=`circle(${R}px at ${x}px ${y}px)`;setTimeout(()=>{location.href=ELK+'?from=home'},540)});
+eh.addEventListener('click',()=>{if(!still&&prog(essay)>.2)elink.click()});
+E('eskip').addEventListener('click',e=>{if(lenis){e.preventDefault();lenis.scrollTo('#work',{duration:1.4})}});
 /* reached with the Tab key: go to where the title and button are showing */
 elink.addEventListener('focus',()=>{if(!still&&elink.matches(':focus-visible')&&prog(essay)<.9){const y=geo(essay)[0]+.96*(essay.offsetHeight-innerHeight);lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)}});
 addEventListener('pageshow',()=>{ecover.style.cssText=''});
