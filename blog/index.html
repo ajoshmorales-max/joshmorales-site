@@ -5,10 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Writing | Josh Morales</title>
 <meta name="description" content="Articles by Josh Morales on working with AI.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Josh Morales">
+<meta property="og:title" content="Writing | Josh Morales">
+<meta property="og:description" content="Articles by Josh Morales on working with AI.">
+<meta property="og:url" content="https://joshmorales.ai/blog/">
+<meta property="og:image" content="https://joshmorales.ai/blog/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Writing by Josh Morales, beside the cover pictures of two articles.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joshmorales.ai/blog/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=20261221b">
+<style>
+/* each article gets a taped-up picture; sides alternate down the page */
+.posts a { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); padding: 3.25rem 0; }
+.posts .thumb { padding: .6rem; }
+.posts .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+@media (min-width: 761px) { .posts li:nth-child(even) a { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .posts li:nth-child(even) .thumb { order: 2; } }
+@media (max-width: 760px) { .posts a { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 2.5rem 0; } .posts .thumb { padding: .45rem; } }
+</style>
 </head>
 <body data-scraps="sketch,punch,yellow">
 <header class="wrap nav">
@@ -25,15 +45,17 @@
     <h1>Writing</h1>
   </section>
   <section style="padding-top:3rem">
-    <ul class="rows">
-      <li><a href="/blog/forget-everything-you-knew/" style="grid-template-columns:minmax(0,1fr)">
+    <ul class="rows posts">
+      <li><a href="/blog/forget-everything-you-knew/">
+        <div class="thumb"><img src="/blog/forget-everything-you-knew/cover.jpg" width="1350" height="900" alt="A paper calendar with the 2026 page torn off and crossed out, showing 2027 underneath"></div>
         <div>
           <h3>Forget everything you knew: Learnings from 2026, and how to accelerate with AI in 2027</h3>
           <p>Why handing people AI tools did not change the numbers, and what redesigning the work looks like.</p>
           <span class="kind">December 21, 2026. A short visual essay.</span>
         </div>
       </a></li>
-      <li><a href="/blog/stop-prompting-start-talking/" style="grid-template-columns:minmax(0,1fr)">
+      <li><a href="/blog/stop-prompting-start-talking/">
+        <div class="thumb"><img src="/blog/stop-prompting-start-talking/cover.jpg" width="1350" height="900" alt="A paper speech bubble with a tangled scribble in it, answered by a smaller bubble with a question mark" loading="lazy"></div>
         <div>
           <h3>How to talk to AI: you don't need to learn to prompt anymore</h3>
           <p>The AI got better at understanding you. That changes how you and your team should work with it.</p>
