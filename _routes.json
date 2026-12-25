@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/caresource",
+    "/caresource/*",
+    "/acentra",
+    "/acentra/*",
+    "/portfolio/denial-letter-checker",
+    "/portfolio/denial-letter-checker/*"
+  ],
+  "exclude": []
+}
