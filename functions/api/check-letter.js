@@ -4,6 +4,9 @@ const SYSTEM = "# Denial Letter Checker \u2014 agent instructions\n(This is the 
 const MODEL = "claude-sonnet-5-5";
 const HOLIDAYS = new Set(["2026-10-12","2026-11-11","2026-11-26","2026-11-27","2026-12-25","2027-01-01"]);
 const MAX_LETTER = 8000;
+// Each check costs money, so live checks are counted in the VISITS store (Cloudflare KV).
+const PER_VISITOR = 10;  // live checks per visitor per day (UTC)
+const PER_DAY = 50;      // live checks per day for everyone
 const ALLOWED = ["https://joshmorales.ai","https://www.joshmorales.ai"];
 function json(obj, status=200){ return new Response(JSON.stringify(obj), {status, headers:{"content-type":"application/json","cache-control":"no-store"}}); }
 function parse(s){ // "Oct 6, 2026" or "Oct 6, 2026, 9:00 a.m."
@@ -32,6 +35,30 @@ function elapsed(received, decision){
   }
   return out;
 }
+// Visitors are counted by a short hash of their address, never the address itself.
+async function visitorId(request, day){
+  let ip = request.headers.get("cf-connecting-ip") || "unknown";
+  if(ip.includes(":")) ip = ip.split(":").slice(0,4).join(":"); // one IPv6 household = one visitor
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(day+"|"+ip));
+  return [...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+// Returns null if this check may run, or a message if not. KV refuses a second write to
+// the same key within one second, and a refused write blocks the check, so a burst of
+// requests cannot slip past the count.
+async function overLimit(request, env){
+  const busy = "The live checker is busy. Try again in a few seconds.";
+  if(!env.VISITS) return busy;
+  const day = new Date().toISOString().slice(0,10);
+  const allKey = "limit:"+day+":all", oneKey = "limit:"+day+":"+await visitorId(request, day);
+  try{
+    const [all, one] = (await Promise.all([env.VISITS.get(allKey), env.VISITS.get(oneKey)])).map(n=>parseInt(n,10)||0);
+    if(one >= PER_VISITOR) return "You have used today's "+PER_VISITOR+" live checks. Try again tomorrow.";
+    if(all >= PER_DAY) return "The live checker has reached its limit for today. Try again tomorrow.";
+    await env.VISITS.put(allKey, String(all+1), {expirationTtl:172800});
+    await env.VISITS.put(oneKey, String(one+1), {expirationTtl:172800});
+    return null;
+  }catch{ return busy; }
+}
 export async function onRequestPost({request, env}){
   const origin = request.headers.get("origin") || "";
   if(!ALLOWED.includes(origin)) return json({error:"This checker only runs from joshmorales.ai."}, 403);
@@ -44,6 +71,8 @@ export async function onRequestPost({request, env}){
     preferred_language: /spanish/i.test(b.preferred_language||"")?"Spanish":"English"};
   case_.elapsed = elapsed(case_.received, case_.decision);
   if(!case_.elapsed) return json({error:"Dates must look like 'Oct 6, 2026' or 'Oct 6, 2026, 9:00 a.m.', with the decision after the request."}, 400);
+  const limited = await overLimit(request, env);
+  if(limited) return json({error:"limit", message:limited}, 429);
   const id = String(b.letter_id||"LIVE").replace(/[^A-Za-z0-9-]/g,"").slice(0,12);
   const user = `letter_id: ${id}\n\nCASE DATA:\n${JSON.stringify(case_,null,1)}\n\nLETTER TEXT:\n${letter}`;
   const t0 = Date.now();

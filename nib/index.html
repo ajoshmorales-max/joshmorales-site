@@ -752,7 +752,6 @@
   .btn-text.copied {
     color: var(--accent);
     background: rgba(13, 148, 136, 0.08);
-    pointer-events: none;
   }
 
   .action-row {
@@ -1503,7 +1502,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
       </div>
       <div class="interview-listening-hint" id="interviewListening">Listening — speak your answer, or type instead</div>
       <div class="action-row" style="justify-content: space-between; align-items: center; margin-top: 1.25rem;">
-        <button class="btn-text" onclick="goThinking()">Skip</button>
+        <button class="btn-text" onclick="goSkipInterview()">Skip</button>
         <button class="btn-text primary" onclick="submitInterviewAnswer()">Send <span class="arrow">→</span></button>
       </div>
     </div>
@@ -1555,33 +1554,10 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
     <div class="prompt-card">
       <div class="prompt-card-label">Your prompt</div>
       <div class="prompt-preview" id="promptPreview">
-      <pre contenteditable="true" spellcheck="false" id="deliveredPrompt">You are an expert technical writer with deep experience in AI/ML engineering and production systems.
-
-## Task
-Write a comprehensive blog post on how to use Retrieval-Augmented Generation (RAG) in production.
-
-## Target Audience
-Intermediate-to-senior engineers moving a RAG prototype to production. Assume they understand embeddings and vector search conceptually.
-
-## Structure
-1. **Hook** — Open with a concrete production failure RAG solves
-2. **Architecture recap** — Ingestion → embedding → retrieval → generation (brief)
-3. **Chunking strategy** — Fixed-size vs semantic vs recursive; tradeoffs
-4. **Embedding model choice** — Hosted vs self-hosted; versioning and staleness
-5. **Retrieval quality** — Hybrid search, reranking, metadata filtering
-6. **Latency & cost** — Caching, async retrieval, batching
-7. **Observability** — What to measure and recommended eval frameworks
-8. **Common failure modes** — Table: failure, cause, fix
-9. **What to ship first** — Prioritization advice
-
-## Tone
-Direct, technical, concrete. No marketing fluff. Use code snippets sparingly but do show at least one retrieval pipeline example.
-
-## Length
-1200–1600 words.</pre>
+      <pre contenteditable="true" spellcheck="false" id="deliveredPrompt"></pre>
       </div>
       <div class="prompt-actions">
-        <button class="btn-text copied" onclick="copyPrompt()">Copied ✓</button>
+        <button class="btn-text" onclick="copyPrompt()">Copy prompt</button>
         <button class="btn-text" onclick="goListening()">Refine</button>
         <button class="btn-text" onclick="goNew()">New prompt</button>
       </div>
@@ -1909,10 +1885,12 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
        throw new Error('Voice input is not supported in this browser.');
      }
-     nibAudioChunks = [];
-     nibMediaStream = await navigator.mediaDevices.getUserMedia({
+     const stream = await navigator.mediaDevices.getUserMedia({
        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
      });
+     nibCancelRecording(); // never leave an earlier recording running
+     nibAudioChunks = [];
+     nibMediaStream = stream;
      const mime = nibPickMime();
      nibMediaRecorder = new MediaRecorder(nibMediaStream, mime ? { mimeType: mime } : undefined);
      nibMediaRecorder.ondataavailable = e => {
@@ -1929,7 +1907,9 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
    function nibStopRecordingAndTranscribe() {
      return new Promise((resolve, reject) => {
        const r = nibMediaRecorder;
-       if (!r) return reject(new Error('Not recording.'));
+       nibMediaRecorder = null;
+       // A recorder that has already stopped never fires onstop again.
+       if (!r || r.state === 'inactive') { nibStopStream(); return reject(new Error('Not recording.')); }
        r.onstop = async () => {
          const mime = r.mimeType || nibPickMime() || 'audio/webm';
          const blob = new Blob(nibAudioChunks, { type: mime });
@@ -1942,6 +1922,17 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
        r.onerror = e => { nibStopStream(); reject(new Error('Microphone error.')); };
        try { r.stop(); } catch (e) { nibStopStream(); reject(e); }
      });
+   }
+
+   // Turn the mic off and throw the audio away (the user typed or skipped instead).
+   function nibCancelRecording() {
+     const r = nibMediaRecorder;
+     nibMediaRecorder = null;
+     if (r && r.state !== 'inactive') {
+       r.onstop = r.ondataavailable = null;
+       try { r.stop(); } catch (e) {}
+     }
+     nibStopStream();
    }
 
    // Surface a user-visible error message in any stage that has #stageError.
@@ -1962,6 +1953,8 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
    // ============================================================
    const interviewScript = [];
    let interviewIndex = 0;
+   let nibVoiceSession = false; // true when this request was spoken, so the mic is already allowed
+   let nibAnswerBusy = false;   // true while Send or Skip is being handled
 
   // Mascot SFX — short synthesized tones that punctuate stage transitions.
   // Web Audio API: no files, no network, no autoplay fuss when invoked from
@@ -2095,6 +2088,7 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
         if (!transcript) { nibShowError("I didn't catch any audio. Try again."); setState('idle'); return; }
         const ta = document.getElementById('transcriptEdit');
         if (ta) ta.value = transcript;
+        nibVoiceSession = true;
         setState('review');
       } catch (e) {
         nibShowError(e.message || 'Could not transcribe audio.');
@@ -2113,14 +2107,15 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
     // Reset per-session state so the next prompt starts clean
     nibMessages = [];
     interviewIndex = 0;
+    nibVoiceSession = false;
     const ta = document.getElementById('transcriptEdit');
     if (ta) ta.value = '';
     const ans = document.getElementById('interviewAnswer');
     if (ans) ans.value = '';
     const btn = document.querySelector('#stageDelivered .btn-text[onclick*="copyPrompt"]');
     if (btn) {
-      btn.textContent = 'Copied ✓';
-      btn.classList.add('copied');
+      btn.textContent = 'Copy prompt';
+      btn.classList.remove('copied');
     }
     setState('idle');
   }
@@ -2152,20 +2147,31 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
   // Show a clarifying question received from the model. Drives the Interview stage.
   function showClarifyingQuestion(questionText) {
     interviewIndex++;
+    const questionNo = interviewIndex;
     renderInterviewQuestion(questionText);
     document.getElementById('interviewProgress').textContent = interviewIndex === 1
       ? 'Quick question'
       : `Question ${interviewIndex}`;
-    document.getElementById('interviewAnswer').value = '';
+    const answerBox = document.getElementById('interviewAnswer');
+    answerBox.value = '';
+    delete answerBox.dataset.typed;
     stopInterviewListening();
     setState('interview');
-    // Open the mic after a short beat so the user can read the question first.
-    setTimeout(() => {
-      if (currentStage !== 'interview') return;
-      const ans = document.getElementById('interviewAnswer');
-      if (ans && ans.value.trim().length > 0) return;
-      startInterviewListening();
-    }, 800);
+    // If the user has been speaking, open the mic after a short beat so they can
+    // read the question first. If they typed, the mic stays off until they tap it.
+    if (nibVoiceSession) setTimeout(() => autoOpenInterviewMic(questionNo), 800);
+  }
+
+  // Starts a real recording. "Listening" only shows once the mic is on.
+  async function autoOpenInterviewMic(questionNo) {
+    const ans = document.getElementById('interviewAnswer');
+    const stillWaiting = () => currentStage === 'interview' && interviewIndex === questionNo
+      && !nibAnswerBusy && !ans.value.trim() && !ans.dataset.typed;
+    if (!stillWaiting() || nibMediaRecorder) return;
+    try { await nibStartRecording(); }
+    catch (e) { return; } // no mic: the user can still tap it or type
+    if (stillWaiting()) startInterviewListening();
+    else nibCancelRecording();
   }
 
   // Turn the model's question into a clean question line plus tappable choices.
@@ -2252,6 +2258,16 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
   }
   let nibPendingInterviewTranscribe = null;
 
+  // Typing or picking a choice turns the mic off, so background sound is not
+  // added to the typed answer.
+  document.getElementById('interviewAnswer').addEventListener('input', e => {
+    e.target.dataset.typed = '1';
+    if (document.getElementById('interviewMic').classList.contains('recording')) {
+      nibCancelRecording();
+      stopInterviewListening();
+    }
+  });
+
   async function toggleInterviewListening() {
     // Unlock the AudioContext SYNCHRONOUSLY inside the click — before any
     // await — so the silence detector's analyser sees real samples on the
@@ -2290,8 +2306,8 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
   }
 
   // If the interview mic is hot, stop it and append its transcript to the
-  // input before reading the value. Called by Send / Skip so a recording in
-  // progress doesn't get stranded.
+  // input before reading the value. Called by Send so a recording in progress
+  // doesn't get stranded. Returns false if there was a recording but no words.
   async function flushInterviewRecordingIfActive() {
     const mic = document.getElementById('interviewMic');
     if (mic && mic.classList.contains('recording')) {
@@ -2303,24 +2319,36 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
         if (transcript && input) {
           input.value = input.value ? input.value.trim() + ' ' + transcript : transcript;
         }
-      } catch (e) { /* swallow — UI is already reset */ }
-      return;
+        return !!transcript;
+      } catch (e) { return false; }
     }
     // Mic was already stopped but transcribe might still be in flight.
     if (nibPendingInterviewTranscribe) {
       try { await nibPendingInterviewTranscribe; } catch (e) {}
+      return !!document.getElementById('interviewAnswer').value.trim();
     }
+    return true;
   }
 
   // Submit the user's answer to the current clarifying question.
   // Sends the conversation back through /chat. Branches the same way as goInterview.
   async function submitInterviewAnswer() {
-    await flushInterviewRecordingIfActive();
+    if (nibAnswerBusy) return; // ignore a second press while the first is working
+    nibAnswerBusy = true;
+    try { await sendInterviewAnswer(); }
+    finally { nibAnswerBusy = false; }
+  }
+  async function sendInterviewAnswer() {
+    const heard = await flushInterviewRecordingIfActive();
     const input = document.getElementById('interviewAnswer');
     const answer = (input?.value || '').trim();
+    if (!answer && !heard) {
+      nibShowError("I didn't catch that. Tap the mic to try again, or type your answer.");
+      return;
+    }
     if (!answer) {
       // Empty answer = treat as "skip — just generate the prompt"
-      return goSkipInterview();
+      return skipInterview();
     }
     nibMessages.push({ role: 'user', content: answer });
     setState('thinking');
@@ -2337,7 +2365,14 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
 
   // User chose to skip: nudge the model to deliver the prompt now.
   async function goSkipInterview() {
-    await flushInterviewRecordingIfActive();
+    if (nibAnswerBusy) return;
+    nibAnswerBusy = true;
+    nibCancelRecording();
+    stopInterviewListening();
+    try { await skipInterview(); }
+    finally { nibAnswerBusy = false; }
+  }
+  async function skipInterview() {
     nibMessages.push({ role: 'user', content: 'Skip the interview — generate the prompt now with what you have.' });
     setState('thinking');
     try {
@@ -2356,8 +2391,7 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
     const promptOnly = nibExtractPrompt(rawText);
     const pre = document.querySelector('#stageDelivered pre');
     if (pre) pre.textContent = promptOnly;
-    setState('delivered');
-    autoCopyPrompt();
+    setState('delivered'); // setState also copies the prompt
   }
 
   // Centralized error handler for /chat failures.
@@ -2372,32 +2406,39 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
     setState('review');
   }
 
-  // Legacy shim — kept since dev controls/scrubber may still call it.
-  function goThinking() {
-    setState('thinking');
-    setTimeout(() => setState('delivered'), 2400);
-  }
-  function autoCopyPrompt() {
+  // Copies the prompt and returns true only if the browser really did it.
+  async function nibCopyText() {
     const text = document.querySelector('#stageDelivered pre').innerText;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).catch(() => {});
-    }
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) { return false; }
+  }
+  function nibSetCopyLabel(label, copied) {
     const btn = document.querySelector('#stageDelivered .btn-text[onclick*="copyPrompt"]');
-    if (btn) {
-      btn.textContent = 'Copied ✓';
-      btn.classList.add('copied');
-    }
+    if (!btn) return;
+    btn.textContent = label;
+    btn.classList.toggle('copied', copied);
+  }
+  async function autoCopyPrompt() {
     // Ensure preview starts compact so the buttons are visible
     const preview = document.getElementById('promptPreview');
     if (preview) preview.classList.remove('expanded');
+    nibSetCopyLabel('Copy prompt', false);
+    if (await nibCopyText()) nibSetCopyLabel('Copied ✓', true);
   }
-  function copyPrompt() {
-    const text = document.querySelector('#stageDelivered pre').innerText;
-    navigator.clipboard.writeText(text).catch(() => {});
-    const btn = document.querySelector('#stageDelivered .btn-text[onclick*="copyPrompt"]');
-    const orig = 'Copied ✓';
-    btn.textContent = 'Copied again ✓';
-    setTimeout(() => { btn.textContent = orig; }, 1500);
+  async function copyPrompt() {
+    const again = document.querySelector('#stageDelivered .btn-text.copied');
+    if (await nibCopyText()) {
+      nibSetCopyLabel(again ? 'Copied again ✓' : 'Copied ✓', true);
+      return;
+    }
+    nibSetCopyLabel('Copy prompt', false);
+    // Select the text so the user can copy it by hand.
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById('deliveredPrompt'));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    nibShowError("Your browser blocked the copy. The prompt is selected, so you can copy it yourself.");
   }
   // Signup CTA on Delivered — POST /signup, swap to a thank-you state on success.
   async function submitSignup(e) {
@@ -2540,6 +2581,8 @@ If a user references one of these by name or obvious abbreviation, your clarifyi
       const ta = document.getElementById('transcriptEdit');
       if (ta) ta.value = text;
       fallbackInput.value = '';
+      nibCancelRecording(); // typed instead of spoken: turn the mic off
+      nibVoiceSession = false;
       setState('review');
     });
   }

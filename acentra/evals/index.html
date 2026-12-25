@@ -180,7 +180,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
       <div class="sh sh3" data-t="notes" data-r="8" data-x="9" data-y="-3" data-v=".7,-.6,12"></div>
       <div class="sh sh2" data-t="form" data-r="-7" data-x="-8" data-y="2" data-v="-.5,.7,-10"></div>
       <div class="sh sh1" data-t="report" data-r="2" data-v=".15,-.1,-3"><i class="tape boil"></i><i class="scan"></i>
-        <div class="stamp boil">Passed<small>first run · 20 of 20</small></div>
+        <div class="stamp boil">Passed<small>after one fix · 20 of 20</small></div>
       </div>
     </div>
   </div>
@@ -205,7 +205,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
     <div class="rv"><span class="serif" data-n="491">491</span>/491<small>quotes checked word for word</small></div>
     <div class="rv"><span class="serif b nw">10–20 s</span><small>per request</small></div>
   </div>
-  <p class="rv">These numbers come from 20 made-up test requests in December 2026. It got 20 of 20 outcomes right and found all 20 planted problems. Every finding had a real rule behind it. All 491 quotes matched their source word for word, and each request took 10 to 20 seconds. The test also caught a real flaw, which I explain at the bottom of this page. The next step is the same test on past requests from Utah's system (PRISM), graded by what nurses actually decided.</p>
+  <p class="rv">These numbers come from 20 made-up test requests in December 2026. It got 19 of 20 outcomes right on the first run and 20 of 20 after one fix, and it found all 20 planted problems. Every finding had a real rule behind it. All 491 quotes matched their source word for word, and each request took 10 to 20 seconds. The test also caught a real flaw, which I explain at the bottom of this page. The next step is the same test on past requests from Utah's system (PRISM), graded by what nurses actually decided.</p>
 </section>
 
 <section class="g sec">
@@ -374,7 +374,7 @@ body::after{inset:-120px;will-change:transform,opacity;mix-blend-mode:normal;bac
 
 <section class="g sec run">
   <h2 class="serif rv">What the first run found</h2>
-  <p class="rv">The first run only passed after it caught a real flaw. Finding flaws like that is the point of testing.</p>
+  <p class="rv">The test only passed after it caught a real flaw. Finding flaws like that is the point of testing.</p>
   <ol class="tl">
     <li class="rv"><b>Setup.</b> 20 made-up requests across home health, hospice, autism therapy and dental, based on Utah's published manuals, with 20 planted problems. I wrote the answers and the passing scores first. I built a list of 46 rules from the manuals and checked every rule's quote word for word against its source.</li>
     <li class="rv"><b>First result.</b> 19 of 20 outcomes right, all 20 planted problems found, and no finding without a real rule.</li>
@@ -430,7 +430,7 @@ const sheet=kind=>{const w=620,h=800,c=document.createElement('canvas');c.width=
   if(kind==='notes'){x.fillStyle=ink;x.font='italic 26px Georgia,serif';x.fillText('Clinical notes',40,62);line(78,40,w-40,.8);for(let y=110;y<h-30;y+=30)line(y,40,w-40,.18);bars(98,h-60,30)}
   if(kind==='fax'){for(let j=0;j<9;j++)for(let i=0;i<52;i++){const r=1+3.2*Math.max(0,1-Math.hypot(i-26,j-4)/26);x.fillStyle='rgba(47,75,219,.85)';x.beginPath();x.arc(20+i*11.4,22+j*11.4,r,0,7);x.fill()}
     x.fillStyle=ink;x.font='italic 54px Georgia,serif';x.fillText('Fax',40,190);x.font='13px Helvetica,Arial,sans-serif';x.fillStyle=soft;x.fillText('Pages: 14 · To: PA review',40,214);line(232,40,w-40,.8);bars(262,h-60,24)}
-  if(kind==='report'){x.fillStyle='#22423D';x.fillRect(0,0,w,14);x.fillStyle=ink;x.font='italic 30px Georgia,serif';x.fillText('Test report · first run',40,66);
+  if(kind==='report'){x.fillStyle='#22423D';x.fillRect(0,0,w,14);x.fillStyle=ink;x.font='italic 30px Georgia,serif';x.fillText('Test report · after one fix',40,66);
     x.font='13px Helvetica,Arial,sans-serif';x.fillStyle=soft;x.fillText('20 synthetic requests · pass lines set before the run',40,90);line(104,40,w-40,.8);
     [['Outcomes right','20 / 20'],['Planted problems found','20 / 20'],['Findings without a rule','0'],['Citations verified','491 / 491'],['Time per request','10–20 s'],['Unsafe denials','0']].forEach((r,i)=>{const y=170+i*74;x.fillStyle='#2F4BDB';x.fillRect(40,y-22,24,24);x.strokeStyle='#F4EEE2';x.lineWidth=3;x.beginPath();x.moveTo(45,y-10);x.lineTo(50,y-4);x.lineTo(59,y-17);x.stroke();
       x.fillStyle=ink;x.font='19px Georgia,serif';x.fillText(r[0],78,y-3);x.font='italic 26px Georgia,serif';const tw=x.measureText(r[1]).width;x.fillText(r[1],w-40-tw,y-2);line(y+22,40,w-40,.3)});
