@@ -43,20 +43,28 @@ async function visitorId(request, day){
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(day+"|"+ip));
   return [...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,"0")).join("");
 }
-// Returns null if this check may run, or a message if not. KV refuses a second write to
-// the same key within one second, and a refused write blocks the check, so a burst of
-// requests cannot slip past the count.
+// KV counts are shared everywhere but lag by up to a minute, so requests sent at the same
+// moment can all read the old number. This second count lives in memory and updates at once.
+// It only covers one running copy of this function, so the two are used together.
+let mem = {day:"", all:0, by:new Map()};
+// Returns null if this check may run, or a message if not.
 async function overLimit(request, env){
   const busy = "The live checker is busy. Try again in a few seconds.";
   if(!env.VISITS) return busy;
   const day = new Date().toISOString().slice(0,10);
   const allKey = "limit:"+day+":all", oneKey = "limit:"+day+":"+await visitorId(request, day);
+  if(mem.day !== day) mem = {day, all:0, by:new Map()};
+  // No await between this check and the count, so simultaneous requests cannot pass together.
+  const mine = mem.by.get(oneKey) || 0;
+  if(mine >= PER_VISITOR) return "You have used today's "+PER_VISITOR+" live checks. Try again tomorrow.";
+  if(mem.all >= PER_DAY) return "The live checker has reached its limit for today. Try again tomorrow.";
+  mem.all++; mem.by.set(oneKey, mine+1);
   try{
     const [all, one] = (await Promise.all([env.VISITS.get(allKey), env.VISITS.get(oneKey)])).map(n=>parseInt(n,10)||0);
     if(one >= PER_VISITOR) return "You have used today's "+PER_VISITOR+" live checks. Try again tomorrow.";
     if(all >= PER_DAY) return "The live checker has reached its limit for today. Try again tomorrow.";
-    await env.VISITS.put(allKey, String(all+1), {expirationTtl:172800});
-    await env.VISITS.put(oneKey, String(one+1), {expirationTtl:172800});
+    await env.VISITS.put(allKey, String(Math.max(all+1, mem.all)), {expirationTtl:172800});
+    await env.VISITS.put(oneKey, String(Math.max(one+1, mem.by.get(oneKey)||0)), {expirationTtl:172800});
     return null;
   }catch{ return busy; }
 }
