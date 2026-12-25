@@ -29,16 +29,13 @@ html,body{height:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-ol,ul{list-style:none}
 
 
-.frame{min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:28px 44px 24px;display:grid;grid-template-rows:auto auto 1fr auto}
-.top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-2);padding-bottom:14px;border-bottom:1px solid var(--line)}
-.top b{font-weight:600;color:var(--ink)}
+.frame{min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:28px 44px 24px;display:grid;grid-template-rows:auto 1fr auto}
 
 .head{padding-top:40px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
-/* the same mustard marker as "redesigning" in the opening's 2027 scene */
+/* the same mustard marker as "rebuild" in the opening's 2027 scene */
 h1 .hl{font-weight:700;padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
   background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/0% .66em;transition:background-size .85s cubic-bezier(.6,0,.2,1)}
 h1 .hl.go{background-size:100% .66em}
@@ -114,7 +111,6 @@ h1 .hl.go{background-size:100% .66em}
 
 @media (max-width:760px){
   .frame{padding:16px 18px 14px}
-  .top{font-size:12px;padding-bottom:10px}
   .head{padding-top:20px}
   h1{font-size:31px;min-height:2.12em}
   .stage{grid-template-columns:1fr;gap:14px;align-self:start;padding:14px 0 12px}
@@ -145,13 +141,12 @@ h1 .hl.go{background-size:100% .66em}
 </head>
 <body>
 <div class="frame" id="root" data-scene="1">
-  <div class="top"><span><b>Zoom out.</b> What each approach gives back in a year</span><span id="pos">1 of 4</span></div>
 
-  <header class="head">
+  <header class="head" aria-live="polite">
     <h1 class="swap" id="h1"></h1>
   </header>
 
-  <main class="stage" aria-live="polite">
+  <main class="stage">
     <div class="side">
       <h2 id="sh"></h2>
       <p id="sp"></p>
@@ -247,10 +242,10 @@ function layout(){
 }
 function place(el,x,y){el.style.left=x+'px';el.style.top=y+'px'}
 
-// one drawing routine for the big view and the two small ones in the last scene
+// draws the big view (the two small ones in the last scene are drawn by thumb)
 function field(c,o,st){
   var hw=o.hw,rh=o.rh,s=o.s,ox=o.ox,oy=o.oy;   // screen = world*s + offset
-  var rowPx=rh*s,gap=o.gap!=null?o.gap:Math.max(1,Math.min(3,rowPx*.055));
+  var rowPx=rh*s,gap=Math.max(1,Math.min(3,rowPx*.055));
   var rowA=clamp(st.z/.22),fieldA=clamp((st.z-.06)/.62);
   var maxD=Math.sqrt(Math.pow(o.gx-o.x0,2)+Math.pow(o.FH/2,2));
   for(var r=0;r<ROWS;r++){
@@ -263,7 +258,7 @@ function field(c,o,st){
       if(r===FR){ if(i===FI)k=st.k; else a=clamp(rowA*2-Math.abs(i-FI)/4) }
       if(a<=0)continue;
       var x=ox+sp.x*hw*s,w=sp.h*hw*s;if(x>o.vw||x+w<0)continue;
-      var dark=sp.p?(sp.h-(sp.h-sp.p)*k)/sp.h*w:w,col=mix(INK,INK,0),dx=0,dy=0;
+      var dark=sp.p?(sp.h-(sp.h-sp.p)*k)/sp.h*w:w,col='rgb('+INK+')',dx=0,dy=0;
       if(st.W>0&&i<7){
         var cx=o.x0+(sp.x+sp.h/2)*hw,cy=o.y0+(r+.5)*rh;
         var ddx=o.gx-cx,ddy=o.gy-cy,d=Math.sqrt(ddx*ddx+ddy*ddy)/maxD;
@@ -314,7 +309,7 @@ function thumb(el,cleared){
 }
 
 function ctx(my,skip){
-  var c={skip:skip,alive:function(){return my===run},
+  var c={skip:skip,
     wait:function(ms){return new Promise(function(res,rej){if(skip)return res();setTimeout(function(){my===run?res():rej(0)},ms)})},
     to:function(target,ms,ease,tick){
       var from={},p;for(p in target)from[p]=S[p];
@@ -388,7 +383,6 @@ var PLAY={
 };
 
 function chrome(i){
-  $('pos').textContent=i+' of '+N;
   [].forEach.call($('dots').children,function(d,k){d.setAttribute('aria-current',k===i-1?'true':'false')});
   $('back').disabled=i===1&&!JOIN.prev;$('next').textContent=i===N&&!JOIN.next?'Start over':'Next';
 }
@@ -398,7 +392,7 @@ function go(i,opts){
   var c=ctx(my,skip);
   function body(){
     if(my!==run)return;
-    root.classList.add('instant');root.dataset.scene=i;
+    if(changed)window.scrollTo(0,0);root.classList.add('instant');root.dataset.scene=i;
     var cp=COPY[i-1];
     if(cp.hl){h1.innerHTML=cp.h.replace(cp.hl,'<b class="hl'+(skip?' go':'')+'" id="hlw">'+cp.hl+'</b>');
       if(!skip)setTimeout(function(){if(my===run&&$('hlw'))$('hlw').classList.add('go')},900)}

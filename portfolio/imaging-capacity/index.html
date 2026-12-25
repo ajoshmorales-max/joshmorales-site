@@ -5,10 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Healthcare analytics in diagnostics and outpatient services | Josh Morales</title>
 <meta name="description" content="Analytics for a health system's imaging and outpatient service lines, with an interactive imaging capacity dashboard on made-up data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Josh Morales">
+<meta property="og:title" content="Healthcare analytics in diagnostics and outpatient services | Josh Morales">
+<meta property="og:description" content="Analytics for a health system's imaging and outpatient service lines, with an interactive imaging capacity dashboard on made-up data.">
+<meta property="og:url" content="https://joshmorales.ai/portfolio/imaging-capacity/">
+<meta property="og:image" content="https://joshmorales.ai/assets/share-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper collage with the headline: I put AI to work in operations. Josh Morales, joshmorales.ai.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joshmorales.ai/portfolio/imaging-capacity/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261221b">
+<link rel="stylesheet" href="/assets/site.css?v=20261225a">
 </head>
 <body data-scraps="blueprint,punch,halftone">
 <header class="wrap nav">
@@ -132,8 +144,9 @@
   });
   var F = { mod: 'All', site: 'All' };
   function rowsFor() { return D.filter(function (d) { return (F.mod === 'All' || d.mod === F.mod) && (F.site === 'All' || d.site === F.site); }); }
-  function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); var n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : 0; }
-  function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / (a.length || 1); }
+  function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); var n = a.length; return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2; }
+  function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+  function count(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
   function el(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
   var tip = document.getElementById('tip');
   function showTip(ev, html) { tip.innerHTML = html; tip.classList.add('on'); var x = Math.min(ev.clientX + 14, innerWidth - 250); tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; }
@@ -157,9 +170,9 @@
     var ns = R.reduce(function (a, d) { return a + d.noshow * d.booked; }, 0) / R.reduce(function (a, d) { return a + d.booked; }, 0);
     function delta(v, unit) { var s = v > 0 ? 'Up ' : v < 0 ? 'Down ' : 'No change'; return v === 0 ? s + ' from 4 weeks ago' : s + Math.abs(v) + (Math.abs(v) === 1 ? unit.replace(/s$/, '') : unit) + ' from 4 weeks ago'; }
     var T = [
-      ['Third next available', w + ' days', delta(Math.round((w - w0) * 10) / 10, ' days')],
+      ['Third next available', count(w, 'day'), delta(Math.round((w - w0) * 10) / 10, ' days')],
       ['Utilization', Math.round(u * 100) + '%', delta(Math.round((u - u0) * 100), ' points')],
-      ['Open slots, next 7 days', open.toLocaleString(), R.length + ' scanner groups'],
+      ['Open slots, next 7 days', open.toLocaleString(), count(R.length, 'scanner group')],
       ['No-show rate', (ns * 100).toFixed(1) + '%', 'Latest week']
     ];
     document.getElementById('tiles').innerHTML = T.map(function (t) { return '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="d">' + t[2] + '</div></div>'; }).join('');
@@ -168,7 +181,7 @@
   function line(R) {
     var svg = document.getElementById('line'); svg.innerHTML = '';
     var mods = F.mod === 'All' ? MODS : [F.mod], W = 560, H = 280, m = { l: 34, r: 96, t: 12, b: 28 };
-    var S = mods.map(function (mo) { var rr = R.filter(function (d) { return d.mod === mo; }), v = []; for (var w = 0; w < WEEKS; w++) v.push(median(rr.map(function (d) { return d.wait[w]; }))); return { mod: mo, v: v }; }).filter(function (s) { return s.v.length; });
+    var S = mods.map(function (mo) { var rr = R.filter(function (d) { return d.mod === mo; }), v = []; for (var w = 0; w < WEEKS; w++) v.push(median(rr.map(function (d) { return d.wait[w]; }))); return { mod: mo, v: v }; });
     var max = Math.max.apply(null, S.map(function (s) { return Math.max.apply(null, s.v); })); max = Math.ceil((max + 1) / 5) * 5;
     function x(w) { return m.l + w * (W - m.l - m.r) / (WEEKS - 1); } function y(v) { return m.t + (1 - v / max) * (H - m.t - m.b); }
     for (var g = 0; g <= max; g += 5) { svg.appendChild(el('line', { x1: m.l, x2: W - m.r, y1: y(g), y2: y(g), stroke: g ? '#E4DCCB' : '#C9BFAB', 'stroke-width': 1 })); svg.appendChild(el('text', { x: m.l - 8, y: y(g) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#7C7568' }, g)); }
@@ -185,7 +198,7 @@
     hit.addEventListener('pointermove', function (ev) {
       var b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * W / b.width, w = Math.max(0, Math.min(WEEKS - 1, Math.round((px - m.l) / ((W - m.l - m.r) / (WEEKS - 1)))));
       cross.setAttribute('x1', x(w)); cross.setAttribute('x2', x(w)); cross.setAttribute('opacity', .35);
-      showTip(ev, '<b>' + (w === 11 ? 'This week' : (11 - w) + ' weeks ago') + '</b><br>' + S.map(function (s) { return s.mod + ': ' + s.v[w] + ' days'; }).join('<br>'));
+      showTip(ev, '<b>' + (w === 11 ? 'This week' : count(11 - w, 'week') + ' ago') + '</b><br>' + S.map(function (s) { return s.mod + ': ' + count(s.v[w], 'day'); }).join('<br>'));
     });
     hit.addEventListener('pointerleave', function () { cross.setAttribute('opacity', 0); hideTip(); });
     document.getElementById('line-legend').innerHTML = S.length > 1 ? S.map(function (s) { return '<span><i style="background:' + COLOR[s.mod] + '"></i>' + s.mod + '</span>'; }).join('') : '';
@@ -238,6 +251,7 @@
   <span><a href="mailto:a.joshmorales@gmail.com">a.joshmorales@gmail.com</a></span>
   <span><a href="https://cal.com/joshmorales-ai">Book a call</a></span>
 </footer>
-<script src="/assets/site.js?v=20261221b" defer></script>
+<script src="/assets/collage.js?v=20261225a" defer></script>
+<script src="/assets/site.js?v=20261225a" defer></script>
 </body>
 </html>

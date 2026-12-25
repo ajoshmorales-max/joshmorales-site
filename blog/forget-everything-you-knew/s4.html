@@ -29,11 +29,8 @@ html,body{height:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-ol,ul{list-style:none}
 
-.frame{min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:28px 44px 24px;display:grid;grid-template-rows:auto auto 1fr auto}
-.top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-2);padding-bottom:14px;border-bottom:1px solid var(--line)}
-.top b{font-weight:600;color:var(--ink)}
+.frame{min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:28px 44px 24px;display:grid;grid-template-rows:auto 1fr auto}
 
 .head{padding-top:40px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
@@ -56,7 +53,7 @@ h1 .hl.go{background-size:100% .66em}
 .mk{font-weight:500;background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 62%/0% .62em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s cubic-bezier(.6,0,.2,1)}
 .mk.go{background-size:100% .62em}
 /* the opening: three everyday jobs, as they run today */
-.job{display:grid;grid-template-columns:250px 1fr;gap:36px;align-items:center;padding:22px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.job{display:grid;gap:36px;align-items:center;padding:22px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px)}
 .job:last-of-type{border-bottom:1px solid var(--line)}
 /* the jobs are choices: the whole row can be picked */
 .job{width:100%;text-align:left;cursor:pointer;grid-template-columns:250px 1fr 28px;-webkit-tap-highlight-color:transparent;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -191,10 +188,9 @@ h1 .hl.go{background-size:100% .66em}
 
 @media (max-width:760px){
   .frame{padding:16px 18px 14px}
-  .top{font-size:12px;padding-bottom:10px}
   .head{padding-top:20px}
   h1{font-size:31px}
-  .stage{align-self:start;padding:18px 0 12px}
+  .stage{padding:18px 0 12px}
   .q,[data-kind="outro"] .q{padding:14px 0 16px}
   .job{grid-template-columns:1fr 24px;gap:9px 12px;padding:16px 0 18px}
   .job .mini{grid-row:2;grid-column:1/-1}
@@ -257,13 +253,12 @@ h1 .hl.go{background-size:100% .66em}
 </head>
 <body>
 <div class="frame" id="root" data-scene="1">
-  <div class="top"><span><b>How it played out.</b> Three everyday jobs</span><span id="pos">1 of 4</span></div>
 
-  <header class="head">
+  <header class="head" aria-live="polite">
     <h1 class="swap" id="h1"></h1>
   </header>
 
-  <main class="stage" aria-live="polite">
+  <main class="stage">
     <div class="try">
       <p class="lead" id="lead">Pick one job to see plugging AI in versus redesigning the work.</p>
       <button type="button" class="job" id="j1"><span class="jt">Customer feedback</span><span class="mini"><i></i><i></i><i></i><i></i></span><span class="goarr" aria-hidden="true">&rarr;</span></button>
@@ -279,7 +274,7 @@ h1 .hl.go{background-size:100% .66em}
     </div>
     <div class="ex">
       <section class="cmp" id="cmpA">
-        <div><h2 id="hA">Adding AI</h2><p class="res" id="resA"></p></div>
+        <div><h2 id="hA">Adding AI</h2><p class="res" id="resA" aria-live="polite"></p></div>
         <div class="chain" id="chA"></div>
         <div class="said" id="saidA" aria-hidden="true"></div>
       </section>
@@ -481,7 +476,7 @@ function zdraw(){
       var isF=r===f[1]&&q>=f[0]&&q<f[0]+f[2],a=1;
       if(!isF){var ddx=wx+L.cw/2-L.wx,ddy=wy+L.ch/2-L.wy;
         a=clamp(fieldA*2.2-Math.sqrt(ddx*ddx+ddy*ddy)/L.diag*1.3);if(a<=0)continue}
-      var base=COL[z.kind(q,r)],col=mix(base,base,0),dx=0,dy=0;
+      var base=COL[z.kind(q,r)],col='rgb('+base+')',dx=0,dy=0;
       if(S.W>0){
         var fate=z.fate(q,r);
         if(fate!=='stay'){
@@ -548,7 +543,7 @@ async function zoomOut(c,s){
 }
 
 async function intro(c){
-  picking=false;['j1','j2','j3'].forEach(function(id,n){$(id).className='job'+(JOB===n?' was':'')});$('lead').className='lead';
+  picking=false;['j1','j2','j3'].forEach(function(id,n){$(id).className='job'});$('lead').className='lead';
   void root.offsetWidth;root.classList.remove('instant');
   await c.wait(450);
   $('lead').classList.add('show');await c.wait(300);
@@ -559,7 +554,7 @@ async function intro(c){
 }
 var picking=false;
 function choose(n){if(picking||scene!==1)return;picking=true;setJob(n);PICKS={};
-  ['j1','j2','j3'].forEach(function(id,k){$(id).classList.add('show');$(id).classList.remove('nudge','was');$(id).classList.add(k===n?'on':'off')});
+  ['j1','j2','j3'].forEach(function(id,k){$(id).classList.add('show');$(id).classList.remove('nudge');$(id).classList.add(k===n?'on':'off')});
   setTimeout(function(){if(scene===1)go(2)},reduce?0:420)}
 ['j1','j2','j3'].forEach(function(id,n){$(id).onclick=function(){choose(n)}});
 async function outro(c){
@@ -649,7 +644,6 @@ async function example(c,s,i){
 }
 
 function chrome(i){
-  $('pos').textContent=i+' of '+N;
   [].forEach.call($('dots').children,function(d,k){d.setAttribute('aria-current',k===i-1?'true':'false')});
   $('back').disabled=i===1&&!JOIN.prev;$('next').textContent=i===N&&!JOIN.next?'Start over':'Next';
 }
@@ -659,7 +653,7 @@ function go(i,opts){
   var si=at(i),s=SC[si],c=ctx(my,skip);
   function body(){
     if(my!==run)return;
-    root.classList.add('instant');root.dataset.scene=i;
+    if(changed)window.scrollTo(0,0);root.classList.add('instant');root.dataset.scene=i;
     if(s.zoom)root.dataset.zoom='1';else{delete root.dataset.zoom;Zc=null}
     root.dataset.kind=s.kind||(s.zoom?'zoom':'ex');awaiting=null;$('chA').classList.remove('pick');$('saidA').innerHTML='';
     if(s.hl){h1.innerHTML=s.h.replace(s.hl,'<b class="hl'+(skip?' go':'')+'" id="hlw">'+s.hl+'</b>');
@@ -685,7 +679,7 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='r'||e.key==='R'){go(scene)}
 });
 var lastW=window.innerWidth,rz;
-window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rz);rz=setTimeout(function(){go(scene,{skip:true})},150)});
+window.addEventListener('resize',function(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(rz);rz=setTimeout(function(){if(!awaiting)go(scene,{skip:true})},150)});
 window.__go=go;window.__S=S;window.__awaiting=function(){return !!awaiting};
 if(JOIN.last)go(N,{skip:true});else go(1);
 })();

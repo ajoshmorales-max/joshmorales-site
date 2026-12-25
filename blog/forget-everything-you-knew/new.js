@@ -1,4 +1,4 @@
-// Scene engine for the opening, s5 and s6. Same behaviour as s1 to s4:
+// Scene engine for the opening, why, s5 and s6. Same behaviour as s1 to s4:
 // Next / Back / Replay, dots, arrow keys, and a hand-off to the shell at either end.
 window.Scenes=function(SC){
   var N=SC.length;
@@ -16,7 +16,6 @@ window.Scenes=function(SC){
     settle:function(){void root.offsetWidth;root.classList.remove('instant')},
     show:function(){for(var k=0;k<arguments.length;k++)$(arguments[k]).classList.remove('pre')}}}
   function chrome(i){
-    $('pos').textContent=(i-LO+1)+' of '+(HI-LO+1);
     [].forEach.call($('dots').children,function(d,k){d.setAttribute('aria-current',k===i-LO?'true':'false')});
     $('back').disabled=i===LO&&!JOIN.prev;$('next').textContent=i===HI&&!JOIN.next?'Start over':'Next';
   }
@@ -26,7 +25,7 @@ window.Scenes=function(SC){
     var s=SC[i-1],c=ctx(my,skip);
     function body(){
       if(my!==run)return;
-      root.classList.add('instant');root.dataset.scene=i;
+      if(changed)window.scrollTo(0,0);root.classList.add('instant');root.dataset.scene=i;
       document.documentElement.classList.toggle('night',!!s.night);JOIN.post(s.night?'night':'day');
       h1.textContent=s.h;deck.innerHTML=s.d||'';note.textContent=s.note||'';
       h1.classList.remove('out');deck.classList.remove('out');

@@ -46,7 +46,6 @@
 .runner .chip.in{opacity:1;transform:none}
 .runner .say{position:absolute;left:18px;bottom:44px;opacity:0;transition:opacity .4s}
 .runner .say.in{opacity:1}
-.runner .say.flip{left:auto;right:18px;border-radius:12px 12px 3px 12px}
 
 /* 3: the flip. The quote comes to the person, and the two of them work it out */
 .duet{position:relative;max-width:760px}
@@ -160,14 +159,13 @@
 </head>
 <body>
 <div class="frame" id="root" data-scene="1">
-  <div class="top"><span><b>The human&rsquo;s side of it.</b> Who adapts to whom</span><span id="pos">1 of 4</span></div>
 
-  <header class="head">
+  <header class="head" aria-live="polite">
     <h1 class="swap" id="h1"></h1>
     <p class="deck swap" id="deck"></p>
   </header>
 
-  <main class="stage" aria-live="polite">
+  <main class="stage">
     <div class="sc" data-s="1">
       <div class="loop">
         <div class="above">
@@ -255,10 +253,10 @@ var $=function(id){return document.getElementById(id)};
 var money=function(v){return '$'+Math.round(v).toLocaleString('en-US')};
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 // run a tween that stops with its scene
-function tw(c,ms,fn,e){
+function tw(c,ms,fn){
   if(c.skip){fn(1);return Promise.resolve()}
   return new Promise(function(res,rej){var t0=performance.now();(function f(t){
-    if(!c.alive())return rej(0);var k=Math.min(1,Math.max(0,(t-t0)/ms));fn((e||ease)(k));if(k<1)requestAnimationFrame(f);else res()})(t0)});
+    if(!c.alive())return rej(0);var k=Math.min(1,Math.max(0,(t-t0)/ms));fn(ease(k));if(k<1)requestAnimationFrame(f);else res()})(t0)});
 }
 
 // ---- 2: the run-around ----
@@ -443,7 +441,7 @@ function flowBuild(G){
     order.sort(function(a,c){return Math.abs(a-f.mid)-Math.abs(c-f.mid)});
     var Sb=Math.min(f.S,L.length),cnt=[];for(j=0;j<Sb;j++)cnt.push(Math.ceil((L.length-j)/Sb));
     L.forEach(function(p,i){var s=i%Sb,k=Math.floor(i/Sb);p.b=b;p.j=order[s];p.uc=(k+.5)/cnt[s];p.hu1=.5/cnt[s]+.6/f.len});
-    f['n'+b]=Sb;f['ord'+b]=order.slice(0,Sb);
+    f['ord'+b]=order.slice(0,Sb);
   });
   P.forEach(function(p){
     var dx=p.bx-p.ax,dy=p.by-p.ay,wn=wins[p.w];if(dx<0){dx=-dx;dy=-dy}
@@ -544,17 +542,16 @@ function flowDraw(f,t){
 function wa(f,wi,t){return smooth((t-f.wins[wi].tIn)/.42)}
 function seg(p,a,dy){g2.strokeStyle=p.col?SUN:INK;g2.globalAlpha=a;g2.lineWidth=p.lw;g2.lineCap=p.lw<2&&p.al<1?'butt':'round';g2.beginPath();g2.moveTo(p.ax,p.ay+dy);g2.lineTo(p.bx+.01,p.by+dy);g2.stroke()}
 
-var flowRO=null,STAT=window.__flow={get f(){return FL},frames:0,cost:0,max:0,running:false};
+var flowRO=null;
 function flowStart(c,finished){
   var my=++flowRun,f=flowBuild(flowFit());FL=f;
   // finished: land on the living flow. Reduced motion: one still frame of it.
   var t0=performance.now(),base=finished?f.tEnd+6.4:0;
-  if(noMotion){flowDraw(f,f.tEnd+6.4);STAT.running=false;watch();return}
-  STAT.frames=0;STAT.cost=0;STAT.max=0;STAT.running=true;
+  if(noMotion){flowDraw(f,f.tEnd+6.4);watch();return}
   (function frame(now){
     if(my!==flowRun)return;
-    if(!c.alive()||root.dataset.scene!=='4'){STAT.running=false;return}
-    var a=performance.now();flowDraw(f,base+(now-t0)/1000);a=performance.now()-a;STAT.frames++;STAT.cost+=a;if(a>STAT.max)STAT.max=a;STAT.t=base+(now-t0)/1000;
+    if(!c.alive()||root.dataset.scene!=='4')return;
+    flowDraw(f,base+(now-t0)/1000);
     requestAnimationFrame(frame);
   })(t0);
   watch();
@@ -603,7 +600,6 @@ Scenes([
     await runTo(c,under('d7'));only('d7');await c.wait(800);
     await runTo(c,under('d5'));only('d5');await c.wait(450);
     await runTo(c,clearOf('d7'));only('');
-    if(runner._x>$('desk').offsetWidth*.55)$('say2').classList.add('flip');
     await c.wait(250);$('say2').classList.add('in');
     await c.wait(600);
   }},

@@ -5,7 +5,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before the Nurse Opens It</title>
-<meta name="claude:search" content="An interactive 3D story about Medicaid prior authorization review. The viewer clicks through scenes in a night-time data world where requests stream toward reviewer columns, follows one hospice request as a nurse checks it by hand, sees the yearly workload, watches an AI pre-check catch its gaps with cited rules, drags a slider that lights up reviewer time saved, and sees test proof. It ends with a wall of what is proven, sources and a link to the live demo. A cinematic click-through pitch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -22,14 +21,12 @@ body{background:var(--night);color:var(--paper);font-family:var(--body);overflow
 #brand{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
 #inst{display:flex;flex-direction:column;gap:8px;align-items:flex-end;transition:opacity .5s}
 .strip{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.cells{display:grid;grid-auto-flow:column;gap:2px}
-.cells i{width:7px;height:14px;background:rgba(247,243,234,.18);border-radius:1px}
-.cells.a i.on{background:var(--amb)}.cells.t i.on{background:var(--tl)}
+
 .strip b{font-weight:500;min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
 #copy{max-width:min(760px,92vw);text-shadow:0 2px 18px rgba(0,0,0,.7);pointer-events:auto;cursor:pointer}
 #head{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,60px);line-height:1.05;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
 #sub{font-size:clamp(15px,1.5vw,19px);line-height:1.55;margin:0;max-width:60ch;color:#e6ebf3}
-#sub q{quotes:"\201C" "\201D";border-bottom:1px solid rgba(247,243,234,.5)}
+
 #foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
 #dots{display:flex;gap:6px}
 #dots button{width:22px;height:6px;border:0;border-radius:3px;background:rgba(247,243,234,.28);cursor:pointer;padding:0}
@@ -42,7 +39,7 @@ body{background:var(--night);color:var(--paper);font-family:var(--body);overflow
 .card h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;font-weight:500;color:var(--mut)}
 .card blockquote{margin:0 0 10px;padding-left:12px;border-left:3px solid var(--amb);font-size:15.5px;line-height:1.45}
 .card small{display:block;font-size:12.5px;color:var(--mut);line-height:1.45}
-.card a{color:#8FC7BC}
+
 .out{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(230,181,44,.14);border:1px solid rgba(230,181,44,.5);color:#EBCF7E;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-weight:600}
 .out span{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--mut)}
 .fi{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid rgba(167,169,159,.18);font-size:14.5px;line-height:1.4}
@@ -51,14 +48,14 @@ body{background:var(--night);color:var(--paper);font-family:var(--body);overflow
 .rid:hover::after,.rid:focus::after{content:attr(data-q);position:absolute;right:0;bottom:22px;width:260px;white-space:normal;background:#f7f3ea;color:#0a1426;font:13px/1.4 var(--body);padding:8px 10px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:5}
 .fi em{grid-column:2;font-style:normal;font-size:12.5px;color:var(--mut)}
 .note{margin-top:10px;background:rgba(247,243,234,.06);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;color:#dfe6f0}
-.ctl{display:grid;gap:8px;margin-bottom:14px}
-.ctl label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut)}
-.ctl label b{color:var(--paper);font-weight:600}
+
+
+
 .est{font:600 11px var(--body);color:#EBCF7E;border:1px solid rgba(230,181,44,.5);border-radius:99px;padding:1px 8px;margin-left:6px}
 input[type=range]{width:100%;accent-color:var(--tl);height:30px;cursor:pointer}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{font:500 13px var(--body);color:var(--mut);background:transparent;border:1px solid rgba(167,169,159,.35);border-radius:8px;padding:8px 10px;cursor:pointer;min-height:40px}
-.seg button[aria-pressed=true]{background:var(--tl);border-color:var(--tl);color:#0E1220}
+
+
+
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .big div{border-top:1px solid rgba(167,169,159,.25);padding-top:8px}
 .big b{display:block;font:500 26px var(--display);letter-spacing:-.01em;color:var(--tl);white-space:nowrap}
@@ -70,7 +67,7 @@ input[type=range]{width:100%;accent-color:var(--tl);height:30px;cursor:pointer}
 #tally div{border-radius:8px;padding:10px;background:rgba(247,243,234,.06)}
 #tally b{display:block;font:500 30px var(--display)}
 #tally span{font-size:12px;color:var(--mut)}
-#wall{position:fixed;inset:0;overflow:auto;background:linear-gradient(rgba(14,18,32,.78),rgba(14,18,32,.95));pointer-events:auto;padding:clamp(20px,5vw,64px);transition:opacity .6s;z-index:3}
+#wall{position:fixed;inset:0;overflow:auto;background:linear-gradient(rgba(14,18,32,.78),rgba(14,18,32,.95));pointer-events:auto;padding:clamp(20px,5vw,64px);transition:opacity .6s;z-index:3;outline:none}
 #wall .in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 #wall h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
 #wall h2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--tl);margin:0 0 10px}
@@ -84,7 +81,7 @@ input[type=range]{width:100%;accent-color:var(--tl);height:30px;cursor:pointer}
 .cta{display:inline-flex;gap:10px;align-items:center;background:var(--paper);color:var(--ink);font:500 20px var(--display);padding:16px 22px;border-radius:10px;text-decoration:none;width:max-content}
 #by{font-family:var(--mono);font-size:12px;color:var(--mut)}
 button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
-@media (max-width:760px){.card{top:auto;bottom:10px;right:50%;transform:translateX(50%);max-height:46vh;overflow:auto;padding:16px 18px}.card.hide{transform:translateX(50%) translateY(12px)}#copy.up{margin-bottom:calc(46vh + 4px);background:rgba(14,18,32,.72);padding:12px 14px;border-radius:10px;margin-left:-6px;margin-right:-6px}#top:has(#inst:not(.hide)) #brand{display:none}#brand{max-width:70vw;font-size:11px}#inst{align-items:stretch;width:100%}.strip{justify-content:space-between}.strip span{white-space:nowrap}.strip .cells{flex:1;min-width:0;overflow:hidden}#head{font-size:clamp(25px,7.4vw,34px);margin-bottom:8px}#sub{font-size:14.5px;line-height:1.5}#foot{margin-top:12px}#copy.up #foot{margin-top:8px}.cells i{width:4px}.big b{font-size:24px}}
+@media (max-width:760px){.card{top:auto;bottom:10px;right:50%;transform:translateX(50%);max-height:46vh;overflow:auto;padding:16px 18px}.card.hide{transform:translateX(50%) translateY(12px)}#copy.up{margin-bottom:calc(46vh + 4px);background:rgba(14,18,32,.72);padding:12px 14px;border-radius:10px;margin-left:-6px;margin-right:-6px}#top:has(#inst:not(.hide)) #brand{display:none}#brand{max-width:70vw;font-size:11px}#inst{align-items:stretch;width:100%}.strip{justify-content:space-between}.strip span{white-space:nowrap}#head{font-size:clamp(25px,7.4vw,34px);margin-bottom:8px}#sub{font-size:14.5px;line-height:1.5}#foot{margin-top:12px}#copy.up #foot{margin-top:8px}.big b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.fade,.card,#wall{transition:none}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -95,8 +92,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
   <div id="top">
     <div id="brand">Before the Nurse Opens It · prior authorization review</div>
     <div id="inst" class="hide" aria-live="off">
-      <div class="strip"><span>Paperwork check by hand</span><div class="cells a" id="ca" hidden></div><b id="da" style="min-width:auto">0:00</b></div>
-      <div class="strip" id="s2"><span>Standard request</span><div class="cells t" id="ct"></div><b id="dt">Day 0</b></div>
+      <div class="strip"><span>Paperwork check by hand</span><b id="da" style="min-width:auto">0:00</b></div>
       <div class="strip" id="s3"><span>Pre-check</span><b id="pc" style="min-width:auto">0 s</b></div>
     </div>
   </div>
@@ -148,12 +144,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,.rid:focus-visible{outl
   <div class="note" id="dRes" style="display:none"></div>
 </div>
 
-<div id="wall" class="hide">
+<div id="wall" class="hide" tabindex="-1">
   <div class="in">
     <h1>Every request checked before a nurse opens it.</h1>
     <div class="figs"><div><b>20/20</b><span>right outcome, synthetic test</span></div><div><b>0</b><span>findings without a Utah rule</span></div><div><b>10–20 s</b><span>per request</span></div><div><b>2h 10m</b><span>back for every nurse, every day, at 10 min a file (estimate)</span></div></div>
     <div class="two">
-      <div><h2>What it does</h2><ul><li>Reads every document in a request against the Utah rules for that service.</li><li>Cites each finding to the rule text and the exact document line.</li><li>Drafts one return note with every missing item.</li><li>Answers the reviewer's questions about the case, with citations.</li><li>Never approves or denies. A nurse decides, and every override is logged.</li></ul></div>
+      <div><h2>What it does</h2><ul><li>Reads every document in a request against the Utah rules for that service.</li><li>Cites each finding to the rule text and the exact document line.</li><li>Drafts one return note with every missing item.</li><li>Never approves or denies. A nurse decides, and every override is logged.</li></ul></div>
       <div><h2>Proven, and what is estimated</h2><ul><li>Proven: about 30 reviewers handled 97,136 reviews in 2025, about 390 a working day, with a 2.7-day average against a 5-day goal (Utah 2026 PA training).</li><li>Proven: federal rule CMS-0057-F sets 7-day standard and 72-hour expedited decision deadlines.</li><li>Proven on synthetic files: 20 of 20 outcomes right after one rulebook fix (19 of 20 on the first run).</li><li>Estimated: minutes a nurse spends on the paperwork check. At 10 minutes, that is about 2 hours 10 minutes a nurse a day, 16,200 hours a year, the time of 7.8 full-time nurses. PRISM timestamps can measure the real number.</li><li>Possible bonus, not measured: one complete return note may cut repeat rounds with providers.</li></ul></div>
     </div>
     <div class="two">
@@ -177,13 +173,10 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 const lerp=(a,b,t)=>a+(b-a)*t;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-for(let i=0;i<39;i++)$('ca').appendChild(document.createElement('i'));
-for(let i=0;i<5;i++)$('ct').appendChild(document.createElement('i'));
-function setCal(el,lab,n){[...el.children].forEach((c,i)=>c.classList.toggle('on',i<n));lab.textContent='Day '+n}
 
 /* ---------- three ---------- */
 /* 2D fallback renderer: used when the browser cannot give a WebGL context */
-function Soft(cv){const g=cv.getContext('2d');let W=1,H=1,pr=1;const v=new THREE.Vector3(),view=new THREE.Matrix4(),mw=new THREE.Matrix4(),im=new THREE.Matrix4();
+function Soft(cv){const g=cv.getContext('2d');let W=1,H=1,pr=1;const v=new THREE.Vector3(),view=new THREE.Matrix4();
   this.soft=true;this.setPixelRatio=p=>{pr=Math.min(p,1.5)};this.setSize=(w,h)=>{W=w;H=h;cv.width=Math.round(w*pr);cv.height=Math.round(h*pr)};
   const css=(c,a)=>'rgba('+Math.round(c.r*255)+','+Math.round(c.g*255)+','+Math.round(c.b*255)+','+a+')';
   const hull=p=>{p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
@@ -210,7 +203,7 @@ function Soft(cv){const g=cv.getContext('2d');let W=1,H=1,pr=1;const v=new THREE
             if(ok){const d=pts[0][2];items.push({d,fn:()=>{g.strokeStyle=css(mat.color,a*fog(d,mat));g.lineWidth=Math.max(1,tw*f/d);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}})}}
           else if(t==='CircleGeometry'){const pts=[];let ok=true;for(let i=0;i<16;i++){const an=i/16*6.2832,p=P(Math.cos(an)*pr2.radius,Math.sin(an)*pr2.radius,0,M);if(!p){ok=false;break}pts.push(p)}if(ok)poly(pts,mat,a)}
           else if(t==='PlaneGeometry'){const w=pr2.width/2,h=pr2.height/2;if(w<300){const q=[P(-w,h,0,M),P(w,h,0,M),P(w,-h,0,M),P(-w,-h,0,M)];if(q.every(Boolean)){const img=mat.map&&mat.map.image;
-              if(img){const d=(q[0][2]+q[2][2])/2;items.push({d,fn:()=>{g.save();g.globalAlpha=a*fog(d,mat);const iw=img.width,ih=img.height;g.transform((q[1][0]-q[0][0])/iw*pr,(q[1][1]-q[0][1])/iw*pr,(q[3][0]-q[0][0])/ih*pr,(q[3][1]-q[0][1])/ih*pr,0,0);g.restore();
+              if(img){const d=(q[0][2]+q[2][2])/2;items.push({d,fn:()=>{const iw=img.width,ih=img.height;
                   g.save();g.globalAlpha=a*fog(d,mat);g.setTransform(pr*(q[1][0]-q[0][0])/iw,pr*(q[1][1]-q[0][1])/iw,pr*(q[3][0]-q[0][0])/ih,pr*(q[3][1]-q[0][1])/ih,pr*q[0][0],pr*q[0][1]);g.drawImage(img,0,0);g.restore()}})}
               else poly(q,mat,a)}}}
           else{if(!geo.boundingBox)geo.computeBoundingBox();const b=geo.boundingBox,pts=[];let ok=true;for(let i=0;i<8;i++){const p=P(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z,M);if(!p){ok=false;break}pts.push(p)}if(ok)poly(hull(pts),mat,a)}}}}
@@ -221,9 +214,9 @@ function Soft(cv){const g=cv.getContext('2d');let W=1,H=1,pr=1;const v=new THREE
 let canvas=$('stage');let renderer=null;
 const SOFT=/[?&]soft=1/.test(location.search);
 const freshCanvas=()=>{const c=canvas.cloneNode(false);canvas.replaceWith(c);canvas=c;return c};
-const goSoft=()=>{renderer=new Soft(freshCanvas());if(typeof size==='function')try{size()}catch(e){}};
+const goSoft=()=>{renderer=new Soft(freshCanvas());size()};
 if(!SOFT){try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){try{renderer=new THREE.WebGLRenderer({canvas:freshCanvas(),antialias:false,powerPreference:'low-power'})}catch(e2){renderer=null}}}
-if(renderer&&!renderer.soft)canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();goSoft()});
+if(renderer)canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();goSoft()});
 if(!renderer)renderer=new Soft(freshCanvas());
 const scene=new THREE.Scene();
 const NIGHT=new THREE.Color('#0E1220');scene.background=NIGHT.clone();scene.fog=new THREE.FogExp2(0x0E1220,0.0032);
@@ -283,21 +276,10 @@ function layPanes(open,sel){panes.forEach((p,i)=>{const a=(i-2)*0.42;const fan=n
   p.position.lerpVectors(new THREE.Vector3(0,0.2+i*0.03,0),fan,open);p.rotation.set(lerp(-Math.PI/2,-0.12,open),lerp(0,-a*0.6,open),0);
   p.material.opacity=Math.min(1,open*1.4)*(sel==null||sel===i?1:0.55);p.scale.setScalar(sel===i?lerp(1,1.12,open):1)})}
 
-/* return loop: an ellipse out to the provider side and back */
-const LC=new THREE.Vector3(70,0,70),LR=[78,96];
-function loopPos(u,out){const a=Math.PI*1.08+u*Math.PI*2;out.set(LC.x+Math.cos(a)*LR[0],5+Math.sin(u*Math.PI*2)*2,LC.z+Math.sin(a)*LR[1]);return out}
-const loopLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:181},(_,i)=>loopPos(i/180,new THREE.Vector3()))),new THREE.LineDashedMaterial({color:0xE6B52C,dashSize:3,gapSize:2,transparent:true,opacity:0,fog:false}));loopLine.computeLineDistances();scene.add(loopLine);
 function lbl(text,w,h,bg,fg,size){const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const g=c.getContext('2d');if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height)}g.fillStyle=fg;g.font='600 '+size+'px Inter,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(text,c.width/2,c.height/2);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:0,depthTest:false}));s.scale.set(w,h,1);scene.add(s);return s}
-const provLbl=lbl('PROVIDER · 14 DAYS TO FIX',24,2.6,null,'#E6B52C',34);provLbl.position.set(LC.x+LR[0]*0.2,9,LC.z+LR[1]+4);
-const retLbl=lbl('RETURNED',12,2.6,'#E6B52C','#2a1800',72);
 const colLbl=lbl('30 REVIEWERS',16,2.2,null,'#A7A99F',50);colLbl.position.set(0,36,-62);
 
-/* swarm of 13,497 on the loop */
-const NW=13497;const swarm=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,0.12,1.5),MB(0xE6B52C,{fog:false}),NW);swarm.visible=false;scene.add(swarm);
-const sw=new Float32Array(NW*3);for(let i=0;i<NW;i++){sw[i*3]=Math.random();sw[i*3+1]=(Math.random()*2-1);sw[i*3+2]=0.004+Math.random()*0.006}
-let swarmK=0;const tv=new THREE.Vector3();
-function updSwarm(t){for(let i=0;i<NW;i++){const u=(sw[i*3]+t*sw[i*3+2])%1;loopPos(u,tv);const j=sw[i*3+1];dm.position.set(tv.x+j*9,tv.y+Math.abs(j)*10*Math.sin(i),tv.z+j*7*Math.cos(i));dm.rotation.set(0,u*7,j);dm.scale.setScalar(swarmK);dm.updateMatrix();swarm.setMatrixAt(i,dm.matrix)}swarm.instanceMatrix.needsUpdate=true}
 
 /* the gate */
 const GATE=new THREE.Vector3(0,7,-6);
@@ -334,17 +316,17 @@ function go(i){
   $('head').classList.add('hide');$('sub').classList.add('hide');
   setTimeout(()=>{$('head').textContent=sc.h;$('sub').innerHTML=sc.s;$('head').classList.remove('hide');$('sub').classList.remove('hide')},RM?0:260);
   [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
-  ['c-load','c-ai','c-calc','c-proof','c-dec'].forEach(id=>$(id).classList.toggle('hide',sc.card!==id));
+  ['c-load','c-ai','c-calc','c-proof','c-dec'].forEach(id=>{$(id).classList.toggle('hide',sc.card!==id);$(id).inert=sc.card!==id});
   $('copy').classList.toggle('up',!!sc.up);
-  $('wall').classList.toggle('hide',!sc.wall);$('ui').style.opacity=sc.wall?0:1;
-  $('inst').classList.toggle('hide',!sc.inst);$('s2').style.display='none';$('s3').style.display=sc.inst===3?'flex':'none';
+  $('wall').classList.toggle('hide',!sc.wall);$('ui').style.opacity=sc.wall?0:1;$('ui').inert=!!sc.wall;$('wall').inert=!sc.wall;if(sc.wall){$('wall').scrollTop=0;$('wall').focus({preventScroll:true})}
+  $('inst').classList.toggle('hide',!sc.inst);$('inst').inert=!sc.inst;$('s3').style.display=sc.inst===3?'flex':'none';
   $('hint').textContent=sc.wait?(TOUCH?'Make the decision below':'Make the decision on the right'):(i===S.length-2?(TOUCH?'Tap for the summary':'Click for the summary'):(TOUCH?'Tap to continue →':'Click or press →'));
   if(sc.k===7){decided=false;$('dRes').style.display='none'}
   if(sc.k<2)$('da').textContent='0:00';
   if(RM){cam.position.copy(sc.pos);look.copy(sc.look)}
 }
 function next(){if(S[cur].wait&&!decided)return;if(cur<S.length-1)go(cur+1)}
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.card,#wall')&&(e.key===' '||e.target.tagName==='INPUT'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+addEventListener('keydown',e=>{if(S[cur].wall&&e.key!=='ArrowLeft')return;if(e.target.closest&&e.target.closest('.card,#wall,button')&&(e.key===' '||e.target.tagName==='INPUT'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
 canvas.addEventListener('click',next);
 $('copy').addEventListener('click',e=>{if(!e.target.closest('#dots'))next()});
 $('again').addEventListener('click',()=>{cam.position.set(0,140,320);go(0)});
@@ -362,8 +344,8 @@ function decide(kind){decided=true;decKind=kind;decT=performance.now();const r=$
 $('dSend').addEventListener('click',()=>decide('send'));$('dOver').addEventListener('click',()=>decide('over'));
 
 /* ---------- frame ---------- */
-const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3();let last=performance.now();
-function size(){const w=innerWidth,h=innerHeight;if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false)}cam.aspect=w/h;cam.fov=w<h?64:46;cam.updateProjectionMatrix()}
+let last=performance.now();
+function size(){const w=innerWidth,h=innerHeight;{renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false)}cam.aspect=w/h;cam.fov=w<h?64:46;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 const HERO_HOME=V(0,4.6,6);
 function frame(now){
@@ -379,23 +361,15 @@ function frame(now){
   let heroVis=K>=1&&K<=4||K===7;hero.visible=heroVis;
   heroGlow.material.opacity=0;
   if(K===1){hero.position.copy(HERO_HOME);hero.rotation.set(0,0,0);layPanes(ease(p),p>0.7?1:null);heroGlow.material.opacity=p>0.7?0.25+0.15*Math.sin(now/220):0;{const sec=Math.round(600*p);$('da').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+(p>=1?' (estimate)':'')}}
-  else if(K===2){layPanes(lerp(1,0,ease(p*4)),null);const laps=2,f=ease(p)*laps,u=f%1;loopPos(u,tmp);hero.position.copy(tmp);loopPos((u+0.01)%1,tmp2);hero.lookAt(tmp2);hero.scale.setScalar(2.6);heroGlow.material.opacity=0.6;
-    retLbl.position.copy(tmp).add(V(0,5,0));retLbl.material.opacity=(u<0.25&&p<0.98)?1:0;setCal($('ca'),$('da'),Math.round(5+34*p))}
-  else if(K===3){hero.visible=false;setCal($('ca'),$('da'),39);setCal($('ct'),$('dt'),Math.round(5*Math.min(1,p*2)))}
   else if(K===4){const u=ease(p*1.25);hero.position.set(0,7,lerp(16,-6,u));hero.rotation.set(0,0,0);layPanes(ease((p-0.45)*3),null);
     pinS.forEach(o=>{const pp=panes[o.d].position;o.s.position.set(pp.x+(o.k===1?1.6:-0.2),pp.y+2.6+(o.k===1?0.9:0),pp.z+0.4);o.s.material.opacity=p>0.62+o.k*0.08?1:0});
     $('pc').textContent=Math.min(14,Math.round(14*clamp(p/0.6,0,1)))+' s';$('da').textContent='~10:00 (estimate)'}
   else if(K===7){hero.position.lerp(V(COL0.x,2,COL0.z+9),0.05);hero.rotation.set(0,0,0);layPanes(0,null);
     if(decided){const q=clamp((now-decT)/1400,0,1);hero.position.set(COL0.x,lerp(2,15,ease(q)),lerp(COL0.z+9,COL0.z,ease(q)));hero.scale.setScalar(1-q*0.7)}else hero.scale.setScalar(1)}
-  if(K!==7&&K!==2)hero.scale.setScalar(1);
+  if(K!==7)hero.scale.setScalar(1);
   if(K!==4)pinS.forEach(o=>o.s.material.opacity=0);
-  if(K!==2)retLbl.material.opacity=0;
 
-  /* loop + provider */
-  const loopOn=K===2||K===3;loopLine.material.opacity=lerp(loopLine.material.opacity,loopOn?0.9:0,0.06);provLbl.material.opacity=lerp(provLbl.material.opacity,loopOn?1:0,0.06);
 
-  /* swarm */
-  swarmK=lerp(swarmK,K===3?1:0,K===3?0.03:0.08);swarm.visible=swarmK>0.01;if(swarm.visible)updSwarm(now/1000);
 
   /* gate */
   const gOn=K===4||K===6;ring.material.opacity=lerp(ring.material.opacity,gOn?0.95:0,0.06);ring2.material.opacity=ring.material.opacity*0.5;gateLbl.material.opacity=ring.material.opacity;
@@ -415,7 +389,7 @@ function frame(now){
   lanes.forEach(l=>l.material.opacity=lerp(l.material.opacity,K===6?0.18:0,0.08));
   if(K===6){$('t1').textContent=tally.R;$('t2').textContent=tally.T;$('t3').textContent=tally.F;$('t4').textContent=tally.D;$('t5').textContent=(tally.R+tally.T+tally.F+tally.D)+'/20'}
 
-  if(renderer)renderer.render(scene,cam);
+  renderer.render(scene,cam);
   requestAnimationFrame(frame);
 }
 go(0);requestAnimationFrame(frame);
